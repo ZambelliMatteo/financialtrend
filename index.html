@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FinancialTrend — Watchlist con punteggio trasparente</title>
 <meta name="description" content="FinancialTrend: watchlist di investimenti con punteggio trasparente, indicatori e scenari statistici. Strumento informativo, non consulenza finanziaria.">
-<link rel="stylesheet" href="style.css?v=20261228h">
+<link rel="stylesheet" href="style.css?v=20261228i">
 <script>
 /* Applica subito le preferenze salvate, senza lampeggi. Accesso libero. */
 try {
   var pref = JSON.parse(localStorage.getItem("financialtrend_preferenze")) || {};
   var html = document.documentElement;
-  html.dataset.theme = pref.theme || "light";
-  html.dataset.font = pref.font || "normal";
-  html.dataset.accent = pref.accent || "blue";
-  html.dataset.density = pref.density || "normal";
+  var valida = function (v, ammessi, def) { return ammessi.indexOf(v) >= 0 ? v : def; };
+  html.dataset.theme = valida(pref.theme, ["light", "dark"], "light");
+  html.dataset.font = valida(pref.font, ["small", "normal", "large"], "normal");
+  html.dataset.accent = valida(pref.accent, ["blue", "green", "violet", "orange"], "blue");
+  html.dataset.density = valida(pref.density, ["compact", "normal", "comfortable"], "normal");
 } catch (e) { /* preferenze non disponibili: si usano quelle predefinite */ }
 </script>
 </head>
@@ -255,6 +256,6 @@ try {
   </nav>
 </div>
 
-<script src="app.js?v=20261228h"></script>
+<script src="app.js?v=20261228i"></script>
 </body>
 </html>

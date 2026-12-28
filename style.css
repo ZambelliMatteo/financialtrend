@@ -817,3 +817,92 @@ html[data-theme="dark"] .riga-top.podio {
   .sparkline polyline { stroke-dashoffset: 0; }
   .mini-barra i, .barra i { width: var(--valore, 0%); }
 }
+
+/* ---------- Correzioni contrasto/leggibilità mobile (2026-12-28i) ----------
+   Superfici più opache e colori testo espliciti: nome società e prezzo
+   restano leggibili in tema chiaro e scuro, anche con preferenze vecchie.
+   Chip pesi a capo (tutti visibili), metriche senza tagli, barra inferiore
+   quasi opaca. */
+:root {
+  --vetro: rgba(255, 255, 255, 0.80);
+  --vetro-forte: rgba(255, 255, 255, 0.92);
+  --nav-bg: rgba(252, 253, 255, 0.93);
+  --testo-2: #46536a;
+}
+html[data-theme="dark"] {
+  --vetro: rgba(27, 33, 47, 0.84);
+  --vetro-forte: rgba(31, 38, 54, 0.94);
+  --nav-bg: rgba(16, 20, 30, 0.94);
+  --testo-2: #c0cadb;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --vetro: rgba(255,255,255,0.97); --vetro-forte: #fff; --nav-bg: #fff; }
+  html[data-theme="dark"] { --vetro: rgba(24,29,41,0.98); --vetro-forte: #1a1f2c; --nav-bg: #12161f; }
+}
+/* Colori principali sempre espliciti, mai ereditati dal pulsante */
+body, h2, h3, .riga, .riga .nome, .riga .ticker, .riga .nome-titolo,
+.posizione, .top-metriche .riga-metrica b, .esplora-prezzo,
+#detailTitle, #detailPrice, .indicatore b, .scenario b,
+.confronto-testa strong, .confronto-riga, .account-nome,
+.legenda-intro, .peso-chip b, .footer-pesi b, .anteprima b,
+.spiegazione-blocco h3, .notizie a, .aggiornamento strong {
+  color: var(--testo);
+}
+.riga .sotto, .esplora-identita .sotto { color: var(--testo-2); flex-wrap: wrap; row-gap: 3px; }
+.riga .categoria, .esplora-identita .categoria { white-space: nowrap; }
+.badge-revolut { background: var(--testo); color: var(--bg); }
+/* Podio: gradiente ancorato allo sfondo del tema, mai bianco fisso */
+.riga-top.podio, html[data-theme="dark"] .riga-top.podio {
+  background:
+    linear-gradient(120deg,
+      color-mix(in srgb, var(--bg) 55%, transparent),
+      color-mix(in srgb, var(--bg) 18%, transparent),
+      color-mix(in srgb, var(--bg) 48%, transparent)),
+    var(--vetro-forte);
+  background-size: 220% 220%;
+}
+.riga-top.podio::after { opacity: 0; }
+.riga-top { background: var(--vetro-forte); }
+.classifica-esplora { background: var(--vetro-forte); }
+/* Metriche Top: colonne proporzionate, valori interi senza ellipsis */
+.top-metriche { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.86fr) minmax(0, 0.96fr); gap: 8px; }
+.top-metriche .riga-metrica { overflow: visible; }
+.top-metriche .riga-metrica b, .top-metriche .riga-metrica .pct {
+  overflow: visible; text-overflow: clip; white-space: nowrap;
+  font-size: clamp(0.78rem, 3.55vw, 1rem);
+}
+@media (max-width: 430px) {
+  .top-corpo { gap: 10px; }
+  .riga-top .punteggio-chip { min-width: 66px; padding: 8px 7px; }
+  .riga-top .punteggio-chip b { font-size: 1.42rem; }
+  .riga-top.podio .punteggio-chip b { font-size: 1.62rem; }
+  .punteggio-chip small { font-size: 0.54rem; letter-spacing: 0.05em; }
+}
+/* Chip pesi: vanno a capo, tutti e 7 visibili e cliccabili */
+.legenda-pesi {
+  flex-wrap: wrap; overflow-x: visible; overflow-y: visible;
+  row-gap: 8px; margin-bottom: 18px;
+}
+.legenda-intro { flex: 1 1 100%; }
+.peso-chip { flex: 0 1 auto; white-space: nowrap; background: var(--vetro-forte); color: var(--testo-2); }
+/* Barra inferiore quasi opaca, icone/etichette leggibili */
+.bottom-nav {
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+}
+.nav-btn { color: color-mix(in srgb, var(--testo) 72%, transparent); }
+.nav-btn.attivo { color: var(--accent); }
+.nav-indicatore { background: var(--accent-soft); }
+/* Controlli e superfici secondarie più leggibili */
+.filtro, .scelta, .back-btn, .select-vetro, #exploreSearch, .ricerca-esplora {
+  background: var(--vetro-forte);
+}
+.filtro { color: var(--testo-2); }
+.select-vetro, #exploreSearch { color: var(--testo); }
+.indicatore, .scenario, .notizie li, .spiegazione-blocco,
+.confronto-testa, .confronto-barra, .anteprima { background: var(--vetro-forte); }
+.confronto-riga { background: var(--vetro-forte); }
+.punteggio-chip { background: var(--accent-soft); }
+.punteggio-chip b { color: var(--accent); }
+.esplora-punteggio { color: var(--accent); }

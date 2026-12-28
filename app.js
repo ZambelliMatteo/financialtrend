@@ -93,10 +93,13 @@ function caricaPreferenze() {
 }
 function applicaPreferenze(pref) {
   const html = document.documentElement;
-  html.dataset.theme = pref.theme || "light";
-  html.dataset.font = pref.font || "normal";
-  html.dataset.accent = pref.accent || "blue";
-  html.dataset.density = pref.density || "normal";
+  // Valida le preferenze salvate (anche vecchie): valori ignoti -> predefiniti,
+  // così tema e testo restano sempre coerenti e leggibili.
+  const valida = (v, ammessi, def) => (ammessi.includes(v) ? v : def);
+  html.dataset.theme = valida(pref.theme, ["light", "dark"], "light");
+  html.dataset.font = valida(pref.font, ["small", "normal", "large"], "normal");
+  html.dataset.accent = valida(pref.accent, ["blue", "green", "violet", "orange"], "blue");
+  html.dataset.density = valida(pref.density, ["compact", "normal", "comfortable"], "normal");
   document.querySelectorAll(".scelta").forEach((b) => {
     const valoreCorrente = pref[b.dataset.pref] ||
       { theme: "light", font: "normal", accent: "blue", density: "normal", revolutDefault: "off" }[b.dataset.pref];
@@ -322,6 +325,13 @@ function sparklineHtml(t) {
     <polyline points="${coordinate}" fill="none" stroke="${colore}" stroke-width="2.4"
       stroke-linecap="round" stroke-linejoin="round" pathLength="100"></polyline></svg>`;
 }
+const CATEGORIE_BREVI = {
+  "Big Tech e software": "Big Tech",
+  "Finanza e pagamenti": "Finanza",
+  "Semiconduttori": "Semiconduttori",
+  "Internazionali": "Internazionali",
+};
+const categoriaBreve = (c) => CATEGORIE_BREVI[c] || c;
 function rigaHtml(t, variante = "top", indice = 0) {
   const fav = isFav(t.ticker);
   const inConfronto = confronto.includes(t.ticker);
@@ -337,7 +347,7 @@ function rigaHtml(t, variante = "top", indice = 0) {
       ${logoHtml(t)}
       <span class="esplora-identita">
         <span class="nome"><span class="ticker">${esc(t.ticker)}</span><span class="nome-titolo">${esc(t.nome)}</span>${badge}</span>
-        <span class="sotto secondario"><span class="categoria">${esc(t.categoria)}</span><span class="esplora-12m">12m ${pctHtml(t.rendimenti_pct["12m"])}</span></span>
+        <span class="sotto secondario"><span class="categoria">${esc(categoriaBreve(t.categoria))}</span><span class="esplora-12m">12m ${pctHtml(t.rendimenti_pct["12m"])}</span></span>
       </span>
       <span class="esplora-valori">
         <b class="esplora-prezzo">${fmtPrezzo(t.prezzo, t.valuta)}</b>
@@ -355,7 +365,7 @@ function rigaHtml(t, variante = "top", indice = 0) {
         ${logoHtml(t)}
         <span class="riga-identita">
           <span class="nome"><span class="ticker">${esc(t.ticker)}</span><span class="nome-titolo">${esc(t.nome)}</span></span>
-          <span class="sotto secondario"><span class="categoria">${esc(t.categoria)}</span>${badge}</span>
+          <span class="sotto secondario"><span class="categoria">${esc(categoriaBreve(t.categoria))}</span>${badge}</span>
         </span>
         ${stella}
       </span>
