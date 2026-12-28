@@ -1202,3 +1202,104 @@ html[data-theme="dark"] .bolle::before, html[data-theme="dark"] .bolle::after { 
     white-space: nowrap; letter-spacing: -0.02em;
   }
 }
+
+/* ---------- Rifinitura finale contrasto (2026-12-28m) ----------
+   Barra di navigazione con sfondo SOLIDO (nessuna trasparenza: i contenuti
+   sotto non devono mai leggersi attraverso), icone SVG uniformi 24x24,
+   bolle/luci più delicate soprattutto in tema scuro, gradiente "Trend"
+   ad alto contrasto in entrambi i temi. Bolle e bounce restano. */
+:root { --nav-bg: #fcfdff; }
+html[data-theme="dark"] { --nav-bg: #10141f; }
+.bottom-nav {
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--vetro-bordo);
+  box-shadow: var(--vetro-riflesso), var(--ombra);
+}
+html[data-theme="dark"] .bottom-nav { border-color: rgba(255, 255, 255, 0.16); }
+
+/* Icone nav SVG: stessa dimensione, stesso tratto, allineate al centro */
+.nav-icona {
+  width: 24px; height: 24px; display: grid; place-items: center;
+  font-size: 0; line-height: 0; flex: none;
+}
+.nav-icona svg { width: 24px; height: 24px; display: block; }
+.nav-btn[data-view="top"] .nav-icona,
+.nav-btn[data-view="explore"] .nav-icona,
+.nav-btn[data-view="settings"] .nav-icona,
+.nav-btn[data-view="account"] .nav-icona { font-size: 0; }
+
+/* Bolle più delicate: bordi sfumati, tinta e saturazione ridotte */
+.bolla {
+  border-color: color-mix(in srgb, var(--tinta) 16%, rgba(255, 255, 255, 0.18));
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55) 0 10%, transparent 40%),
+    radial-gradient(circle at 50% 55%,
+      color-mix(in srgb, var(--tinta) 15%, transparent),
+      color-mix(in srgb, var(--tinta) 4%, transparent) 74%);
+  box-shadow: inset -6px -8px 18px color-mix(in srgb, var(--tinta) 10%, transparent),
+              inset 4px 6px 14px rgba(255, 255, 255, 0.22);
+  filter: saturate(0.72) blur(0.4px);
+}
+html[data-theme="dark"] .bolla {
+  border-color: color-mix(in srgb, var(--tinta) 12%, rgba(255, 255, 255, 0.07));
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.28) 0 10%, transparent 40%),
+    radial-gradient(circle at 50% 55%,
+      color-mix(in srgb, var(--tinta) 10%, transparent),
+      color-mix(in srgb, var(--tinta) 3%, transparent) 74%);
+  box-shadow: inset -6px -8px 18px color-mix(in srgb, var(--tinta) 7%, transparent),
+              inset 4px 6px 14px rgba(255, 255, 255, 0.10);
+  filter: saturate(0.55) blur(0.6px);
+}
+@keyframes galleggia {
+  0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
+  9% { opacity: 0.34; }
+  50% { transform: translate3d(2.4vw, -58vh, 0) scale(1); opacity: 0.28; }
+  88% { opacity: 0.22; }
+  100% { transform: translate3d(-1.8vw, -122vh, 0) scale(1.05); opacity: 0; }
+}
+@keyframes galleggia-scuro {
+  0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
+  9% { opacity: 0.20; }
+  50% { transform: translate3d(2.4vw, -58vh, 0) scale(1); opacity: 0.16; }
+  88% { opacity: 0.12; }
+  100% { transform: translate3d(-1.8vw, -122vh, 0) scale(1.05); opacity: 0; }
+}
+/* Luci soffuse: più tenui e più sfumate, nessuna forma netta sul titolo */
+.bolle::before, .bolle::after { filter: blur(72px); }
+.bolle::before {
+  left: -24vmax; top: -26vmax; opacity: 0.10;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.38), transparent 62%);
+}
+.bolle::after {
+  opacity: 0.12;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.36), transparent 62%);
+}
+html[data-theme="dark"] .bolle::before { opacity: 0.07; }
+html[data-theme="dark"] .bolle::after { opacity: 0.08; }
+@keyframes respiro-luce {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.07; }
+  to { transform: translate3d(3vmax, 2vmax, 0) scale(1.14); opacity: 0.13; }
+}
+html[data-theme="dark"] body::before {
+  background:
+    radial-gradient(58vw 44vh at 8% -6%, rgba(14, 116, 233, 0.11), transparent 62%),
+    radial-gradient(52vw 46vh at 96% 4%, rgba(124, 58, 237, 0.12), transparent 62%),
+    radial-gradient(64vw 52vh at 50% 108%, rgba(5, 150, 105, 0.16), transparent 64%),
+    radial-gradient(40vw 36vh at 88% 72%, rgba(217, 119, 6, 0.11), transparent 62%),
+    var(--bg);
+}
+
+/* Titolo: "Trend" luminoso e contrastato in scuro, più scuro in chiaro.
+   Niente text-shadow sul gradiente (lo sporcava): resta solo sui testi pieni. */
+.logo { text-shadow: none; }
+.logo span {
+  background: linear-gradient(92deg, #0369a1, #4f46e5 48%, #9333ea 78%, #047857);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[data-theme="dark"] .logo span {
+  background: linear-gradient(92deg, #38bdf8, #818cf8 48%, #c084fc 78%, #34d399);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
