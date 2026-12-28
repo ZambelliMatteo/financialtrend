@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FinancialTrend — Watchlist con punteggio trasparente</title>
 <meta name="description" content="FinancialTrend: watchlist di investimenti con punteggio trasparente, indicatori e scenari statistici. Strumento informativo, non consulenza finanziaria.">
-<link rel="stylesheet" href="style.css?v=20261228e">
+<link rel="stylesheet" href="style.css?v=20261228f">
 <script>
 /* Homepage protetta: senza sessione valida si torna alla pagina di accesso. */
 try {
@@ -78,6 +78,16 @@ try {
           </select>
           <span id="exploreCount" class="secondario"></span>
         </div>
+        <div class="confronto-barra" id="compareBar">
+          <div>
+            <strong>Confronto</strong>
+            <span id="compareSelectionText" class="secondario">Tocca ⇄ su due strumenti per confrontarli.</span>
+          </div>
+          <div class="confronto-azioni">
+            <button type="button" id="compareClear" class="back-btn" hidden>Azzera</button>
+            <button type="button" id="compareOpen" class="primary-btn confronto-apri" disabled>Apri confronto</button>
+          </div>
+        </div>
         <div id="exploreList" class="classifica"></div>
       </div>
     </section>
@@ -95,7 +105,7 @@ try {
     <!-- Vista dettaglio titolo -->
     <section id="viewDetail" class="vista" hidden>
       <div class="pannello dettaglio" id="detailPanel">
-        <button type="button" id="backButton" class="back-btn">← Indietro</button> <button type="button" id="detailFav" class="back-btn fav-btn" aria-pressed="false">☆ Preferito</button>
+        <div class="dettaglio-azioni"><button type="button" id="backButton" class="back-btn">← Indietro</button><button type="button" id="detailFav" class="back-btn fav-btn" aria-pressed="false">☆ Preferito</button><button type="button" id="detailCompare" class="back-btn">⇄ Confronta</button></div>
         <div class="dettaglio-testa">
           <div class="dettaglio-identita">
             <span id="detailLogo" class="logo-titolo logo-grande" aria-hidden="true"></span>
@@ -130,6 +140,27 @@ try {
         <h3>Notizie recenti</h3>
         <ul id="newsList" class="notizie"></ul>
         <p id="detailNotes" class="note"></p>
+      </div>
+    </section>
+
+    <!-- Vista confronto tra due strumenti -->
+    <section id="viewCompare" class="vista" hidden>
+      <div class="pannello">
+        <button type="button" id="compareBack" class="back-btn">← Indietro</button>
+        <h2>Confronto</h2>
+        <p class="secondario">Andamento storico normalizzato a 100 e indicatori affiancati. È un confronto descrittivo secondo i criteri dichiarati, non una raccomandazione.</p>
+        <div class="confronto-selettori">
+          <label>Primo strumento<select id="compareSelectA" class="select-vetro" aria-label="Primo strumento da confrontare"></select></label>
+          <button type="button" id="compareSwap" class="back-btn" aria-label="Scambia gli strumenti">⇄</button>
+          <label>Secondo strumento<select id="compareSelectB" class="select-vetro" aria-label="Secondo strumento da confrontare"></select></label>
+        </div>
+        <div id="compareHeads" class="confronto-teste"></div>
+        <h3>Andamento normalizzato a 100</h3>
+        <p class="nota-grafico" id="compareChartNote"></p>
+        <canvas id="compareChart" width="960" height="420" aria-label="Grafico confronto andamento normalizzato"></canvas>
+        <div id="compareLegend" class="legenda-grafico"></div>
+        <h3>Indicatori affiancati</h3>
+        <div id="compareTable" class="confronto-tabella" role="table" aria-label="Tabella di confronto"></div>
       </div>
     </section>
 
@@ -229,7 +260,7 @@ try {
   </nav>
 </div>
 
-<script src="auth.js?v=20261228e"></script>
-<script src="app.js?v=20261228e"></script>
+<script src="auth.js?v=20261228f"></script>
+<script src="app.js?v=20261228f"></script>
 </body>
 </html>

@@ -26,6 +26,8 @@ let exploreCategoria = "Tutte";
 let exploreRevolut = false;
 let exploreQuick = "migliori";
 let preferiti = new Set();
+let confronto = [];
+let confrontoOrigine = "explore";
 try { preferiti = new Set(JSON.parse(localStorage.getItem(CHIAVE_PREFERITI)) || []); } catch { preferiti = new Set(); }
 function salvaPreferiti() {
   try { localStorage.setItem(CHIAVE_PREFERITI, JSON.stringify([...preferiti])); } catch {}
@@ -85,6 +87,7 @@ function applicaPreferenze(pref) {
     const t = dati.titoli.find((x) => x.ticker === tickerSelezionato);
     if (t) disegnaGrafico(t);
   }
+  if (dati && vistaAttiva === "compare") disegnaConfronto();
 }
 document.querySelectorAll(".scelta").forEach((b) => {
   b.addEventListener("click", () => {
@@ -124,11 +127,13 @@ function mostraVista(vista) {
   $("viewExplore").hidden = vista !== "explore";
   $("viewWeight").hidden = vista !== "weight";
   $("viewDetail").hidden = vista !== "detail";
+  $("viewCompare").hidden = vista !== "compare";
   $("viewSettings").hidden = vista !== "settings";
   $("viewAccount").hidden = vista !== "account";
   document.querySelectorAll(".nav-btn").forEach((b) => {
     b.classList.toggle("attivo", b.dataset.view === vista ||
       (vista === "detail" && b.dataset.view === vistaPrecedente) ||
+      (vista === "compare" && b.dataset.view === confrontoOrigine) ||
       (vista === "weight" && b.dataset.view === "top"));
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -136,6 +141,7 @@ function mostraVista(vista) {
     const t = dati.titoli.find((x) => x.ticker === tickerSelezionato);
     if (t) disegnaGrafico(t);
   }
+  if (vista === "compare" && dati) disegnaConfronto();
 }
 document.querySelectorAll(".nav-btn").forEach((b) => {
   b.addEventListener("click", () => mostraVista(b.dataset.view));
@@ -204,6 +210,7 @@ async function carica() {
   disegnaFiltri();
   disegnaClassifica();
   disegnaFiltriEsplora();
+  inizializzaConfronto();
   disegnaEsplora();
   if (dati.errori && dati.errori.length) {
     const box = $("errorBox");
@@ -273,26 +280,38 @@ $("revolutFilter").addEventListener("click", () => {
 
 function rigaHtml(t) {
   const fav = isFav(t.ticker);
+  const inConfronto = confronto.includes(t.ticker);
   return `
-    <button type="button" class="riga${t.ticker === tickerSelezionato ? " selezionata" : ""}" data-ticker="${esc(t.ticker)}" aria-label="Apri dettaglio ${esc(t.ticker)} ${esc(t.nome)}">
-      <span class="posizione">${t.posizione}</span>
-      ${logoHtml(t)}
-      <span class="riga-centro">
-        <span class="nome">${esc(t.ticker)} · ${esc(t.nome)}${t.revolut ? '<span class="badge-revolut">Revolut</span>' : ""}</span>
-        <span class="sotto secondario">${esc(t.categoria)} · 12 mesi ${pctHtml(t.rendimenti_pct["12m"])} · volatilità ${t.volatilita_annualizzata_pct ?? "—"}%</span>
-        <span class="mini-barra"><i style="width:${t.punteggio}%"></i></span>
+    <button type="button" class="riga${t.ticker === tickerSelezionato ? " selezionata" : ""}${inConfronto ? " in-confronto" : ""}" data-ticker="${esc(t.ticker)}" aria-label="Apri dettaglio ${esc(t.ticker)} ${esc(t.nome)}">
+      <span class="riga-riga riga-alta">
+        <span class="posizione">${t.posizione}</span>
+        ${logoHtml(t)}
+        <span class="riga-identita">
+          <span class="nome"><span class="ticker">${esc(t.ticker)}</span><span class="nome-titolo">${esc(t.nome)}</span></span>
+          <span class="sotto secondario"><span class="categoria">${esc(t.categoria)}</span>${t.revolut ? '<span class="badge-revolut">Revolut</span>' : ""}</span>
+        </span>
+        <span class="fav-star${fav ? " attivo" : ""}" data-fav="${esc(t.ticker)}" role="button" aria-label="${fav ? "Togli dai preferiti" : "Aggiungi ai preferiti"} ${esc(t.ticker)}" title="Preferito">${fav ? "★" : "☆"}</span>
       </span>
-      <span class="prezzo"><b>${fmtPrezzo(t.prezzo, t.valuta)}</b><br>
-        <span class="variazione">${pctHtml(t.variazione_giorno_pct, 2)} <span class="secondario">oggi</span></span>
+      <span class="riga-riga riga-bassa">
+        <span class="riga-metrica"><small>Prezzo</small><b>${fmtPrezzo(t.prezzo, t.valuta)}</b></span>
+        <span class="riga-metrica"><small>Oggi</small>${pctHtml(t.variazione_giorno_pct, 2)}</span>
+        <span class="riga-metrica"><small>12 mesi</small>${pctHtml(t.rendimenti_pct["12m"])}</span>
+        <span class="compare-toggle${inConfronto ? " attivo" : ""}" data-compare="${esc(t.ticker)}" role="button" aria-pressed="${inConfronto}" aria-label="${inConfronto ? "Togli dal confronto" : "Aggiungi al confronto"} ${esc(t.ticker)}" title="Confronta">⇄</span>
+        <span class="punteggio-chip"><b>${t.punteggio}</b><small>punteggio</small></span>
       </span>
-      <span class="punteggio-chip"><b>${t.punteggio}</b><small>punteggio</small></span>
-      <span class="fav-star${fav ? " attivo" : ""}" data-fav="${esc(t.ticker)}" role="button" aria-label="${fav ? "Togli dai preferiti" : "Aggiungi ai preferiti"} ${esc(t.ticker)}" title="Preferito">${fav ? "★" : "☆"}</span>
+      <span class="mini-barra"><i style="width:${t.punteggio}%"></i></span>
     </button>`;
 }
 function collegaRighe(contenitore) {
   sistemaLoghi(contenitore);
   contenitore.querySelectorAll(".riga").forEach((riga) => {
     riga.addEventListener("click", () => mostraDettaglio(riga.dataset.ticker));
+  });
+  contenitore.querySelectorAll("[data-compare]").forEach((toggle) => {
+    toggle.addEventListener("click", (evento) => {
+      evento.stopPropagation();
+      alternaConfronto(toggle.dataset.compare);
+    });
   });
   contenitore.querySelectorAll("[data-fav]").forEach((stella) => {
     stella.addEventListener("click", (evento) => {
@@ -357,6 +376,177 @@ $("exploreQuick").querySelectorAll("[data-quick]").forEach((b) =>
       x.classList.toggle("attivo", x === b));
     disegnaEsplora();
   }));
+
+/* ---------------- Confronto tra due strumenti ---------------- */
+function titolo(ticker) { return dati?.titoli.find((t) => t.ticker === ticker); }
+function aggiornaBarraConfronto() {
+  const testo = $("compareSelectionText"), apri = $("compareOpen"), azzera = $("compareClear");
+  if (!testo) return;
+  testo.textContent = confronto.length === 0
+    ? "Tocca ⇄ su due strumenti per confrontarli."
+    : confronto.length === 1
+      ? `${confronto[0]} selezionato: scegli il secondo strumento.`
+      : `${confronto[0]} contro ${confronto[1]}: pronto.`;
+  apri.disabled = confronto.length !== 2;
+  azzera.hidden = confronto.length === 0;
+}
+function alternaConfronto(ticker) {
+  if (confronto.includes(ticker)) confronto = confronto.filter((x) => x !== ticker);
+  else {
+    confronto.push(ticker);
+    if (confronto.length > 2) confronto = confronto.slice(-2);
+  }
+  aggiornaBarraConfronto();
+  if (dati) { disegnaClassifica(); disegnaEsplora(); }
+}
+function inizializzaConfronto() {
+  if (!dati) return;
+  if (confronto.length < 2) {
+    const predefiniti = dati.titoli.slice(0, 2).map((t) => t.ticker);
+    confronto = [...new Set([...confronto, ...predefiniti])].slice(0, 2);
+    // La barra parte però da selezione esplicita: azzera i predefiniti visivi.
+    confronto = [];
+  }
+  const opzioni = dati.titoli.map((t) =>
+    `<option value="${esc(t.ticker)}">${esc(t.ticker)} · ${esc(t.nome)}</option>`).join("");
+  $("compareSelectA").innerHTML = opzioni;
+  $("compareSelectB").innerHTML = opzioni;
+  aggiornaBarraConfronto();
+}
+function apriConfronto(origine = "explore") {
+  if (!dati || confronto.length !== 2) return;
+  confrontoOrigine = origine;
+  $("compareSelectA").value = confronto[0];
+  $("compareSelectB").value = confronto[1];
+  mostraVista("compare");
+}
+$("compareOpen").addEventListener("click", () => apriConfronto("explore"));
+$("compareClear").addEventListener("click", () => {
+  confronto = []; aggiornaBarraConfronto();
+  if (dati) { disegnaClassifica(); disegnaEsplora(); }
+});
+$("compareBack").addEventListener("click", () => mostraVista(confrontoOrigine || "explore"));
+$("compareSwap").addEventListener("click", () => {
+  confronto = [confronto[1], confronto[0]];
+  $("compareSelectA").value = confronto[0];
+  $("compareSelectB").value = confronto[1];
+  aggiornaBarraConfronto(); disegnaConfronto();
+});
+[["compareSelectA", 0], ["compareSelectB", 1]].forEach(([id, indice]) => {
+  $(id).addEventListener("change", () => {
+    let scelto = $(id).value;
+    if (scelto === confronto[1 - indice]) {
+      const altro = dati.titoli.find((t) => t.ticker !== scelto);
+      confronto[1 - indice] = altro.ticker;
+      $(indice === 0 ? "compareSelectB" : "compareSelectA").value = altro.ticker;
+    }
+    confronto[indice] = scelto;
+    aggiornaBarraConfronto();
+    disegnaClassifica(); disegnaEsplora(); disegnaConfronto();
+  });
+});
+$("detailCompare").addEventListener("click", () => {
+  if (!tickerSelezionato) return;
+  if (!confronto.includes(tickerSelezionato)) {
+    confronto.push(tickerSelezionato);
+    if (confronto.length > 2) confronto = confronto.slice(-2);
+  }
+  aggiornaBarraConfronto();
+  if (confronto.length === 2) apriConfronto("explore");
+  else mostraVista("explore");
+});
+function disegnaConfronto() {
+  if (!dati || confronto.length !== 2) return;
+  const a = titolo(confronto[0]), b = titolo(confronto[1]);
+  if (!a || !b) return;
+  const testa = (t, classe) => `<div class="confronto-testa ${classe}">${logoHtml(t)}
+    <div><strong>${esc(t.ticker)}</strong><span>${esc(t.nome)}</span>
+    <span class="secondario">${esc(t.categoria)}${t.revolut ? ' · <span class="badge-revolut">Revolut</span>' : ""}</span></div>
+    <div class="confronto-punteggio"><b>${t.punteggio}</b><small>punteggio</small></div></div>`;
+  $("compareHeads").innerHTML = testa(a, "strumento-a") + testa(b, "strumento-b");
+  sistemaLoghi($("compareHeads"));
+  $("compareLegend").innerHTML =
+    `<span><i class="tratto confronto-a"></i> ${esc(a.ticker)} · ${esc(a.nome)}</span>` +
+    `<span><i class="tratto confronto-b"></i> ${esc(b.ticker)} · ${esc(b.nome)}</span>`;
+  disegnaGraficoConfronto(a, b);
+
+  const pctScenario = (t, mesi, tipo) => t.scenari && t.prezzo
+    ? (t.scenari[tipo][mesi] / t.prezzo - 1) * 100 : null;
+  const prezzoScenario = (t, mesi, tipo) => t.scenari
+    ? `${fmtPrezzo(t.scenari[tipo][mesi], t.valuta)} ${pctHtml(pctScenario(t, mesi, tipo))}` : "—";
+  const righe = [
+    ["Prezzo", fmtPrezzo(a.prezzo, a.valuta), fmtPrezzo(b.prezzo, b.valuta)],
+    ["Variazione oggi", pctHtml(a.variazione_giorno_pct, 2), pctHtml(b.variazione_giorno_pct, 2)],
+    ["Rendimento 1 mese", pctHtml(a.rendimenti_pct["1m"]), pctHtml(b.rendimenti_pct["1m"])],
+    ["Rendimento 3 mesi", pctHtml(a.rendimenti_pct["3m"]), pctHtml(b.rendimenti_pct["3m"])],
+    ["Rendimento 6 mesi", pctHtml(a.rendimenti_pct["6m"]), pctHtml(b.rendimenti_pct["6m"])],
+    ["Rendimento 12 mesi", pctHtml(a.rendimenti_pct["12m"]), pctHtml(b.rendimenti_pct["12m"])],
+    ["Punteggio totale", `<b>${a.punteggio}</b>`, `<b>${b.punteggio}</b>`],
+    ...ORDINE_PESI.map((chiave) => [
+      `${ETICHETTE[chiave]} (${dati.pesi[chiave]}%)`,
+      esc(a.sottopunteggi[chiave] ?? "—"), esc(b.sottopunteggi[chiave] ?? "—"),
+    ]),
+    ["Volatilità annua", a.volatilita_annualizzata_pct === null ? "—" : `${a.volatilita_annualizzata_pct}%`,
+      b.volatilita_annualizzata_pct === null ? "—" : `${b.volatilita_annualizzata_pct}%`],
+    ["Max drawdown 1 anno", pctHtml(a.max_drawdown_1a_pct), pctHtml(b.max_drawdown_1a_pct)],
+    ["Distanza dai massimi 52s", pctHtml(a.distanza_massimi_52s_pct), pctHtml(b.distanza_massimi_52s_pct)],
+    ["RSI 14", esc(a.rsi14 ?? "—"), esc(b.rsi14 ?? "—")],
+    ["Scenario base 3 mesi", prezzoScenario(a, 3, "base"), prezzoScenario(b, 3, "base")],
+    ["Scenario base 6 mesi", prezzoScenario(a, 6, "base"), prezzoScenario(b, 6, "base")],
+    ["Fascia scenari 6 mesi",
+      `${fmtPrezzo(a.scenari?.pessimistico[6], a.valuta)} – ${fmtPrezzo(a.scenari?.ottimistico[6], a.valuta)}`,
+      `${fmtPrezzo(b.scenari?.pessimistico[6], b.valuta)} – ${fmtPrezzo(b.scenari?.ottimistico[6], b.valuta)}`],
+  ];
+  $("compareTable").innerHTML =
+    `<div class="confronto-riga confronto-intestazione" role="row"><span>Indicatore</span><span>${esc(a.ticker)}</span><span>${esc(b.ticker)}</span></div>` +
+    righe.map(([nome, va, vb]) =>
+      `<div class="confronto-riga" role="row"><span class="confronto-nome">${esc(nome)}</span><span>${va}</span><span>${vb}</span></div>`).join("");
+}
+function disegnaGraficoConfronto(a, b) {
+  const canvas = $("compareChart"), ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const margine = { sinistra: 54, destra: 18, sopra: 18, sotto: 36 };
+  const scuro = document.documentElement.dataset.theme === "dark";
+  const coloreGriglia = scuro ? "rgba(255,255,255,0.14)" : "rgba(17,19,24,0.10)";
+  const coloreTesto = scuro ? "#c3c9d4" : "#4b5563";
+  const lunghezza = Math.min(a.serie.length, b.serie.length);
+  const serieA = a.serie.slice(-lunghezza), serieB = b.serie.slice(-lunghezza);
+  const norm = (serie) => serie.map((p) => p.chiusura / serie[0].chiusura * 100);
+  const valoriA = norm(serieA), valoriB = norm(serieB);
+  const tutti = [...valoriA, ...valoriB];
+  let min = Math.min(...tutti), max = Math.max(...tutti);
+  const pad = (max - min) * 0.08 || 1; min -= pad; max += pad;
+  const x = (i) => margine.sinistra + i / Math.max(lunghezza - 1, 1) * (W - margine.sinistra - margine.destra);
+  const y = (v) => margine.sopra + (1 - (v - min) / (max - min)) * (H - margine.sopra - margine.sotto);
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = "12px system-ui, sans-serif";
+  for (let i = 0; i <= 4; i++) {
+    const valore = min + (max - min) * i / 4, yy = y(valore);
+    ctx.strokeStyle = coloreGriglia;
+    ctx.beginPath(); ctx.moveTo(margine.sinistra, yy); ctx.lineTo(W - margine.destra, yy); ctx.stroke();
+    ctx.fillStyle = coloreTesto; ctx.textAlign = "right";
+    ctx.fillText(valore.toFixed(0), margine.sinistra - 8, yy + 4);
+  }
+  // Linea 100 di partenza
+  ctx.setLineDash([5, 5]); ctx.strokeStyle = coloreTesto;
+  ctx.beginPath(); ctx.moveTo(margine.sinistra, y(100)); ctx.lineTo(W - margine.destra, y(100)); ctx.stroke();
+  ctx.setLineDash([]);
+  const linea = (valori, colore) => {
+    ctx.beginPath();
+    valori.forEach((v, i) => i === 0 ? ctx.moveTo(x(i), y(v)) : ctx.lineTo(x(i), y(v)));
+    ctx.strokeStyle = colore; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x(valori.length - 1), y(valori.at(-1)), 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = colore; ctx.fill();
+  };
+  linea(valoriA, "#2563eb");
+  linea(valoriB, "#db2777");
+  ctx.fillStyle = coloreTesto; ctx.textAlign = "left";
+  ctx.fillText(serieA[0].data, margine.sinistra, H - 10);
+  ctx.textAlign = "right";
+  ctx.fillText(serieA.at(-1).data, W - margine.destra, H - 10);
+  $("compareChartNote").textContent =
+    `Entrambe le serie partono da 100 il ${serieA[0].data}: ${a.ticker} arriva a ${valoriA.at(-1).toFixed(1)}, ${b.ticker} a ${valoriB.at(-1).toFixed(1)}. Normalizzazione descrittiva, non una previsione.`;
+}
 
 /* ---------------- Dettaglio ---------------- */
 function mostraDettaglio(ticker) {

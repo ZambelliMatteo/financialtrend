@@ -408,3 +408,192 @@ h3 { margin: 30px 0 10px; font-size: 1.14rem; letter-spacing: -0.01em; }
   #exploreSearch { min-width: 0; width: 100%; }
   .nav-btn { font-size: 0.72rem; }
 }
+
+/* ---------- Correzione mobile + confronto (2026-12-28) ----------
+   Le righe strumento sono ora su due righe con griglie a colonne fisse:
+   niente colonna centrale schiacciata, badge mai spezzato, nessuna
+   sovrapposizione tra testo e punteggio a 360–430px. */
+:root { --font-size: 15px; --row-pad: 12px; }
+html[data-font="small"] { --font-size: 14px; }
+html[data-font="large"] { --font-size: 16.5px; }
+html[data-density="compact"] { --row-pad: 9px; }
+html[data-density="comfortable"] { --row-pad: 16px; }
+body { overflow-x: hidden; }
+.logo { font-size: clamp(1.9rem, 8vw, 3rem); }
+h2 { font-size: clamp(1.25rem, 5.4vw, 1.5rem); }
+h3 { font-size: 1.05rem; margin-top: 24px; }
+.contenitore { padding-left: 12px; padding-right: 12px; }
+.avviso, .pannello { padding: 18px; }
+
+.riga {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+  padding: var(--row-pad) 14px; border-radius: 22px;
+}
+.riga-riga { display: grid; align-items: center; min-width: 0; }
+.riga-alta { grid-template-columns: 24px 48px minmax(0, 1fr) 36px; gap: 10px; }
+.riga-bassa {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr) minmax(0, 0.9fr) 38px auto;
+  gap: 8px; padding-top: 10px; border-top: 1px solid var(--bordo);
+}
+.posizione { font-size: 1rem; }
+.logo-titolo { width: 48px; height: 48px; aspect-ratio: 1 / 1; flex: none; padding: 6px; border-radius: 15px; }
+.logo-grande { width: 68px; height: 68px; padding: 8px; border-radius: 19px; }
+.riga-identita { min-width: 0; display: grid; gap: 3px; }
+.riga .nome {
+  display: flex; align-items: baseline; gap: 7px; min-width: 0;
+  font-size: 1rem; line-height: 1.2; white-space: nowrap;
+}
+.riga .ticker { flex: none; font-weight: 850; }
+.riga .nome-titolo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.riga .sotto {
+  display: flex; align-items: center; gap: 7px; min-width: 0;
+  font-size: 0.8rem; line-height: 1.25; white-space: nowrap;
+}
+.riga .categoria { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge-revolut {
+  flex: none; margin-left: 0; white-space: nowrap; word-break: keep-all;
+  overflow-wrap: normal; hyphens: none; line-height: 1.35;
+}
+.fav-star { width: 36px; height: 40px; display: grid; place-items: center; padding: 0; font-size: 1.35rem; }
+.riga-metrica { min-width: 0; display: grid; gap: 1px; font-variant-numeric: tabular-nums; }
+.riga-metrica small {
+  color: var(--testo-2); font-size: 0.62rem; font-weight: 750;
+  letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap;
+}
+.riga-metrica b, .riga-metrica .pct { font-size: 0.95rem; white-space: nowrap; }
+.compare-toggle {
+  width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--vetro-bordo); background: var(--vetro); color: var(--testo-2);
+  font-size: 1.05rem; font-weight: 800; cursor: pointer;
+}
+.compare-toggle.attivo, .riga.in-confronto .compare-toggle {
+  background: var(--accent); border-color: transparent; color: #fff;
+}
+.riga.in-confronto { border-color: var(--accent); }
+.punteggio-chip { min-width: 64px; padding: 6px 8px; border-radius: 16px; }
+.punteggio-chip b { font-size: 1.22rem; }
+.punteggio-chip small { font-size: 0.58rem; }
+.mini-barra { margin-top: 0; }
+
+/* Avatar sempre rotondo, mai ovale */
+.account-avatar {
+  width: 62px; height: 62px; aspect-ratio: 1 / 1; flex: none;
+  border-radius: 50%; font-size: 1.45rem;
+}
+.account-box { min-width: 0; }
+.account-box > div { min-width: 0; }
+.account-nome { font-size: 1.25rem; overflow-wrap: anywhere; }
+
+/* Dettaglio, indicatori e barre su mobile */
+.dettaglio-azioni { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.dettaglio-azioni .back-btn { margin-bottom: 0; }
+.dettaglio-testa { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.dettaglio-identita { min-width: 0; gap: 12px; }
+.dettaglio-identita > div { min-width: 0; }
+#detailTitle { overflow-wrap: anywhere; }
+.dettaglio-prezzo #detailPrice { font-size: 1.55rem; }
+.dettaglio-punteggio span { font-size: 2.35rem; }
+.indicatori { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.indicatore { padding: 12px; min-width: 0; }
+.indicatore b { font-size: 1rem; overflow-wrap: anywhere; }
+.indicatore.principale b { font-size: 1.18rem; }
+.barra-riga { grid-template-columns: minmax(0, 1fr) 44px; gap: 6px 10px; }
+.barra-riga label { grid-column: 1 / -1; }
+.barra-riga .barra { min-width: 0; }
+.scenari-numeri { grid-template-columns: 1fr; }
+#priceChart, #compareChart {
+  width: 100%; height: auto; display: block; border-radius: 20px;
+  background: var(--vetro); border: 1px solid var(--vetro-bordo); box-shadow: var(--vetro-riflesso);
+}
+
+/* Filtri e controlli: scorrimento orizzontale pulito su mobile */
+.filtri { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+.filtri::-webkit-scrollbar { display: none; }
+.filtro, .peso-chip, .scelta { flex: none; white-space: nowrap; }
+.filtri-secondari { align-items: stretch; }
+#exploreSearch { width: 100%; min-width: 0; }
+.pannello-testa > div { min-width: 0; }
+.legenda-pesi { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; scrollbar-width: none; }
+.legenda-pesi::-webkit-scrollbar { display: none; }
+.legenda-intro { flex: none; }
+.select-vetro { max-width: 100%; }
+.scelte { gap: 7px; }
+.scelta { padding: 8px 14px; font-size: 0.92rem; }
+
+/* Confronto */
+.confronto-barra {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  border-radius: 20px; padding: 12px 14px; margin: 12px 0;
+  background: var(--vetro); border: 1px solid var(--vetro-bordo); box-shadow: var(--vetro-riflesso);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+}
+.confronto-barra .secondario { display: block; }
+.confronto-azioni { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+.confronto-azioni .back-btn { margin-bottom: 0; }
+.confronto-apri { margin-top: 0; padding: 10px 18px; }
+.confronto-apri:disabled { opacity: 0.45; cursor: not-allowed; }
+.confronto-selettori {
+  display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  gap: 8px; align-items: end; margin: 16px 0;
+}
+.confronto-selettori label { display: grid; gap: 6px; font-size: 0.82rem; font-weight: 750; color: var(--testo-2); min-width: 0; }
+.confronto-selettori select { width: 100%; min-width: 0; }
+.confronto-selettori .back-btn { margin-bottom: 0; width: 44px; height: 44px; padding: 0; }
+.confronto-teste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.confronto-testa {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: center;
+  border-radius: 20px; padding: 12px; background: var(--vetro);
+  border: 1px solid var(--vetro-bordo); box-shadow: var(--vetro-riflesso);
+}
+.confronto-testa.strumento-a { border-top: 4px solid #2563eb; }
+.confronto-testa.strumento-b { border-top: 4px solid #db2777; }
+.confronto-testa strong, .confronto-testa span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.confronto-punteggio { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 7px; }
+.confronto-punteggio b { font-size: 1.7rem; line-height: 1; color: var(--accent); }
+.confronto-punteggio small { color: var(--testo-2); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.62rem; }
+.tratto.confronto-a { background: #2563eb; }
+.tratto.confronto-b { background: #db2777; }
+.confronto-tabella { display: grid; overflow: hidden; border-radius: 20px; border: 1px solid var(--vetro-bordo); }
+.confronto-riga {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px; align-items: center; padding: 10px 12px; background: var(--vetro);
+  border-top: 1px solid var(--bordo); font-variant-numeric: tabular-nums;
+}
+.confronto-riga:first-child { border-top: 0; }
+.confronto-riga > span { min-width: 0; overflow-wrap: anywhere; }
+.confronto-riga > span:nth-child(2), .confronto-riga > span:nth-child(3) { text-align: right; }
+.confronto-intestazione { font-weight: 850; background: var(--vetro-forte); }
+.confronto-nome { color: var(--testo-2); font-size: 0.86rem; font-weight: 650; }
+
+/* Login e barra inferiore */
+.login-card { padding: 28px 22px; }
+.login-card .logo { font-size: 1.85rem; }
+.login-card h1 { font-size: 1.4rem; }
+.bottom-nav { left: 8px; right: 8px; }
+.nav-btn { font-size: 0.72rem; min-width: 0; }
+.nav-btn span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.piede { padding-bottom: calc(var(--nav-h) + 56px); }
+
+@media (max-width: 380px) {
+  .contenitore { padding-left: 8px; padding-right: 8px; }
+  .avviso, .pannello { padding: 14px; border-radius: 22px; }
+  .riga { padding-left: 10px; padding-right: 10px; }
+  .riga-alta { grid-template-columns: 20px 44px minmax(0, 1fr) 32px; gap: 8px; }
+  .logo-titolo { width: 44px; height: 44px; }
+  .riga-bassa { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 0.85fr) 34px auto; gap: 6px; }
+  .compare-toggle { width: 34px; height: 34px; }
+  .punteggio-chip { min-width: 56px; }
+  .punteggio-chip b { font-size: 1.08rem; }
+  .riga-metrica b, .riga-metrica .pct { font-size: 0.88rem; }
+  .confronto-selettori { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); }
+  .confronto-selettori .back-btn { width: 40px; height: 40px; }
+  .confronto-riga { padding: 9px; gap: 6px; font-size: 0.92rem; }
+}
+@media (min-width: 700px) {
+  .riga-alta { grid-template-columns: 34px 54px minmax(0, 1fr) 40px; }
+  .logo-titolo { width: 54px; height: 54px; }
+  .indicatori { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .scenari-numeri { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .barra-riga { grid-template-columns: 210px 1fr 52px; }
+  .barra-riga label { grid-column: auto; }
+}
