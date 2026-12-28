@@ -177,12 +177,13 @@ function mostraVista(vista) {
   if (vista === "compare" && dati) disegnaConfronto();
 }
 function aggiornaIndicatoreNav() {
-  const attivo = document.querySelector(".nav-btn.attivo");
+  // La posizione è calcolata in CSS (--nav-pos): l'indicatore resta sempre
+  // contenuto dentro la barra, senza misure JS che possono sporgere.
+  const pulsanti = [...document.querySelectorAll(".nav-btn")];
   const indicatore = document.querySelector(".nav-indicatore");
-  if (!attivo || !indicatore) return;
-  indicatore.style.width = `${attivo.offsetWidth}px`;
-  indicatore.style.height = `${attivo.offsetHeight}px`;
-  indicatore.style.transform = `translate(${attivo.offsetLeft}px, ${attivo.offsetTop}px)`;
+  if (!indicatore) return;
+  const pos = Math.max(0, pulsanti.findIndex((b) => b.classList.contains("attivo")));
+  indicatore.style.setProperty("--nav-pos", String(pos));
 }
 window.addEventListener("resize", aggiornaIndicatoreNav);
 document.querySelectorAll(".nav-btn").forEach((b) => {

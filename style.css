@@ -1050,3 +1050,101 @@ html[data-animations="off"] .mini-barra i, html[data-animations="off"] .barra i 
   .fav-star.pop, .fav-btn.pop, .scelta.attivo, .nav-btn.attivo .nav-icona,
   .vista-entrata .account-avatar { animation: none !important; }
 }
+
+/* ---------- Residui visivi mobile (2026-12-28k) ----------
+   Barra inferiore quasi completamente opaca, indicatore selezionato
+   contenuto dentro la barra (posizione calcolata in CSS, niente misure
+   JS che possono sporgere), icone nav allineate, nomi lunghi per intero
+   nelle card Top, luci di sfondo più tenui in alto e shine podio dietro
+   ai contenuti. Bolle e bounce restano come sono. */
+:root { --nav-bg: rgba(252, 253, 255, 0.985); }
+html[data-theme="dark"] { --nav-bg: rgba(15, 19, 29, 0.98); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --nav-bg: #fcfdff; }
+  html[data-theme="dark"] { --nav-bg: #0f131d; }
+}
+.bottom-nav {
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  padding: 6px;
+  overflow: hidden;
+}
+/* Indicatore: sempre dentro la barra, alto quanto lo spazio interno */
+.nav-indicatore {
+  left: 6px; top: 6px; z-index: 0;
+  width: calc((100% - 12px) / 4);
+  height: calc(100% - 12px);
+  border-radius: 22px;
+  transform: translateX(calc(var(--nav-pos, 0) * 100%));
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 900px) {
+  .bottom-nav { padding: 90px 6px 24px; }
+  .nav-indicatore {
+    left: 6px; top: 90px;
+    width: calc(100% - 12px); height: 84px;
+    transform: translateY(calc(var(--nav-pos, 0) * 84px));
+  }
+}
+/* Icone nav: stessa scatola, stessa baseline, dimensioni ottiche pareggiate */
+.nav-btn { gap: 3px; padding: 4px 2px; }
+.nav-icona {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  font-size: 1.28rem; line-height: 1;
+}
+.nav-btn[data-view="top"] .nav-icona { font-size: 1.34rem; }
+.nav-btn[data-view="explore"] .nav-icona { font-size: 1.62rem; }
+.nav-btn[data-view="settings"] .nav-icona { font-size: 1.3rem; }
+.nav-btn[data-view="account"] .nav-icona { font-size: 1.18rem; }
+.nav-btn > span:last-child { line-height: 1.15; }
+
+/* Nomi lunghi per intero nelle card Top: vanno a capo, niente ellissi */
+.riga-top .nome {
+  flex-wrap: wrap; white-space: normal; row-gap: 1px;
+}
+.riga-top .nome-titolo {
+  white-space: normal; overflow: visible; text-overflow: clip;
+  overflow-wrap: break-word; font-size: 0.96rem; line-height: 1.25;
+}
+
+/* Luci di sfondo più tenui in alto: titolo e sottotitolo sempre leggibili */
+body::before {
+  background:
+    radial-gradient(58vw 44vh at 8% -6%, rgba(56, 189, 248, 0.20), transparent 62%),
+    radial-gradient(52vw 46vh at 96% 4%, rgba(167, 139, 250, 0.22), transparent 62%),
+    radial-gradient(64vw 52vh at 50% 108%, rgba(52, 211, 153, 0.30), transparent 64%),
+    radial-gradient(40vw 36vh at 88% 72%, rgba(251, 191, 36, 0.22), transparent 62%),
+    var(--bg);
+}
+html[data-theme="dark"] body::before {
+  background:
+    radial-gradient(58vw 44vh at 8% -6%, rgba(14, 116, 233, 0.18), transparent 62%),
+    radial-gradient(52vw 46vh at 96% 4%, rgba(124, 58, 237, 0.20), transparent 62%),
+    radial-gradient(64vw 52vh at 50% 108%, rgba(5, 150, 105, 0.24), transparent 64%),
+    radial-gradient(40vw 36vh at 88% 72%, rgba(217, 119, 6, 0.18), transparent 62%),
+    var(--bg);
+}
+.bolle::before { left: -20vmax; top: -22vmax; opacity: 0.16; }
+.bolle::after { opacity: 0.2; }
+html[data-theme="dark"] .bolle::before, html[data-theme="dark"] .bolle::after { opacity: 0.12; }
+@keyframes respiro-luce {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.12; }
+  to { transform: translate3d(3vmax, 2vmax, 0) scale(1.14); opacity: 0.2; }
+}
+.testata { position: relative; }
+.logo, .sottotitolo, .aggiornamento { text-shadow: 0 1px 14px var(--bg), 0 0 3px var(--bg); }
+.sottotitolo { color: color-mix(in srgb, var(--testo) 76%, transparent); }
+.aggiornamento { color: color-mix(in srgb, var(--testo) 68%, transparent); }
+
+/* Shine podio: velo leggero dietro ai contenuti, mai sopra */
+.riga-top > * { position: relative; z-index: 1; }
+.riga-top.podio::after {
+  z-index: 0; width: 26%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+}
+@keyframes shine-podio {
+  0% { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
+  18% { opacity: 0.5; }
+  42%, 100% { transform: translateX(300%) skewX(-18deg); opacity: 0; }
+}
