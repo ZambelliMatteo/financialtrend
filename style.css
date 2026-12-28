@@ -906,3 +906,147 @@ body, h2, h3, .riga, .riga .nome, .riga .ticker, .riga .nome-titolo,
 .punteggio-chip { background: var(--accent-soft); }
 .punteggio-chip b { color: var(--accent); }
 .esplora-punteggio { color: var(--accent); }
+
+/* ---------- Bolle, luci e rimbalzi giocosi (2026-12-28j) ----------
+   Layer decorativo fisso dietro ai contenuti: bolle traslucide che
+   galleggiano piano e aloni che respirano. Opacità bassa, nessun
+   effetto su leggibilità, pointer-events none, niente overflow.
+   I bounce sono brevi e solo su ingressi/interazioni. */
+#appView { position: relative; z-index: 1; }
+.bolle {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  pointer-events: none;
+}
+/* Luci soffuse che respirano piano */
+.bolle::before, .bolle::after {
+  content: ""; position: absolute; border-radius: 50%;
+  filter: blur(48px); opacity: 0.32; will-change: transform, opacity;
+}
+.bolle::before {
+  width: 46vmax; height: 46vmax; left: -14vmax; top: -16vmax;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 65%);
+  animation: respiro-luce 13s ease-in-out infinite alternate;
+}
+.bolle::after {
+  width: 42vmax; height: 42vmax; right: -14vmax; bottom: -16vmax;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.5), transparent 65%);
+  animation: respiro-luce 16s ease-in-out -6s infinite alternate-reverse;
+}
+html[data-theme="dark"] .bolle::before, html[data-theme="dark"] .bolle::after { opacity: 0.22; }
+.bolla {
+  position: absolute; left: var(--x); bottom: -16vh;
+  width: var(--s); height: var(--s); border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0 12%, transparent 42%),
+    radial-gradient(circle at 50% 55%,
+      color-mix(in srgb, var(--tinta) 26%, transparent),
+      color-mix(in srgb, var(--tinta) 7%, transparent) 72%);
+  border: 1px solid color-mix(in srgb, var(--tinta) 34%, rgba(255, 255, 255, 0.35));
+  box-shadow: inset -6px -8px 16px color-mix(in srgb, var(--tinta) 18%, transparent),
+              inset 4px 6px 12px rgba(255, 255, 255, 0.35);
+  opacity: 0; will-change: transform, opacity;
+  animation: galleggia var(--dur) linear var(--rit) infinite;
+}
+html[data-theme="dark"] .bolla { opacity: 0; }
+@keyframes galleggia {
+  0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
+  9% { opacity: 0.5; }
+  50% { transform: translate3d(2.4vw, -58vh, 0) scale(1); opacity: 0.42; }
+  88% { opacity: 0.34; }
+  100% { transform: translate3d(-1.8vw, -122vh, 0) scale(1.05); opacity: 0; }
+}
+html[data-theme="dark"] .bolla { animation-name: galleggia-scuro; }
+@keyframes galleggia-scuro {
+  0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
+  9% { opacity: 0.34; }
+  50% { transform: translate3d(2.4vw, -58vh, 0) scale(1); opacity: 0.28; }
+  88% { opacity: 0.22; }
+  100% { transform: translate3d(-1.8vw, -122vh, 0) scale(1.05); opacity: 0; }
+}
+@keyframes respiro-luce {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.24; }
+  to { transform: translate3d(3vmax, 2vmax, 0) scale(1.14); opacity: 0.38; }
+}
+
+/* ----- Bounce delicati (ingressi e tocchi, mai in loop) ----- */
+@keyframes rimbalzo {
+  0% { transform: translateY(10px) scale(0.9); }
+  55% { transform: translateY(-4px) scale(1.06); }
+  75% { transform: translateY(2px) scale(0.98); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes pop-stella {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(1.45) rotate(14deg); }
+  65% { transform: scale(0.9) rotate(-6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes entrata-elastica {
+  0% { opacity: 0; transform: translateY(20px) scale(0.985); }
+  60% { opacity: 1; transform: translateY(-3px) scale(1.004); }
+  80% { transform: translateY(1.5px) scale(0.999); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes nav-rimbalzo {
+  0% { transform: translateY(2px) scale(0.92); }
+  55% { transform: translateY(-4px) scale(1.16); }
+  78% { transform: translateY(-1px) scale(1.04); }
+  100% { transform: translateY(-2px) scale(1.08); }
+}
+/* Logo: micro-rimbalzo all'ingresso */
+.logo { animation: rimbalzo 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both; transform-origin: 50% 100%; }
+/* Medaglie podio: bounce all'ingresso, sfalsato con le card */
+.medaglia {
+  animation: rimbalzo 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--ritardo, 0ms) + 260ms);
+}
+/* Card Top: entrata elastica morbida (il podio mantiene gradiente/shine) */
+.riga-top {
+  animation: entrata-elastica 0.65s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  animation-delay: var(--ritardo, 0ms);
+}
+.riga-top.podio {
+  animation: entrata-elastica 0.65s cubic-bezier(0.34, 1.4, 0.64, 1) both,
+             gradiente-podio 7s ease-in-out infinite;
+  animation-delay: var(--ritardo, 0ms), 0s;
+}
+/* Punteggio: piccolo pop quando la card entra (count-up con overshoot in JS) */
+.riga-top .punteggio-chip {
+  animation: rimbalzo 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--ritardo, 0ms) + 200ms);
+}
+/* Stella preferito e pulsante dettaglio: pop al tocco */
+.fav-star.pop, .fav-btn.pop { animation: pop-stella 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.fav-star { transition: transform 0.18s cubic-bezier(0.34, 1.8, 0.64, 1), color 0.16s ease; }
+.fav-star:hover { transform: scale(1.18) rotate(8deg); }
+/* Chip pesi, filtri e scelte: hover/tap con molla leggera */
+.peso-chip, .filtro, .scelta, .compare-toggle {
+  transition: transform 0.22s cubic-bezier(0.34, 1.8, 0.64, 1),
+              border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+.peso-chip:hover, .filtro:hover, .scelta:hover { transform: translateY(-2px) scale(1.03); }
+.peso-chip:active, .filtro:active, .scelta:active, .compare-toggle:active { transform: scale(0.94); }
+.scelta.attivo { animation: rimbalzo 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+/* Nav: icona attiva rimbalza quando la selezioni */
+.nav-btn.attivo .nav-icona { animation: nav-rimbalzo 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+/* Avatar Account: rimbalzo quando entri nella vista */
+.vista-entrata .account-avatar { animation: rimbalzo 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* ----- Interruttore "Animazioni e bolle" spento ----- */
+html[data-animations="off"] .bolle { display: none; }
+html[data-animations="off"] *, html[data-animations="off"] *::before,
+html[data-animations="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-animations="off"] .sparkline polyline { stroke-dashoffset: 0; }
+html[data-animations="off"] .mini-barra i, html[data-animations="off"] .barra i { width: var(--valore, 0%); }
+
+/* Movimento ridotto di sistema: bolle ferme/nascoste, niente bounce */
+@media (prefers-reduced-motion: reduce) {
+  .bolle { display: none; }
+  .logo, .medaglia, .riga-top, .riga-top.podio, .riga-top .punteggio-chip,
+  .fav-star.pop, .fav-btn.pop, .scelta.attivo, .nav-btn.attivo .nav-icona,
+  .vista-entrata .account-avatar { animation: none !important; }
+}

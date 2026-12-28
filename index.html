@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="light" data-font="normal" data-accent="blue" data-density="normal">
+<html lang="it" data-theme="light" data-font="normal" data-accent="blue" data-density="normal" data-animations="on">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FinancialTrend — Watchlist con punteggio trasparente</title>
 <meta name="description" content="FinancialTrend: watchlist di investimenti con punteggio trasparente, indicatori e scenari statistici. Strumento informativo, non consulenza finanziaria.">
-<link rel="stylesheet" href="style.css?v=20261228i">
+<link rel="stylesheet" href="style.css?v=20261228j">
 <script>
 /* Applica subito le preferenze salvate, senza lampeggi. Accesso libero. */
 try {
@@ -16,10 +16,27 @@ try {
   html.dataset.font = valida(pref.font, ["small", "normal", "large"], "normal");
   html.dataset.accent = valida(pref.accent, ["blue", "green", "violet", "orange"], "blue");
   html.dataset.density = valida(pref.density, ["compact", "normal", "comfortable"], "normal");
+  html.dataset.animations = valida(pref.animations, ["on", "off"], "on");
 } catch (e) { /* preferenze non disponibili: si usano quelle predefinite */ }
 </script>
 </head>
 <body>
+
+<!-- Sfondo decorativo: bolle e luci soffuse, nessun contenuto -->
+<div class="bolle" aria-hidden="true">
+  <span class="bolla" style="--x:4%;--s:54px;--dur:34s;--rit:-6s;--tinta:#38bdf8"></span>
+  <span class="bolla" style="--x:12%;--s:26px;--dur:26s;--rit:-18s;--tinta:#a78bfa"></span>
+  <span class="bolla" style="--x:21%;--s:74px;--dur:42s;--rit:-24s;--tinta:#34d399"></span>
+  <span class="bolla" style="--x:31%;--s:34px;--dur:29s;--rit:-3s;--tinta:#fbbf24"></span>
+  <span class="bolla" style="--x:42%;--s:20px;--dur:24s;--rit:-14s;--tinta:#38bdf8"></span>
+  <span class="bolla" style="--x:52%;--s:62px;--dur:38s;--rit:-29s;--tinta:#f472b6"></span>
+  <span class="bolla" style="--x:61%;--s:28px;--dur:27s;--rit:-9s;--tinta:#34d399"></span>
+  <span class="bolla" style="--x:70%;--s:84px;--dur:45s;--rit:-33s;--tinta:#818cf8"></span>
+  <span class="bolla" style="--x:79%;--s:24px;--dur:25s;--rit:-16s;--tinta:#fbbf24"></span>
+  <span class="bolla" style="--x:86%;--s:48px;--dur:33s;--rit:-21s;--tinta:#38bdf8"></span>
+  <span class="bolla" style="--x:93%;--s:32px;--dur:28s;--rit:-7s;--tinta:#a78bfa"></span>
+  <span class="bolla" style="--x:97%;--s:18px;--dur:22s;--rit:-12s;--tinta:#34d399"></span>
+</div>
 
 <div id="appView">
   <header class="testata">
@@ -213,6 +230,14 @@ try {
           </div>
         </div>
         <div class="impostazione">
+          <h3>Animazioni e bolle</h3>
+          <p class="secondario">Rimbalzi delicati e bolle colorate sullo sfondo. Se le spegni, l'interfaccia resta ferma e pulita.</p>
+          <div class="scelte" role="group" aria-label="Animazioni e bolle">
+            <button type="button" class="scelta" data-pref="animations" data-value="on">Attive</button>
+            <button type="button" class="scelta" data-pref="animations" data-value="off">Spente</button>
+          </div>
+        </div>
+        <div class="impostazione">
           <h3>Anteprima</h3>
           <div class="anteprima"><span class="logo-titolo"><span class="iniziali">FT</span></span><div><b>FinancialTrend</b><span class="secondario">Testo secondario di esempio</span></div><span class="pct su">+2,4%</span></div>
           <button type="button" id="resetPrefs" class="back-btn">Ripristina impostazioni predefinite</button>
@@ -256,6 +281,6 @@ try {
   </nav>
 </div>
 
-<script src="app.js?v=20261228i"></script>
+<script src="app.js?v=20261228j"></script>
 </body>
 </html>

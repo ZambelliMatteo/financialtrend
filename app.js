@@ -38,7 +38,11 @@ function toggleFav(ticker) {
 }
 
 const $ = (id) => document.getElementById(id);
-const motoRidotto = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Movimento ridotto se lo chiede il sistema o se Matteo ha spento
+   "Animazioni e bolle" nelle Impostazioni. */
+const motoRidotto = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  document.documentElement.dataset.animations === "off";
 
 /* Count-up elegante per punteggi: parte da 0 e arriva al valore finale
    in meno di un secondo; con prefers-reduced-motion mostra subito il valore. */
@@ -50,11 +54,13 @@ function animaNumeri(contenitore) {
       el.textContent = Number.isFinite(finale) ? finale.toFixed(1) : el.textContent;
       return;
     }
-    const inizio = performance.now(), durata = 750;
+    const inizio = performance.now(), durata = 800;
     const passo = (ora) => {
       const t = Math.min((ora - inizio) / durata, 1);
-      const morbido = 1 - Math.pow(1 - t, 3);
-      el.textContent = (finale * morbido).toFixed(1);
+      // easeOutBack delicato: supera appena il valore e si assesta (overshoot)
+      const c = 0.9, u = t - 1;
+      const morbido = 1 + (c + 1) * u * u * u + c * u * u;
+      el.textContent = (finale * Math.min(morbido, 1.03)).toFixed(1);
       if (t < 1) requestAnimationFrame(passo);
     };
     requestAnimationFrame(passo);
@@ -100,9 +106,10 @@ function applicaPreferenze(pref) {
   html.dataset.font = valida(pref.font, ["small", "normal", "large"], "normal");
   html.dataset.accent = valida(pref.accent, ["blue", "green", "violet", "orange"], "blue");
   html.dataset.density = valida(pref.density, ["compact", "normal", "comfortable"], "normal");
+  html.dataset.animations = valida(pref.animations, ["on", "off"], "on");
   document.querySelectorAll(".scelta").forEach((b) => {
     const valoreCorrente = pref[b.dataset.pref] ||
-      { theme: "light", font: "normal", accent: "blue", density: "normal", revolutDefault: "off" }[b.dataset.pref];
+      { theme: "light", font: "normal", accent: "blue", density: "normal", revolutDefault: "off", animations: "on" }[b.dataset.pref];
     b.classList.toggle("attivo", b.dataset.value === valoreCorrente);
   });
   // Se il dettaglio è aperto, ridisegna il grafico con i nuovi colori.
@@ -187,6 +194,8 @@ $("weightBack").addEventListener("click", () => mostraVista("top"));
 $("detailFav").addEventListener("click", () => {
   if (!tickerSelezionato) return;
   toggleFav(tickerSelezionato); aggiornaBottoneFav();
+  const b = $("detailFav");
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
   if (dati) { disegnaClassifica(); disegnaEsplora(); }
 });
 function aggiornaBottoneFav() {
@@ -400,7 +409,13 @@ function collegaRighe(contenitore) {
     stella.addEventListener("click", (evento) => {
       evento.stopPropagation();
       toggleFav(stella.dataset.fav);
-      disegnaClassifica(); disegnaEsplora(); aggiornaBottoneFav();
+      const attivo = isFav(stella.dataset.fav);
+      stella.textContent = attivo ? "★" : "☆";
+      stella.classList.toggle("attivo", attivo);
+      stella.classList.remove("pop"); void stella.offsetWidth; stella.classList.add("pop");
+      aggiornaBottoneFav();
+      // Lascia finire il rimbalzo della stella, poi risincronizza le liste.
+      setTimeout(() => { disegnaClassifica(); disegnaEsplora(); }, motoRidotto() ? 0 : 400);
     });
   });
 }
