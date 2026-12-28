@@ -327,7 +327,7 @@ h3 { margin: 30px 0 10px; font-size: 1.14rem; letter-spacing: -0.01em; }
 }
 
 /* ---------- Rifiniture: Esplora, pesi cliccabili, loghi, preferiti ---------- */
-.bottom-nav { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 899px) { .bottom-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .bottom-nav { grid-template-rows: repeat(4, 84px); } }
 .riga { grid-template-columns: 38px 56px minmax(0, 1fr) auto auto 34px; }
 .riga-centro { min-width: 0; }
@@ -1147,4 +1147,58 @@ html[data-theme="dark"] .bolle::before, html[data-theme="dark"] .bolle::after { 
   0% { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
   18% { opacity: 0.5; }
   42%, 100% { transform: translateX(300%) skewX(-18deg); opacity: 0; }
+}
+
+/* ---------- Navigazione desktop/mobile separata (2026-12-28l) ----------
+   Regole finali esplicite: la griglia mobile a 4 colonne vale solo sotto
+   900px; sopra 900px la barra è una sidebar verticale a una colonna.
+   Bolle, bounce e indicatore animato restano invariati. */
+@media (max-width: 899px) {
+  .bottom-nav {
+    left: 8px; right: 8px; top: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: auto; height: var(--nav-h);
+    padding: 6px; overflow: hidden;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+  }
+  .nav-indicatore {
+    left: 6px; top: 6px;
+    width: calc((100% - 12px) / 4);
+    height: calc(100% - 12px);
+    transform: translateX(calc(var(--nav-pos, 0) * 100%));
+  }
+  .nav-btn {
+    width: 100%; min-width: 0; min-height: 0;
+    padding: 4px 1px; gap: 3px; font-size: 0.7rem;
+  }
+  .nav-btn > span:last-child {
+    max-width: none; overflow: visible; text-overflow: clip;
+    white-space: nowrap; letter-spacing: -0.02em;
+  }
+}
+@media (min-width: 900px) {
+  body { padding-left: 128px; }
+  .bottom-nav {
+    left: 14px; right: auto; top: 14px; bottom: 14px;
+    width: 104px; height: auto;
+    padding: 90px 6px 24px; overflow: hidden;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, 84px);
+    align-content: start;
+  }
+  .nav-indicatore {
+    left: 6px; top: 90px;
+    width: calc(100% - 12px); height: 84px;
+    transform: translateY(calc(var(--nav-pos, 0) * 84px));
+  }
+  .nav-btn {
+    width: 100%; min-width: 0; min-height: 0;
+    padding: 6px 2px; gap: 4px; font-size: 0.72rem;
+  }
+  .nav-btn > span:last-child {
+    max-width: none; overflow: visible; text-overflow: clip;
+    white-space: nowrap; letter-spacing: -0.02em;
+  }
 }
