@@ -1,1 +1,185 @@
-{"descrizione":"Watchlist di FinancialTrend. Modifica liberamente: aggiungi o togli voci rispettando i campi ticker, nome, categoria e simbolo_stooq.","pesi":{"andamento":25,"diversificazione":10,"notizie":10,"rischio":10,"stabilita":15,"trend":20,"volumi":10},"titoli":[{"categoria":"Big Tech","nome":"Apple","simbolo_stooq":"aapl.us","ticker":"AAPL"},{"categoria":"Big Tech","nome":"Microsoft","simbolo_stooq":"msft.us","ticker":"MSFT"},{"categoria":"Big Tech","nome":"NVIDIA","simbolo_stooq":"nvda.us","ticker":"NVDA"},{"categoria":"Big Tech","nome":"Amazon","simbolo_stooq":"amzn.us","ticker":"AMZN"},{"categoria":"Big Tech","nome":"Alphabet (Google)","simbolo_stooq":"googl.us","ticker":"GOOGL"},{"categoria":"Big Tech","nome":"Meta Platforms","simbolo_stooq":"meta.us","ticker":"META"},{"categoria":"ETF ampi","nome":"SPDR S&P 500 ETF","simbolo_stooq":"spy.us","ticker":"SPY"},{"categoria":"ETF ampi","nome":"Invesco QQQ (Nasdaq-100)","simbolo_stooq":"qqq.us","ticker":"QQQ"},{"categoria":"ETF ampi","nome":"SPDR Dow Jones ETF","simbolo_stooq":"dia.us","ticker":"DIA"},{"categoria":"ETF ampi","nome":"iShares Russell 2000 ETF","simbolo_stooq":"iwm.us","ticker":"IWM"},{"categoria":"Difensivi e dividendi","nome":"Procter & Gamble","simbolo_stooq":"pg.us","ticker":"PG"},{"categoria":"Difensivi e dividendi","nome":"Coca-Cola","simbolo_stooq":"ko.us","ticker":"KO"},{"categoria":"Difensivi e dividendi","nome":"Johnson & Johnson","simbolo_stooq":"jnj.us","ticker":"JNJ"},{"categoria":"Difensivi e dividendi","nome":"JPMorgan Chase","simbolo_stooq":"jpm.us","ticker":"JPM"},{"categoria":"Difensivi e dividendi","nome":"Exxon Mobil","simbolo_stooq":"xom.us","ticker":"XOM"},{"categoria":"Internazionali","nome":"ASML Holding (Paesi Bassi)","simbolo_stooq":"asml.us","ticker":"ASML"},{"categoria":"Internazionali","nome":"SAP (Germania)","simbolo_stooq":"sap.us","ticker":"SAP"},{"categoria":"Internazionali","nome":"Novo Nordisk (Danimarca)","simbolo_stooq":"nvo.us","ticker":"NVO"},{"categoria":"Internazionali","nome":"Shell (Regno Unito)","simbolo_stooq":"shel.us","ticker":"SHEL"}]}
+{
+  "descrizione": "Watchlist di FinancialTrend. Modifica liberamente: ogni voce ha ticker, nome, categoria, simbolo_stooq, dominio (per il logo) e revolut (disponibilita indicativa su Revolut per utente UE; verificare sempre in app).",
+  "pesi": {
+    "andamento": 25,
+    "diversificazione": 10,
+    "notizie": 10,
+    "rischio": 10,
+    "stabilita": 15,
+    "trend": 20,
+    "volumi": 10
+  },
+  "titoli": [
+    {
+      "categoria": "Big Tech",
+      "nome": "Apple",
+      "simbolo_stooq": "aapl.us",
+      "ticker": "AAPL",
+      "dominio": "apple.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "Big Tech",
+      "nome": "Microsoft",
+      "simbolo_stooq": "msft.us",
+      "ticker": "MSFT",
+      "dominio": "microsoft.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "Big Tech",
+      "nome": "NVIDIA",
+      "simbolo_stooq": "nvda.us",
+      "ticker": "NVDA",
+      "dominio": "nvidia.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "Big Tech",
+      "nome": "Amazon",
+      "simbolo_stooq": "amzn.us",
+      "ticker": "AMZN",
+      "dominio": "amazon.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "Big Tech",
+      "nome": "Alphabet (Google)",
+      "simbolo_stooq": "googl.us",
+      "ticker": "GOOGL",
+      "dominio": "google.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "Big Tech",
+      "nome": "Meta Platforms",
+      "simbolo_stooq": "meta.us",
+      "ticker": "META",
+      "dominio": "meta.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "ETF ampi",
+      "nome": "SPDR S&P 500 ETF",
+      "simbolo_stooq": "spy.us",
+      "ticker": "SPY",
+      "dominio": "ssga.com",
+      "revolut": false,
+      "nota_revolut": "ETF USA: in UE di norma non disponibile ai clienti retail per PRIIPs; servono equivalenti UCITS."
+    },
+    {
+      "categoria": "ETF ampi",
+      "nome": "Invesco QQQ (Nasdaq-100)",
+      "simbolo_stooq": "qqq.us",
+      "ticker": "QQQ",
+      "dominio": "invesco.com",
+      "revolut": false,
+      "nota_revolut": "ETF USA: in UE di norma non disponibile ai clienti retail per PRIIPs; servono equivalenti UCITS."
+    },
+    {
+      "categoria": "ETF ampi",
+      "nome": "SPDR Dow Jones ETF",
+      "simbolo_stooq": "dia.us",
+      "ticker": "DIA",
+      "dominio": "ssga.com",
+      "revolut": false,
+      "nota_revolut": "ETF USA: in UE di norma non disponibile ai clienti retail per PRIIPs; servono equivalenti UCITS."
+    },
+    {
+      "categoria": "ETF ampi",
+      "nome": "iShares Russell 2000 ETF",
+      "simbolo_stooq": "iwm.us",
+      "ticker": "IWM",
+      "dominio": "ishares.com",
+      "revolut": false,
+      "nota_revolut": "ETF USA: in UE di norma non disponibile ai clienti retail per PRIIPs; servono equivalenti UCITS."
+    },
+    {
+      "categoria": "Difensivi e dividendi",
+      "nome": "Procter & Gamble",
+      "simbolo_stooq": "pg.us",
+      "ticker": "PG",
+      "dominio": "pg.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "Difensivi e dividendi",
+      "nome": "Coca-Cola",
+      "simbolo_stooq": "ko.us",
+      "ticker": "KO",
+      "dominio": "coca-colacompany.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "Difensivi e dividendi",
+      "nome": "Johnson & Johnson",
+      "simbolo_stooq": "jnj.us",
+      "ticker": "JNJ",
+      "dominio": "jnj.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "Difensivi e dividendi",
+      "nome": "JPMorgan Chase",
+      "simbolo_stooq": "jpm.us",
+      "ticker": "JPM",
+      "dominio": "jpmorganchase.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "Difensivi e dividendi",
+      "nome": "Exxon Mobil",
+      "simbolo_stooq": "xom.us",
+      "ticker": "XOM",
+      "dominio": "exxonmobil.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app."
+    },
+    {
+      "categoria": "Internazionali",
+      "nome": "ASML Holding (Paesi Bassi)",
+      "simbolo_stooq": "asml.us",
+      "ticker": "ASML",
+      "dominio": "asml.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa: dipende da borsa e listino disponibili su Revolut."
+    },
+    {
+      "categoria": "Internazionali",
+      "nome": "SAP (Germania)",
+      "simbolo_stooq": "sap.us",
+      "ticker": "SAP",
+      "dominio": "sap.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa: dipende da borsa e listino disponibili su Revolut."
+    },
+    {
+      "categoria": "Internazionali",
+      "nome": "Novo Nordisk (Danimarca)",
+      "simbolo_stooq": "nvo.us",
+      "ticker": "NVO",
+      "dominio": "novonordisk.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa: dipende da borsa e listino disponibili su Revolut."
+    },
+    {
+      "categoria": "Internazionali",
+      "nome": "Shell (Regno Unito)",
+      "simbolo_stooq": "shel.us",
+      "ticker": "SHEL",
+      "dominio": "shell.com",
+      "revolut": true,
+      "nota_revolut": "Disponibilita indicativa: dipende da borsa e listino disponibili su Revolut."
+    }
+  ]
+}

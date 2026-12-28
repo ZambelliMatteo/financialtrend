@@ -1,6 +1,6 @@
 {
  "progetto": "FinancialTrend",
- "aggiornato_il": "2026-12-28T15:13:02+00:00",
+ "aggiornato_il": "2026-12-28T15:35:37+00:00",
  "data_snapshot": "2026-12-28",
  "disclaimer": "Strumento informativo: il punteggio riassume criteri dichiarati e modificabili (vedi pesi) e non è consulenza finanziaria né una raccomandazione di investimento. Gli scenari futuri sono fasce statistiche basate sul passato, non previsioni. La decisione di investire resta sempre tua.",
  "pesi": {
@@ -17,24 +17,27 @@
    "ticker": "PG",
    "nome": "Procter & Gamble",
    "categoria": "Difensivi e dividendi",
+   "dominio": "pg.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 175.84,
-   "variazione_giorno_pct": -0.37,
+   "prezzo": 175.82,
+   "variazione_giorno_pct": -0.38,
    "rendimenti_pct": {
-    "1m": 1.51,
-    "3m": 18.77,
-    "6m": 20.12,
-    "12m": 25.23
+    "1m": 1.49,
+    "3m": 18.75,
+    "6m": 20.11,
+    "12m": 25.21
    },
    "sma50": 168.96,
    "sma200": 150.63,
-   "rsi14": 60.9,
+   "rsi14": 60.8,
    "volatilita_annualizzata_pct": 20.3,
    "max_drawdown_1a_pct": -15.5,
    "distanza_massimi_52s_pct": -0.7,
-   "volume_medio": 9404248,
-   "rapporto_volume_recente": 0.49,
+   "volume_medio": 9406812,
+   "rapporto_volume_recente": 0.5,
    "sentiment_notizie": 0.105,
    "notizie": [
     {
@@ -54,7 +57,7 @@
     }
    ],
    "sottopunteggi": {
-    "andamento": 78.4,
+    "andamento": 78.3,
     "trend": 86.8,
     "stabilita": 75.6,
     "rischio": 78.1,
@@ -73,31 +76,31 @@
      6
     ],
     "pessimistico": [
-     175.84,
-     165.92,
-     163.61,
-     162.5,
-     162.0,
-     161.88,
-     162.05
+     175.82,
+     165.9,
+     163.58,
+     162.47,
+     161.97,
+     161.85,
+     162.02
     ],
     "base": [
-     175.84,
-     178.86,
-     181.93,
-     185.06,
-     188.24,
-     191.47,
-     194.76
+     175.82,
+     178.83,
+     181.9,
+     185.03,
+     188.2,
+     191.43,
+     194.72
     ],
     "ottimistico": [
-     175.84,
-     192.8,
-     202.31,
-     210.75,
-     218.73,
-     226.46,
-     234.07
+     175.82,
+     192.77,
+     202.28,
+     210.72,
+     218.69,
+     226.42,
+     234.02
     ]
    },
    "serie": [
@@ -1099,13 +1102,13 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 175.84
+     "chiusura": 175.82
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
-   "correlazione_media": 0.106,
+   "correlazione_media": 0.105,
    "punteggio": 77.5,
    "posizione": 1
   },
@@ -1113,26 +1116,34 @@
    "ticker": "KO",
    "nome": "Coca-Cola",
    "categoria": "Difensivi e dividendi",
+   "dominio": "coca-colacompany.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 94.64,
-   "variazione_giorno_pct": 0.61,
+   "prezzo": 94.88,
+   "variazione_giorno_pct": 0.86,
    "rendimenti_pct": {
-    "1m": -2.48,
-    "3m": 9.16,
-    "6m": 15.83,
-    "12m": 38.37
+    "1m": -2.24,
+    "3m": 9.44,
+    "6m": 16.12,
+    "12m": 38.73
    },
    "sma50": 94.78,
    "sma200": 84.91,
-   "rsi14": 51.7,
+   "rsi14": 53.0,
    "volatilita_annualizzata_pct": 18.8,
    "max_drawdown_1a_pct": -7.9,
-   "distanza_massimi_52s_pct": -4.3,
-   "volume_medio": 18268556,
-   "rapporto_volume_recente": 0.55,
+   "distanza_massimi_52s_pct": -4.1,
+   "volume_medio": 18275341,
+   "rapporto_volume_recente": 0.56,
    "sentiment_notizie": 0.056,
    "notizie": [
+    {
+     "titolo": "What Could Coca-Cola Stock Be Worth In Three Years?",
+     "link": "https://www.trefis.com/stock/ko/articles/639063/coca-cola-stock-could-reach-117-if-sales-keep-growing/2026-12-28?.tsrc=rss",
+     "data": "Mon, 28 Dec 2026 15:00:07 +0000"
+    },
     {
      "titolo": "Berkshire Hathaway Will Crush the S&P 500 This Year—Warren Buffett’s 4 Favorite Dividend Stocks Will Help",
      "link": "https://247wallst.com/investing/2026/12/28/berkshire-hathaway-will-crush-the-sp-500-this-year-warren-buffetts-4-favorite-dividend-stocks-will-help/?.tsrc=rss",
@@ -1142,19 +1153,14 @@
      "titolo": "What Would $10,000 in Coca-Cola Look Like After Reinvesting Every Dividend for 15 Years?",
      "link": "https://247wallst.com/investing/2026/12/28/what-would-10000-in-coca-cola-look-like-after-reinvesting-every-dividend-for-15-years/?.tsrc=rss",
      "data": "Mon, 28 Dec 2026 14:33:59 +0000"
-    },
-    {
-     "titolo": "Kimberly-Clark vs. Coca-Cola: Which Dividend Stock Is a Better Buy?",
-     "link": "https://www.fool.com/coverage/better-buy/2026/12/28/kimberly-clark-vs-coca-cola-which-dividend-stock-is-a-better-buy/?.tsrc=rss",
-     "data": "Mon, 28 Dec 2026 10:26:02 +0000"
     }
    ],
    "sottopunteggi": {
-    "andamento": 74.5,
-    "trend": 78.2,
+    "andamento": 74.9,
+    "trend": 78.7,
     "stabilita": 77.9,
-    "rischio": 83.4,
-    "volumi": 84.1,
+    "rischio": 83.6,
+    "volumi": 84.3,
     "notizie": 52.2,
     "diversificazione": 81.0
    },
@@ -1169,31 +1175,31 @@
      6
     ],
     "pessimistico": [
-     94.64,
-     90.56,
-     90.27,
-     90.58,
-     91.21,
-     92.05,
-     93.04
+     94.88,
+     90.81,
+     90.53,
+     90.86,
+     91.51,
+     92.37,
+     93.39
     ],
     "base": [
-     94.64,
-     97.09,
-     99.61,
-     102.19,
-     104.84,
-     107.56,
-     110.35
+     94.88,
+     97.36,
+     99.9,
+     102.52,
+     105.19,
+     107.94,
+     110.76
     ],
     "ottimistico": [
-     94.64,
-     104.1,
-     109.92,
-     115.29,
-     120.51,
-     125.68,
-     130.87
+     94.88,
+     104.39,
+     110.25,
+     115.66,
+     120.92,
+     126.14,
+     131.38
     ]
    },
    "serie": [
@@ -1639,7 +1645,7 @@
     },
     {
      "data": "2026-06-09",
-     "chiusura": 79.9
+     "chiusura": 79.89
     },
     {
      "data": "2026-06-10",
@@ -2195,40 +2201,48 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 94.64
+     "chiusura": 94.88
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.057,
-   "punteggio": 76.0,
+   "punteggio": 76.3,
    "posizione": 2
   },
   {
    "ticker": "SHEL",
    "nome": "Shell (Regno Unito)",
    "categoria": "Internazionali",
+   "dominio": "shell.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa: dipende da borsa e listino disponibili su Revolut.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 98.29,
-   "variazione_giorno_pct": 0.25,
+   "prezzo": 98.19,
+   "variazione_giorno_pct": 0.15,
    "rendimenti_pct": {
-    "1m": 4.42,
-    "3m": 2.71,
-    "6m": 29.99,
-    "12m": 39.75
+    "1m": 4.32,
+    "3m": 2.6,
+    "6m": 29.86,
+    "12m": 39.61
    },
    "sma50": 98.57,
    "sma200": 90.58,
-   "rsi14": 56.4,
+   "rsi14": 56.2,
    "volatilita_annualizzata_pct": 24.8,
    "max_drawdown_1a_pct": -18.0,
-   "distanza_massimi_52s_pct": -8.8,
-   "volume_medio": 5183994,
+   "distanza_massimi_52s_pct": -8.9,
+   "volume_medio": 5187179,
    "rapporto_volume_recente": 0.56,
-   "sentiment_notizie": 0.0,
+   "sentiment_notizie": 0.053,
    "notizie": [
+    {
+     "titolo": "5 Major Energy M&A Deals of 2026 and What Lies Ahead in 2027",
+     "link": "https://finance.yahoo.com/energy/articles/5-major-energy-m-deals-141400354.html?.tsrc=rss",
+     "data": "Mon, 28 Dec 2026 14:14:00 +0000"
+    },
     {
      "titolo": "Zacks Industry Outlook Highlights ExxonMobil, Chevron, BP and Shell",
      "link": "https://finance.yahoo.com/energy/articles/zacks-industry-outlook-highlights-exxonmobil-061000450.html?.tsrc=rss",
@@ -2238,20 +2252,15 @@
      "titolo": "Oil Majors Face Growing Investor Interest in New Projects as Combined Cash Holdings Reach $138.6 Billion",
      "link": "https://investorshub.advfn.com/market-news/article/42228/oil-majors-face-growing-investor-interest-in-new-projects-as-combined-cash-holdings-reach-138-6-billion?.tsrc=rss",
      "data": "Fri, 25 Dec 2026 11:14:00 +0000"
-    },
-    {
-     "titolo": "4 Integrated Energy Stocks Backed by Favorable Industry Trends",
-     "link": "https://finance.yahoo.com/energy/articles/4-integrated-energy-stocks-backed-132600454.html?.tsrc=rss",
-     "data": "Thu, 24 Dec 2026 13:26:00 +0000"
     }
    ],
    "sottopunteggi": {
-    "andamento": 81.1,
-    "trend": 74.8,
+    "andamento": 80.9,
+    "trend": 74.6,
     "stabilita": 68.5,
-    "rischio": 69.4,
-    "volumi": 76.4,
-    "notizie": 50.0,
+    "rischio": 69.3,
+    "volumi": 76.6,
+    "notizie": 52.1,
     "diversificazione": 81.1
    },
    "scenari": {
@@ -2265,31 +2274,31 @@
      6
     ],
     "pessimistico": [
-     98.29,
-     91.98,
-     90.83,
-     90.48,
-     90.55,
-     90.88,
-     91.41
+     98.19,
+     91.88,
+     90.72,
+     90.37,
+     90.43,
+     90.75,
+     91.27
     ],
     "base": [
-     98.29,
-     100.82,
-     103.4,
-     106.06,
-     108.78,
-     111.57,
-     114.43
+     98.19,
+     100.71,
+     103.28,
+     105.92,
+     108.63,
+     111.41,
+     114.26
     ],
     "ottimistico": [
-     98.29,
-     110.5,
-     117.72,
-     124.31,
-     130.67,
-     136.96,
-     143.25
+     98.19,
+     110.38,
+     117.58,
+     124.15,
+     130.5,
+     136.76,
+     143.03
     ]
    },
    "serie": [
@@ -3291,37 +3300,40 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 98.29
+     "chiusura": 98.19
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.056,
-   "punteggio": 73.2,
+   "punteggio": 73.3,
    "posizione": 3
   },
   {
    "ticker": "AAPL",
    "nome": "Apple",
    "categoria": "Big Tech",
+   "dominio": "apple.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 344.07,
-   "variazione_giorno_pct": -0.46,
+   "prezzo": 343.77,
+   "variazione_giorno_pct": -0.55,
    "rendimenti_pct": {
-    "1m": -3.24,
-    "3m": 1.75,
-    "6m": 22.32,
-    "12m": 26.1
+    "1m": -3.32,
+    "3m": 1.66,
+    "6m": 22.21,
+    "12m": 25.99
    },
-   "sma50": 345.63,
+   "sma50": 345.62,
    "sma200": 312.38,
-   "rsi14": 51.3,
+   "rsi14": 51.0,
    "volatilita_annualizzata_pct": 25.4,
    "max_drawdown_1a_pct": -12.7,
-   "distanza_massimi_52s_pct": -4.0,
-   "volume_medio": 43721666,
+   "distanza_massimi_52s_pct": -4.1,
+   "volume_medio": 43734261,
    "rapporto_volume_recente": 0.52,
    "sentiment_notizie": 0.05,
    "notizie": [
@@ -3331,22 +3343,22 @@
      "data": "Mon, 28 Dec 2026 11:00:00 +0000"
     },
     {
+     "titolo": "Stock Of The Year: Apple",
+     "link": "https://247wallst.com/investing/2026/12/28/stock-of-the-year-apple/?.tsrc=rss",
+     "data": "Mon, 28 Dec 2026 15:13:28 +0000"
+    },
+    {
      "titolo": "Apple Led the Magnificent Seven in 2026, but It Has 6 Sell Ratings Heading Into 2027. Here’s Why",
      "link": "https://247wallst.com/investing/2026/12/28/apple-led-the-magnificent-seven-in-2026-but-it-has-6-sell-ratings-heading-into-2027-heres-why/?.tsrc=rss",
      "data": "Mon, 28 Dec 2026 15:03:44 +0000"
-    },
-    {
-     "titolo": "Micron Just Landed Apple—Why 2027 Earnings Power Still Re-Rates It",
-     "link": "https://247wallst.com/investing/2026/12/28/micron-just-landed-apple-why-2027-earnings-power-still-re-rates-it/?.tsrc=rss",
-     "data": "Mon, 28 Dec 2026 14:17:33 +0000"
     }
    ],
    "sottopunteggi": {
-    "andamento": 69.7,
-    "trend": 77.0,
+    "andamento": 69.5,
+    "trend": 76.9,
     "stabilita": 67.6,
-    "rischio": 78.6,
-    "volumi": 87.1,
+    "rischio": 78.5,
+    "volumi": 87.2,
     "notizie": 52.0,
     "diversificazione": 70.2
    },
@@ -3361,31 +3373,31 @@
      6
     ],
     "pessimistico": [
-     344.07,
-     318.52,
-     311.53,
-     307.45,
-     304.85,
-     303.18,
-     302.16
+     343.77,
+     318.22,
+     311.21,
+     307.11,
+     304.49,
+     302.8,
+     301.76
     ],
     "base": [
-     344.07,
-     349.85,
-     355.72,
-     361.69,
-     367.76,
-     373.93,
-     380.21
+     343.77,
+     349.51,
+     355.36,
+     361.29,
+     367.33,
+     373.47,
+     379.71
     ],
     "ottimistico": [
-     344.07,
-     384.25,
-     406.18,
-     425.49,
-     443.65,
-     461.19,
-     478.42
+     343.77,
+     383.89,
+     405.77,
+     425.03,
+     443.14,
+     460.63,
+     477.8
     ]
    },
    "serie": [
@@ -4387,39 +4399,42 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 344.07
+     "chiusura": 343.77
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
-   "correlazione_media": 0.204,
-   "punteggio": 71.8,
+   "correlazione_media": 0.203,
+   "punteggio": 71.7,
    "posizione": 4
   },
   {
    "ticker": "XOM",
    "nome": "Exxon Mobil",
    "categoria": "Difensivi e dividendi",
+   "dominio": "exxonmobil.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 160.76,
-   "variazione_giorno_pct": 0.37,
+   "prezzo": 160.5,
+   "variazione_giorno_pct": 0.21,
    "rendimenti_pct": {
-    "1m": 1.69,
-    "3m": -0.46,
-    "6m": 19.67,
-    "12m": 38.41
+    "1m": 1.53,
+    "3m": -0.62,
+    "6m": 19.48,
+    "12m": 38.19
    },
-   "sma50": 165.31,
+   "sma50": 165.3,
    "sma200": 156.14,
-   "rsi14": 53.3,
+   "rsi14": 52.8,
    "volatilita_annualizzata_pct": 28.0,
    "max_drawdown_1a_pct": -21.2,
-   "distanza_massimi_52s_pct": -13.6,
-   "volume_medio": 13419535,
-   "rapporto_volume_recente": 0.62,
-   "sentiment_notizie": 0.2,
+   "distanza_massimi_52s_pct": -13.7,
+   "volume_medio": 13425664,
+   "rapporto_volume_recente": 0.63,
+   "sentiment_notizie": 0.15,
    "notizie": [
     {
      "titolo": "Zacks Industry Outlook Highlights ExxonMobil, Chevron, BP and Shell",
@@ -4438,12 +4453,12 @@
     }
    ],
    "sottopunteggi": {
-    "andamento": 73.0,
-    "trend": 64.5,
+    "andamento": 72.7,
+    "trend": 64.2,
     "stabilita": 63.5,
-    "rischio": 62.4,
-    "volumi": 87.3,
-    "notizie": 58.0,
+    "rischio": 62.3,
+    "volumi": 87.4,
+    "notizie": 56.0,
     "diversificazione": 86.2
    },
    "scenari": {
@@ -4457,31 +4472,31 @@
      6
     ],
     "pessimistico": [
-     160.76,
-     148.44,
-     145.64,
-     144.32,
-     143.76,
-     143.67,
-     143.92
+     160.5,
+     148.19,
+     145.37,
+     144.04,
+     143.46,
+     143.35,
+     143.58
     ],
     "base": [
-     160.76,
-     164.63,
-     168.6,
-     172.67,
-     176.83,
-     181.09,
-     185.46
+     160.5,
+     164.35,
+     168.29,
+     172.32,
+     176.46,
+     180.69,
+     185.02
     ],
     "ottimistico": [
-     160.76,
-     182.59,
-     195.18,
-     206.57,
-     217.51,
-     228.26,
-     238.99
+     160.5,
+     182.27,
+     194.82,
+     206.16,
+     217.04,
+     227.75,
+     238.42
     ]
    },
    "serie": [
@@ -5483,40 +5498,48 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 160.76
+     "chiusura": 160.5
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": -0.013,
-   "punteggio": 70.1,
+   "punteggio": 69.7,
    "posizione": 5
   },
   {
    "ticker": "AMZN",
    "nome": "Amazon",
    "categoria": "Big Tech",
+   "dominio": "amazon.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 274.07,
-   "variazione_giorno_pct": -0.05,
+   "prezzo": 274.24,
+   "variazione_giorno_pct": 0.01,
    "rendimenti_pct": {
-    "1m": 12.13,
-    "3m": 11.34,
-    "6m": 14.13,
-    "12m": 17.94
+    "1m": 12.2,
+    "3m": 11.41,
+    "6m": 14.2,
+    "12m": 18.01
    },
-   "sma50": 258.08,
+   "sma50": 258.09,
    "sma200": 251.21,
-   "rsi14": 63.5,
+   "rsi14": 63.7,
    "volatilita_annualizzata_pct": 34.4,
    "max_drawdown_1a_pct": -19.6,
-   "distanza_massimi_52s_pct": -3.5,
-   "volume_medio": 42837448,
-   "rapporto_volume_recente": 0.57,
+   "distanza_massimi_52s_pct": -3.4,
+   "volume_medio": 42853900,
+   "rapporto_volume_recente": 0.58,
    "sentiment_notizie": -0.053,
    "notizie": [
+    {
+     "titolo": "Stock Of The Year: Apple",
+     "link": "https://247wallst.com/investing/2026/12/28/stock-of-the-year-apple/?.tsrc=rss",
+     "data": "Mon, 28 Dec 2026 15:13:28 +0000"
+    },
     {
      "titolo": "Even on the Worst Day to Buy Amazon in the Dot-Com Bubble, $1,000 Still Became More Than $45,000",
      "link": "https://247wallst.com/investing/2026/12/28/even-on-the-worst-day-to-buy-amazon-in-the-dot-com-bubble-1000-still-became-more-than-45000/?.tsrc=rss",
@@ -5526,19 +5549,14 @@
      "titolo": "Burn $33.5B in Cash or Bank $18.6B? Amazon vs. Microsoft Just Exposed Who’s Actually Paying for AI",
      "link": "https://247wallst.com/investing/2026/12/28/burn-33-5b-in-cash-or-bank-18-6b-amazon-vs-microsoft-just-exposed-whos-actually-paying-for-ai/?.tsrc=rss",
      "data": "Mon, 28 Dec 2026 13:35:56 +0000"
-    },
-    {
-     "titolo": "SpaceX Has Launched More Than 130 Times This Year. Amazon Has Completed Barely Half Its Missions",
-     "link": "https://finance.yahoo.com/technology/articles/spacex-launched-more-130-times-122002127.html?.tsrc=rss",
-     "data": "Mon, 28 Dec 2026 12:20:02 +0000"
     }
    ],
    "sottopunteggi": {
-    "andamento": 72.8,
-    "trend": 75.6,
+    "andamento": 72.9,
+    "trend": 75.7,
     "stabilita": 53.3,
-    "rischio": 71.6,
-    "volumi": 88.4,
+    "rischio": 71.7,
+    "volumi": 88.5,
     "notizie": 47.9,
     "diversificazione": 69.8
    },
@@ -5553,31 +5571,31 @@
      6
     ],
     "pessimistico": [
-     274.07,
-     243.45,
-     232.99,
-     225.74,
-     220.1,
-     215.48,
-     211.56
+     274.24,
+     243.61,
+     233.16,
+     225.91,
+     220.28,
+     215.67,
+     211.76
     ],
     "base": [
-     274.07,
-     276.5,
-     278.95,
-     281.42,
-     283.91,
-     286.42,
-     288.96
+     274.24,
+     276.68,
+     279.15,
+     281.64,
+     284.14,
+     286.68,
+     289.23
     ],
     "ottimistico": [
-     274.07,
-     314.03,
-     333.96,
-     350.83,
-     366.22,
-     380.73,
-     394.68
+     274.24,
+     314.24,
+     334.21,
+     351.1,
+     366.52,
+     381.07,
+     395.05
     ]
    },
    "serie": [
@@ -6579,39 +6597,42 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 274.07
+     "chiusura": 274.24
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.209,
-   "punteggio": 69.1,
+   "punteggio": 69.2,
    "posizione": 6
   },
   {
    "ticker": "META",
    "nome": "Meta Platforms",
    "categoria": "Big Tech",
+   "dominio": "meta.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 728.77,
-   "variazione_giorno_pct": -1.1,
+   "prezzo": 728.4,
+   "variazione_giorno_pct": -1.15,
    "rendimenti_pct": {
-    "1m": 19.58,
-    "3m": 1.92,
-    "6m": 29.74,
-    "12m": 9.54
+    "1m": 19.52,
+    "3m": 1.86,
+    "6m": 29.67,
+    "12m": 9.48
    },
    "sma50": 648.35,
-   "sma200": 629.17,
-   "rsi14": 65.6,
+   "sma200": 629.16,
+   "rsi14": 65.5,
    "volatilita_annualizzata_pct": 43.2,
    "max_drawdown_1a_pct": -28.7,
-   "distanza_massimi_52s_pct": -6.2,
-   "volume_medio": 17848360,
+   "distanza_massimi_52s_pct": -6.3,
+   "volume_medio": 17855198,
    "rapporto_volume_recente": 0.47,
-   "sentiment_notizie": 0.105,
+   "sentiment_notizie": 0.053,
    "notizie": [
     {
      "titolo": "In 2027, we'll become bot bosses",
@@ -6619,23 +6640,23 @@
      "data": "Mon, 28 Dec 2026 13:40:35 +0000"
     },
     {
+     "titolo": "Digital Infrastructure World and Open Compute Project Foundation Unite Industry Leaders to Advance Megawatt-Scale AI Infrastructure",
+     "link": "https://finance.yahoo.com/technology/ai/articles/digital-infrastructure-world-open-compute-151000325.html?.tsrc=rss",
+     "data": "Mon, 28 Dec 2026 15:10:00 +0000"
+    },
+    {
      "titolo": "META near-term technical setup: bullish trend, crowded oscillators",
      "link": "https://finance.yahoo.com/markets/stocks/articles/meta-near-term-technical-setup-133657943.html?.tsrc=rss",
      "data": "Mon, 28 Dec 2026 13:36:57 +0000"
-    },
-    {
-     "titolo": "Could SpaceX Stock Repeat Facebook's IPO Success? Here's What a $10,000 Investment Could Be Worth by 2031.",
-     "link": "https://www.fool.com/investing/2026/12/27/could-spacex-stock-repeat-facebook-s-ipo-success-here-s-what-a-usd10-000-investment-could-be-worth-by-2031/?.tsrc=rss",
-     "data": "Mon, 28 Dec 2026 02:50:02 +0000"
     }
    ],
    "sottopunteggi": {
-    "andamento": 75.5,
+    "andamento": 75.4,
     "trend": 84.6,
     "stabilita": 39.4,
     "rischio": 60.0,
-    "volumi": 85.8,
-    "notizie": 54.2,
+    "volumi": 85.9,
+    "notizie": 52.1,
     "diversificazione": 72.9
    },
    "scenari": {
@@ -6649,31 +6670,31 @@
      6
     ],
     "pessimistico": [
-     728.77,
-     620.94,
-     581.03,
-     552.13,
-     528.87,
-     509.17,
-     491.99
+     728.4,
+     620.6,
+     580.68,
+     551.77,
+     528.5,
+     508.8,
+     491.61
     ],
     "base": [
-     728.77,
-     728.63,
-     728.49,
-     728.34,
-     728.2,
-     728.06,
-     727.92
+     728.4,
+     728.23,
+     728.05,
+     727.88,
+     727.71,
+     727.53,
+     727.36
     ],
     "ottimistico": [
-     728.77,
-     854.98,
-     913.36,
-     960.8,
-     1002.67,
-     1041.04,
-     1076.97
+     728.4,
+     854.52,
+     912.82,
+     960.19,
+     1002.0,
+     1040.3,
+     1076.16
     ]
    },
    "serie": [
@@ -7151,7 +7172,7 @@
     },
     {
      "data": "2026-06-22",
-     "chiusura": 562.97
+     "chiusura": 562.98
     },
     {
      "data": "2026-06-23",
@@ -7675,37 +7696,40 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 728.77
+     "chiusura": 728.4
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.167,
-   "punteggio": 69.0,
+   "punteggio": 68.8,
    "posizione": 7
   },
   {
    "ticker": "JNJ",
    "nome": "Johnson & Johnson",
    "categoria": "Difensivi e dividendi",
+   "dominio": "jnj.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 258.83,
-   "variazione_giorno_pct": 0.42,
+   "prezzo": 259.02,
+   "variazione_giorno_pct": 0.49,
    "rendimenti_pct": {
-    "1m": -5.52,
-    "3m": -4.35,
-    "6m": 1.12,
-    "12m": 27.2
+    "1m": -5.45,
+    "3m": -4.28,
+    "6m": 1.19,
+    "12m": 27.3
    },
    "sma50": 266.6,
    "sma200": 251.04,
-   "rsi14": 45.1,
+   "rsi14": 45.4,
    "volatilita_annualizzata_pct": 21.5,
    "max_drawdown_1a_pct": -11.0,
-   "distanza_massimi_52s_pct": -9.0,
-   "volume_medio": 7758209,
+   "distanza_massimi_52s_pct": -8.9,
+   "volume_medio": 7760444,
    "rapporto_volume_recente": 0.45,
    "sentiment_notizie": -0.1,
    "notizie": [
@@ -7726,11 +7750,11 @@
     }
    ],
    "sottopunteggi": {
-    "andamento": 55.6,
-    "trend": 64.8,
+    "andamento": 55.7,
+    "trend": 64.9,
     "stabilita": 73.7,
-    "rischio": 76.6,
-    "volumi": 82.4,
+    "rischio": 76.7,
+    "volumi": 82.5,
     "notizie": 46.0,
     "diversificazione": 76.8
    },
@@ -7745,31 +7769,31 @@
      6
     ],
     "pessimistico": [
-     258.83,
-     243.44,
-     239.87,
-     238.17,
-     237.42,
-     237.27,
-     237.55
+     259.02,
+     243.63,
+     240.07,
+     238.38,
+     237.64,
+     237.51,
+     237.8
     ],
     "base": [
-     258.83,
-     263.57,
-     268.39,
-     273.3,
-     278.3,
-     283.39,
-     288.58
+     259.02,
+     263.77,
+     268.61,
+     273.54,
+     278.56,
+     283.68,
+     288.88
     ],
     "ottimistico": [
-     258.83,
-     285.36,
-     300.3,
-     313.61,
-     326.22,
-     338.48,
-     350.56
+     259.02,
+     285.58,
+     300.55,
+     313.89,
+     326.53,
+     338.82,
+     350.94
     ]
    },
    "serie": [
@@ -8771,29 +8795,32 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 258.83
+     "chiusura": 259.02
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.114,
-   "punteggio": 66.1,
+   "punteggio": 66.2,
    "posizione": 8
   },
   {
    "ticker": "SPY",
    "nome": "SPDR S&P 500 ETF",
    "categoria": "ETF ampi",
+   "dominio": "ssga.com",
+   "revolut": false,
+   "nota_revolut": "ETF USA: in UE di norma non disponibile ai clienti retail per PRIIPs; servono equivalenti UCITS.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 737.14,
+   "prezzo": 737.12,
    "variazione_giorno_pct": -0.42,
    "rendimenti_pct": {
-    "1m": 3.19,
-    "3m": -3.4,
+    "1m": 3.18,
+    "3m": -3.41,
     "6m": 0.05,
-    "12m": 7.96
+    "12m": 7.95
    },
    "sma50": 735.8,
    "sma200": 733.24,
@@ -8801,10 +8828,15 @@
    "volatilita_annualizzata_pct": 15.8,
    "max_drawdown_1a_pct": -11.6,
    "distanza_massimi_52s_pct": -5.1,
-   "volume_medio": 50973447,
+   "volume_medio": 50990597,
    "rapporto_volume_recente": 0.63,
-   "sentiment_notizie": 0.15,
+   "sentiment_notizie": 0.05,
    "notizie": [
+    {
+     "titolo": "6 Biotech ETFs That Crushed S&P 500 in 2026: What's in Store for 2027?",
+     "link": "https://finance.yahoo.com/healthcare/articles/6-biotech-etfs-crushed-p-140000331.html?.tsrc=rss",
+     "data": "Mon, 28 Dec 2026 14:00:00 +0000"
+    },
     {
      "titolo": "4 Commodity ETFs that Thumped the S&P 500 in 2026",
      "link": "https://finance.yahoo.com/markets/commodities/articles/4-commodity-etfs-thumped-p-130000701.html?.tsrc=rss",
@@ -8814,11 +8846,6 @@
      "titolo": "If a Recession Is Coming, History Says This Is the Single Best Investing Move to Make Right Now",
      "link": "https://www.fool.com/investing/2026/12/26/if-a-recession-is-coming-history-says-this-is-the-single-best-investing-move-to-make-right-now/?.tsrc=rss",
      "data": "Sat, 26 Dec 2026 20:50:02 +0000"
-    },
-    {
-     "titolo": "Do You Already Own $42,000 Of Nvidia And Anthropic?",
-     "link": "https://www.trefis.com/stock/ant/articles/638670/you-may-already-own-42-000-of-nvidia-and-anthropic-add-more/2026-12-28?.tsrc=rss",
-     "data": "Mon, 28 Dec 2026 14:55:05 +0000"
     }
    ],
    "sottopunteggi": {
@@ -8826,8 +8853,8 @@
     "trend": 59.7,
     "stabilita": 82.7,
     "rischio": 78.9,
-    "volumi": 89.8,
-    "notizie": 56.0,
+    "volumi": 89.9,
+    "notizie": 52.0,
     "diversificazione": 54.1
    },
    "scenari": {
@@ -8841,31 +8868,31 @@
      6
     ],
     "pessimistico": [
-     737.14,
-     699.01,
-     685.94,
-     676.92,
-     669.97,
-     664.32,
-     659.6
+     737.12,
+     698.99,
+     685.92,
+     676.89,
+     669.94,
+     664.3,
+     659.57
     ],
     "base": [
-     737.14,
-     741.09,
-     745.06,
-     749.05,
-     753.06,
-     757.09,
-     761.14
+     737.12,
+     741.07,
+     745.03,
+     749.02,
+     753.03,
+     757.06,
+     761.11
     ],
     "ottimistico": [
-     737.14,
-     785.7,
-     809.27,
-     828.86,
-     846.45,
-     862.81,
-     878.32
+     737.12,
+     785.68,
+     809.24,
+     828.83,
+     846.42,
+     862.78,
+     878.29
     ]
    },
    "serie": [
@@ -9867,38 +9894,41 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 737.14
+     "chiusura": 737.12
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.42,
-   "punteggio": 65.2,
+   "punteggio": 64.8,
    "posizione": 9
   },
   {
    "ticker": "DIA",
    "nome": "SPDR Dow Jones ETF",
    "categoria": "ETF ampi",
+   "dominio": "ssga.com",
+   "revolut": false,
+   "nota_revolut": "ETF USA: in UE di norma non disponibile ai clienti retail per PRIIPs; servono equivalenti UCITS.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 503.49,
-   "variazione_giorno_pct": -0.21,
+   "prezzo": 503.92,
+   "variazione_giorno_pct": -0.12,
    "rendimenti_pct": {
-    "1m": 0.68,
-    "3m": -1.69,
-    "6m": -2.8,
-    "12m": 4.9
+    "1m": 0.76,
+    "3m": -1.6,
+    "6m": -2.72,
+    "12m": 4.99
    },
-   "sma50": 507.52,
+   "sma50": 507.53,
    "sma200": 505.47,
-   "rsi14": 53.3,
+   "rsi14": 53.7,
    "volatilita_annualizzata_pct": 14.7,
    "max_drawdown_1a_pct": -11.6,
-   "distanza_massimi_52s_pct": -6.6,
-   "volume_medio": 3347452,
-   "rapporto_volume_recente": 0.43,
+   "distanza_massimi_52s_pct": -6.5,
+   "volume_medio": 3348630,
+   "rapporto_volume_recente": 0.44,
    "sentiment_notizie": 0.15,
    "notizie": [
     {
@@ -9918,11 +9948,11 @@
     }
    ],
    "sottopunteggi": {
-    "andamento": 49.6,
-    "trend": 58.0,
+    "andamento": 49.8,
+    "trend": 58.2,
     "stabilita": 84.5,
     "rischio": 77.8,
-    "volumi": 80.9,
+    "volumi": 81.0,
     "notizie": 56.0,
     "diversificazione": 52.8
    },
@@ -9937,31 +9967,31 @@
      6
     ],
     "pessimistico": [
-     503.49,
-     478.39,
-     469.22,
-     462.63,
-     457.37,
-     452.95,
-     449.12
+     503.92,
+     478.84,
+     469.69,
+     463.13,
+     457.9,
+     453.51,
+     449.71
     ],
     "base": [
-     503.49,
-     505.05,
-     506.61,
-     508.18,
-     509.75,
-     511.33,
-     512.91
+     503.92,
+     505.52,
+     507.12,
+     508.73,
+     510.34,
+     511.95,
+     513.58
     ],
     "ottimistico": [
-     503.49,
-     533.19,
-     546.98,
-     558.21,
-     568.14,
-     577.23,
-     585.76
+     503.92,
+     533.68,
+     547.53,
+     558.81,
+     568.79,
+     577.94,
+     586.51
     ]
    },
    "serie": [
@@ -10963,37 +10993,40 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 503.49
+     "chiusura": 503.92
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.438,
-   "punteggio": 63.4,
+   "punteggio": 63.5,
    "posizione": 10
   },
   {
    "ticker": "QQQ",
    "nome": "Invesco QQQ (Nasdaq-100)",
    "categoria": "ETF ampi",
+   "dominio": "invesco.com",
+   "revolut": false,
+   "nota_revolut": "ETF USA: in UE di norma non disponibile ai clienti retail per PRIIPs; servono equivalenti UCITS.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 676.74,
-   "variazione_giorno_pct": -0.6,
+   "prezzo": 676.09,
+   "variazione_giorno_pct": -0.7,
    "rendimenti_pct": {
-    "1m": 6.94,
-    "3m": -7.96,
-    "6m": -6.28,
-    "12m": 9.02
+    "1m": 6.84,
+    "3m": -8.05,
+    "6m": -6.37,
+    "12m": 8.92
    },
-   "sma50": 670.76,
+   "sma50": 670.75,
    "sma200": 687.04,
-   "rsi14": 55.2,
+   "rsi14": 55.0,
    "volatilita_annualizzata_pct": 24.4,
    "max_drawdown_1a_pct": -19.9,
    "distanza_massimi_52s_pct": -10.8,
-   "volume_medio": 46905429,
+   "volume_medio": 46923282,
    "rapporto_volume_recente": 0.6,
    "sentiment_notizie": 0.15,
    "notizie": [
@@ -11014,11 +11047,11 @@
     }
    ],
    "sottopunteggi": {
-    "andamento": 48.2,
-    "trend": 56.0,
+    "andamento": 48.0,
+    "trend": 55.8,
     "stabilita": 69.1,
     "rischio": 65.9,
-    "volumi": 89.0,
+    "volumi": 89.1,
     "notizie": 56.0,
     "diversificazione": 60.5
    },
@@ -11033,31 +11066,31 @@
      6
     ],
     "pessimistico": [
-     676.74,
-     621.28,
-     601.32,
-     587.09,
-     575.77,
-     566.31,
-     558.14
+     676.09,
+     620.63,
+     600.64,
+     586.37,
+     575.02,
+     565.52,
+     557.32
     ],
     "base": [
-     676.74,
-     679.94,
-     683.16,
-     686.39,
-     689.64,
-     692.9,
-     696.18
+     676.09,
+     679.23,
+     682.39,
+     685.57,
+     688.76,
+     691.96,
+     695.18
     ],
     "ottimistico": [
-     676.74,
-     744.15,
-     776.14,
-     802.5,
-     826.03,
-     847.8,
-     868.38
+     676.09,
+     743.38,
+     775.28,
+     801.55,
+     824.98,
+     846.67,
+     867.14
     ]
    },
    "serie": [
@@ -11091,7 +11124,7 @@
     },
     {
      "data": "2026-01-09",
-     "chiusura": 623.44
+     "chiusura": 623.43
     },
     {
      "data": "2026-01-12",
@@ -12059,37 +12092,40 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 676.74
+     "chiusura": 676.09
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.334,
-   "punteggio": 60.8,
+   "punteggio": 60.7,
    "posizione": 11
   },
   {
    "ticker": "MSFT",
    "nome": "Microsoft",
    "categoria": "Big Tech",
+   "dominio": "microsoft.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 464.86,
-   "variazione_giorno_pct": -0.38,
+   "prezzo": 464.43,
+   "variazione_giorno_pct": -0.47,
    "rendimenti_pct": {
-    "1m": -5.12,
-    "3m": -8.54,
-    "6m": 26.61,
-    "12m": -3.96
+    "1m": -5.21,
+    "3m": -8.62,
+    "6m": 26.49,
+    "12m": -4.05
    },
-   "sma50": 493.68,
+   "sma50": 493.67,
    "sma200": 449.4,
-   "rsi14": 49.0,
+   "rsi14": 48.8,
    "volatilita_annualizzata_pct": 34.8,
    "max_drawdown_1a_pct": -27.3,
-   "distanza_massimi_52s_pct": -16.2,
-   "volume_medio": 25535086,
+   "distanza_massimi_52s_pct": -16.3,
+   "volume_medio": 25542402,
    "rapporto_volume_recente": 0.54,
    "sentiment_notizie": -0.15,
    "notizie": [
@@ -12104,17 +12140,17 @@
      "data": "Mon, 28 Dec 2026 12:00:00 +0000"
     },
     {
-     "titolo": "Hacks and outages push investors to price in companies’ tech dependence",
-     "link": "https://finance.yahoo.com/technology/articles/hacks-outages-push-investors-price-145039261.html?.tsrc=rss",
-     "data": "Mon, 28 Dec 2026 14:50:39 +0000"
+     "titolo": "Digital Infrastructure World and Open Compute Project Foundation Unite Industry Leaders to Advance Megawatt-Scale AI Infrastructure",
+     "link": "https://finance.yahoo.com/technology/ai/articles/digital-infrastructure-world-open-compute-151000325.html?.tsrc=rss",
+     "data": "Mon, 28 Dec 2026 15:10:00 +0000"
     }
    ],
    "sottopunteggi": {
-    "andamento": 56.0,
-    "trend": 65.9,
+    "andamento": 55.9,
+    "trend": 65.7,
     "stabilita": 52.8,
-    "rischio": 54.0,
-    "volumi": 87.5,
+    "rischio": 53.9,
+    "volumi": 87.6,
     "notizie": 44.0,
     "diversificazione": 65.9
    },
@@ -12129,31 +12165,31 @@
      6
     ],
     "pessimistico": [
-     464.86,
-     405.36,
-     381.13,
-     362.81,
-     347.59,
-     334.38,
-     322.61
+     464.43,
+     404.95,
+     380.71,
+     362.38,
+     347.16,
+     333.94,
+     322.16
     ],
     "base": [
-     464.86,
-     460.97,
-     457.12,
-     453.3,
-     449.51,
-     445.75,
-     442.02
+     464.43,
+     460.51,
+     456.62,
+     452.77,
+     448.95,
+     445.16,
+     441.41
     ],
     "ottimistico": [
-     464.86,
-     524.22,
-     548.27,
-     566.36,
-     581.31,
-     594.21,
-     605.64
+     464.43,
+     523.69,
+     547.67,
+     565.7,
+     580.59,
+     593.43,
+     604.8
     ]
    },
    "serie": [
@@ -13155,7 +13191,7 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 464.86
+     "chiusura": 464.43
     }
    ],
    "note": [
@@ -13169,23 +13205,26 @@
    "ticker": "IWM",
    "nome": "iShares Russell 2000 ETF",
    "categoria": "ETF ampi",
+   "dominio": "ishares.com",
+   "revolut": false,
+   "nota_revolut": "ETF USA: in UE di norma non disponibile ai clienti retail per PRIIPs; servono equivalenti UCITS.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 267.79,
-   "variazione_giorno_pct": -0.1,
+   "prezzo": 268.16,
+   "variazione_giorno_pct": 0.03,
    "rendimenti_pct": {
-    "1m": 0.0,
-    "3m": -3.98,
-    "6m": -9.83,
-    "12m": 7.12
+    "1m": 0.14,
+    "3m": -3.85,
+    "6m": -9.71,
+    "12m": 7.27
    },
-   "sma50": 271.3,
+   "sma50": 271.31,
    "sma200": 278.72,
-   "rsi14": 49.7,
+   "rsi14": 50.3,
    "volatilita_annualizzata_pct": 19.2,
    "max_drawdown_1a_pct": -15.7,
-   "distanza_massimi_52s_pct": -11.6,
-   "volume_medio": 24910581,
+   "distanza_massimi_52s_pct": -11.5,
+   "volume_medio": 24919105,
    "rapporto_volume_recente": 0.53,
    "sentiment_notizie": 0.062,
    "notizie": [
@@ -13206,11 +13245,11 @@
     }
    ],
    "sottopunteggi": {
-    "andamento": 45.5,
-    "trend": 51.4,
+    "andamento": 45.7,
+    "trend": 51.6,
     "stabilita": 77.4,
-    "rischio": 69.7,
-    "volumi": 87.3,
+    "rischio": 69.8,
+    "volumi": 87.5,
     "notizie": 52.5,
     "diversificazione": 58.0
    },
@@ -13225,31 +13264,31 @@
      6
     ],
     "pessimistico": [
-     267.79,
-     250.51,
-     244.28,
-     239.84,
-     236.32,
-     233.37,
-     230.84
+     268.16,
+     250.88,
+     244.68,
+     240.26,
+     236.76,
+     233.83,
+     231.32
     ],
     "base": [
-     267.79,
-     268.92,
-     270.05,
-     271.19,
-     272.33,
-     273.47,
-     274.62
+     268.16,
+     269.32,
+     270.48,
+     271.65,
+     272.83,
+     274.01,
+     275.19
     ],
     "ottimistico": [
-     267.79,
-     288.68,
-     298.53,
-     306.62,
-     313.82,
-     320.46,
-     326.72
+     268.16,
+     289.11,
+     299.02,
+     307.15,
+     314.4,
+     321.09,
+     327.39
     ]
    },
    "serie": [
@@ -14251,37 +14290,40 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 267.79
+     "chiusura": 268.16
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.368,
-   "punteggio": 60.0,
+   "punteggio": 60.1,
    "posizione": 13
   },
   {
    "ticker": "SAP",
    "nome": "SAP (Germania)",
    "categoria": "Internazionali",
+   "dominio": "sap.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa: dipende da borsa e listino disponibili su Revolut.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 204.82,
-   "variazione_giorno_pct": -0.1,
+   "prezzo": 205.13,
+   "variazione_giorno_pct": 0.05,
    "rendimenti_pct": {
-    "1m": -2.17,
-    "3m": -2.14,
-    "6m": 32.23,
-    "12m": -15.15
+    "1m": -2.02,
+    "3m": -1.99,
+    "6m": 32.43,
+    "12m": -15.02
    },
-   "sma50": 217.37,
+   "sma50": 217.38,
    "sma200": 192.11,
-   "rsi14": 48.4,
+   "rsi14": 48.9,
    "volatilita_annualizzata_pct": 40.5,
    "max_drawdown_1a_pct": -40.2,
-   "distanza_massimi_52s_pct": -16.3,
-   "volume_medio": 2043947,
+   "distanza_massimi_52s_pct": -16.1,
+   "volume_medio": 2044574,
    "rapporto_volume_recente": 0.41,
    "sentiment_notizie": 0.059,
    "notizie": [
@@ -14302,11 +14344,11 @@
     }
    ],
    "sottopunteggi": {
-    "andamento": 59.3,
-    "trend": 68.2,
+    "andamento": 59.5,
+    "trend": 68.4,
     "stabilita": 43.8,
-    "rischio": 40.4,
-    "volumi": 71.5,
+    "rischio": 40.5,
+    "volumi": 71.6,
     "notizie": 52.4,
     "diversificazione": 71.3
    },
@@ -14321,31 +14363,31 @@
      6
     ],
     "pessimistico": [
-     204.82,
-     172.78,
-     159.09,
-     148.62,
-     139.88,
-     132.29,
-     125.53
+     205.13,
+     173.06,
+     159.37,
+     148.9,
+     140.16,
+     132.57,
+     125.81
     ],
     "base": [
-     204.82,
-     200.67,
-     196.59,
-     192.6,
-     188.69,
-     184.86,
-     181.11
+     205.13,
+     201.0,
+     196.94,
+     192.97,
+     189.07,
+     185.26,
+     181.52
     ],
     "ottimistico": [
-     204.82,
-     233.06,
-     242.93,
-     249.59,
-     254.53,
-     258.33,
-     261.3
+     205.13,
+     233.44,
+     243.36,
+     250.07,
+     255.04,
+     258.88,
+     261.89
     ]
    },
    "serie": [
@@ -15347,37 +15389,40 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 204.82
+     "chiusura": 205.13
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.188,
-   "punteggio": 58.6,
+   "punteggio": 58.7,
    "posizione": 14
   },
   {
    "ticker": "JPM",
    "nome": "JPMorgan Chase",
    "categoria": "Difensivi e dividendi",
+   "dominio": "jpmorganchase.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 311.1,
-   "variazione_giorno_pct": -0.13,
+   "prezzo": 311.24,
+   "variazione_giorno_pct": -0.08,
    "rendimenti_pct": {
-    "1m": -1.78,
-    "3m": -7.11,
-    "6m": -4.65,
-    "12m": -3.67
+    "1m": -1.73,
+    "3m": -7.07,
+    "6m": -4.61,
+    "12m": -3.62
    },
-   "sma50": 323.98,
+   "sma50": 323.99,
    "sma200": 324.45,
-   "rsi14": 48.2,
+   "rsi14": 48.4,
    "volatilita_annualizzata_pct": 22.7,
    "max_drawdown_1a_pct": -20.1,
-   "distanza_massimi_52s_pct": -14.4,
-   "volume_medio": 7515111,
+   "distanza_massimi_52s_pct": -14.3,
+   "volume_medio": 7517500,
    "rapporto_volume_recente": 0.79,
    "sentiment_notizie": -0.05,
    "notizie": [
@@ -15398,11 +15443,11 @@
     }
    ],
    "sottopunteggi": {
-    "andamento": 42.3,
-    "trend": 51.0,
+    "andamento": 42.4,
+    "trend": 51.1,
     "stabilita": 71.8,
     "rischio": 63.0,
-    "volumi": 91.9,
+    "volumi": 92.0,
     "notizie": 48.0,
     "diversificazione": 60.3
    },
@@ -15417,31 +15462,31 @@
      6
     ],
     "pessimistico": [
-     311.1,
-     284.57,
-     273.41,
-     264.82,
-     257.58,
-     251.2,
-     245.45
+     311.24,
+     284.71,
+     273.56,
+     264.98,
+     257.74,
+     251.37,
+     245.63
     ],
     "base": [
-     311.1,
-     309.47,
-     307.85,
-     306.23,
-     304.63,
-     303.03,
-     301.44
+     311.24,
+     309.63,
+     308.01,
+     306.41,
+     304.82,
+     303.23,
+     301.65
     ],
     "ottimistico": [
-     311.1,
-     336.55,
-     346.62,
-     354.12,
-     360.27,
-     365.55,
-     370.2
+     311.24,
+     336.72,
+     346.81,
+     354.32,
+     360.49,
+     365.79,
+     370.46
     ]
    },
    "serie": [
@@ -16443,7 +16488,7 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 311.1
+     "chiusura": 311.24
     }
    ],
    "note": [
@@ -16457,24 +16502,27 @@
    "ticker": "GOOGL",
    "nome": "Alphabet (Google)",
    "categoria": "Big Tech",
+   "dominio": "google.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 288.67,
-   "variazione_giorno_pct": -1.45,
+   "prezzo": 288.43,
+   "variazione_giorno_pct": -1.53,
    "rendimenti_pct": {
-    "1m": 5.78,
-    "3m": -15.71,
-    "6m": -18.26,
-    "12m": -7.84
+    "1m": 5.69,
+    "3m": -15.78,
+    "6m": -18.33,
+    "12m": -7.92
    },
    "sma50": 291.25,
    "sma200": 333.39,
-   "rsi14": 52.6,
+   "rsi14": 52.4,
    "volatilita_annualizzata_pct": 34.9,
    "max_drawdown_1a_pct": -34.7,
    "distanza_massimi_52s_pct": -28.2,
-   "volume_medio": 34403983,
-   "rapporto_volume_recente": 0.56,
+   "volume_medio": 34414119,
+   "rapporto_volume_recente": 0.57,
    "sentiment_notizie": 0.05,
    "notizie": [
     {
@@ -16488,14 +16536,14 @@
      "data": "Mon, 28 Dec 2026 12:00:00 +0000"
     },
     {
-     "titolo": "‘A Weaker NVIDIA Is Good for Broadcom, and Makes Near-Term Hypergrowth More Likely,’ Says Michael Burry. Broadcom Has Soared 32% in a Month",
-     "link": "https://247wallst.com/investing/2026/12/28/a-weaker-nvidia-is-good-for-broadcom-and-makes-near-term-hypergrowth-more-likely-says-michael-burry-broadcom-has-soared-32-in-a-month/?.tsrc=rss",
-     "data": "Mon, 28 Dec 2026 14:48:51 +0000"
+     "titolo": "Stock Of The Year: Apple",
+     "link": "https://247wallst.com/investing/2026/12/28/stock-of-the-year-apple/?.tsrc=rss",
+     "data": "Mon, 28 Dec 2026 15:13:28 +0000"
     }
    ],
    "sottopunteggi": {
-    "andamento": 32.3,
-    "trend": 36.8,
+    "andamento": 32.2,
+    "trend": 36.6,
     "stabilita": 52.5,
     "rischio": 37.3,
     "volumi": 88.2,
@@ -16513,31 +16561,31 @@
      6
     ],
     "pessimistico": [
-     288.67,
-     250.66,
-     234.79,
-     222.67,
-     212.55,
-     203.72,
-     195.84
+     288.43,
+     250.44,
+     234.56,
+     222.44,
+     212.31,
+     203.48,
+     195.59
     ],
     "base": [
-     288.67,
-     285.25,
-     281.88,
-     278.55,
-     275.25,
-     272.0,
-     268.78
+     288.43,
+     285.0,
+     281.61,
+     278.26,
+     274.95,
+     271.68,
+     268.45
     ],
     "ottimistico": [
-     288.67,
-     324.61,
-     338.42,
-     348.44,
-     356.46,
-     363.16,
-     368.9
+     288.43,
+     324.33,
+     338.1,
+     348.09,
+     356.08,
+     362.74,
+     368.46
     ]
    },
    "serie": [
@@ -17539,38 +17587,41 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 288.67
+     "chiusura": 288.43
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.219,
-   "punteggio": 48.0,
+   "punteggio": 47.9,
    "posizione": 16
   },
   {
    "ticker": "NVO",
    "nome": "Novo Nordisk (Danimarca)",
    "categoria": "Internazionali",
+   "dominio": "novonordisk.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa: dipende da borsa e listino disponibili su Revolut.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 40.15,
-   "variazione_giorno_pct": 1.38,
+   "prezzo": 40.24,
+   "variazione_giorno_pct": 1.59,
    "rendimenti_pct": {
-    "1m": -1.99,
-    "3m": 3.73,
-    "6m": -15.87,
-    "12m": -19.79
+    "1m": -1.78,
+    "3m": 3.95,
+    "6m": -15.69,
+    "12m": -19.62
    },
-   "sma50": 40.04,
+   "sma50": 40.05,
    "sma200": 42.21,
-   "rsi14": 51.4,
+   "rsi14": 51.8,
    "volatilita_annualizzata_pct": 44.8,
    "max_drawdown_1a_pct": -43.7,
-   "distanza_massimi_52s_pct": -34.1,
-   "volume_medio": 11442169,
-   "rapporto_volume_recente": 0.65,
+   "distanza_massimi_52s_pct": -34.0,
+   "volume_medio": 11448595,
+   "rapporto_volume_recente": 0.66,
    "sentiment_notizie": -0.105,
    "notizie": [
     {
@@ -17590,11 +17641,11 @@
     }
    ],
    "sottopunteggi": {
-    "andamento": 36.7,
-    "trend": 49.6,
+    "andamento": 37.0,
+    "trend": 50.0,
     "stabilita": 36.9,
-    "rischio": 23.3,
-    "volumi": 78.2,
+    "rischio": 23.4,
+    "volumi": 78.4,
     "notizie": 45.8,
     "diversificazione": 73.4
    },
@@ -17609,31 +17660,31 @@
      6
     ],
     "pessimistico": [
-     40.15,
-     33.13,
-     30.11,
-     27.82,
-     25.91,
-     24.26,
-     22.8
+     40.24,
+     33.2,
+     30.19,
+     27.89,
+     25.98,
+     24.33,
+     22.87
     ],
     "base": [
-     40.15,
-     39.1,
-     38.06,
-     37.06,
-     36.08,
-     35.13,
-     34.2
+     40.24,
+     39.19,
+     38.16,
+     37.16,
+     36.18,
+     35.24,
+     34.31
     ],
     "ottimistico": [
-     40.15,
-     46.14,
-     48.11,
-     49.38,
-     50.26,
-     50.88,
-     51.33
+     40.24,
+     46.25,
+     48.24,
+     49.51,
+     50.4,
+     51.04,
+     51.49
     ]
    },
    "serie": [
@@ -18635,29 +18686,32 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 40.15
+     "chiusura": 40.24
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.16,
-   "punteggio": 46.7,
+   "punteggio": 46.9,
    "posizione": 17
   },
   {
    "ticker": "ASML",
    "nome": "ASML Holding (Paesi Bassi)",
    "categoria": "Internazionali",
+   "dominio": "asml.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa: dipende da borsa e listino disponibili su Revolut.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 1381.25,
-   "variazione_giorno_pct": 2.73,
+   "prezzo": 1381.51,
+   "variazione_giorno_pct": 2.75,
    "rendimenti_pct": {
-    "1m": 6.0,
-    "3m": -21.92,
-    "6m": -26.46,
-    "12m": 30.43
+    "1m": 6.02,
+    "3m": -21.91,
+    "6m": -26.45,
+    "12m": 30.45
    },
    "sma50": 1432.84,
    "sma200": 1588.47,
@@ -18665,8 +18719,8 @@
    "volatilita_annualizzata_pct": 50.6,
    "max_drawdown_1a_pct": -37.2,
    "distanza_massimi_52s_pct": -30.4,
-   "volume_medio": 1673223,
-   "rapporto_volume_recente": 0.61,
+   "volume_medio": 1674705,
+   "rapporto_volume_recente": 0.62,
    "sentiment_notizie": 0.0,
    "notizie": [
     {
@@ -18687,10 +18741,10 @@
    ],
    "sottopunteggi": {
     "andamento": 38.0,
-    "trend": 33.8,
+    "trend": 33.9,
     "stabilita": 27.7,
     "rischio": 33.0,
-    "volumi": 87.3,
+    "volumi": 87.5,
     "notizie": 50.0,
     "diversificazione": 71.5
    },
@@ -18705,31 +18759,31 @@
      6
     ],
     "pessimistico": [
-     1381.25,
-     1158.52,
-     1084.39,
-     1033.49,
-     994.23,
-     962.18,
-     935.13
+     1381.51,
+     1158.75,
+     1084.62,
+     1033.72,
+     994.46,
+     962.43,
+     935.38
     ],
     "base": [
-     1381.25,
-     1397.17,
-     1413.26,
-     1429.55,
-     1446.02,
-     1462.68,
-     1479.54
+     1381.51,
+     1397.44,
+     1413.57,
+     1429.88,
+     1446.38,
+     1463.06,
+     1479.94
     ],
     "ottimistico": [
-     1381.25,
-     1684.97,
-     1841.88,
-     1977.39,
-     2103.12,
-     2223.53,
-     2340.88
+     1381.51,
+     1685.31,
+     1842.29,
+     1977.86,
+     2103.65,
+     2224.12,
+     2341.54
     ]
    },
    "serie": [
@@ -19063,7 +19117,7 @@
     },
     {
      "data": "2026-04-29",
-     "chiusura": 1390.45
+     "chiusura": 1390.44
     },
     {
      "data": "2026-04-30",
@@ -19731,7 +19785,7 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 1381.25
+     "chiusura": 1381.51
     }
    ],
    "note": [
@@ -19745,49 +19799,52 @@
    "ticker": "NVDA",
    "nome": "NVIDIA",
    "categoria": "Big Tech",
+   "dominio": "nvidia.com",
+   "revolut": true,
+   "nota_revolut": "Disponibilita indicativa su Revolut: verifica in app.",
    "fonte_prezzi": "Yahoo Finance",
    "data_ultimo_prezzo": "2026-12-28",
-   "prezzo": 139.92,
-   "variazione_giorno_pct": -1.35,
+   "prezzo": 139.76,
+   "variazione_giorno_pct": -1.46,
    "rendimenti_pct": {
-    "1m": -6.13,
-    "3m": -38.76,
-    "6m": -28.04,
-    "12m": -25.52
+    "1m": -6.24,
+    "3m": -38.84,
+    "6m": -28.12,
+    "12m": -25.61
    },
-   "sma50": 165.48,
+   "sma50": 165.47,
    "sma200": 197.35,
-   "rsi14": 46.2,
+   "rsi14": 46.1,
    "volatilita_annualizzata_pct": 52.9,
    "max_drawdown_1a_pct": -50.1,
-   "distanza_massimi_52s_pct": -41.4,
-   "volume_medio": 231000463,
-   "rapporto_volume_recente": 0.69,
-   "sentiment_notizie": -0.105,
+   "distanza_massimi_52s_pct": -41.5,
+   "volume_medio": 231112904,
+   "rapporto_volume_recente": 0.7,
+   "sentiment_notizie": -0.278,
    "notizie": [
+    {
+     "titolo": "Chip stocks fall as Trump lets AI chip export limits on China become law",
+     "link": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html?.tsrc=rss",
+     "data": "Mon, 28 Dec 2026 15:21:01 +0000"
+    },
     {
      "titolo": "Elon Musk is getting the Nvidia treatment that most companies can only dream of",
      "link": "https://finance.yahoo.com/technology/article/elon-musk-is-getting-the-nvidia-treatment-that-most-companies-can-only-dream-of-150348369.html?.tsrc=rss",
      "data": "Mon, 28 Dec 2026 15:03:48 +0000"
     },
     {
-     "titolo": "Stocks under pressure from strikes on Cuba, US chip export ban",
-     "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html?.tsrc=rss",
-     "data": "Mon, 28 Dec 2026 15:02:22 +0000"
-    },
-    {
-     "titolo": "Do You Already Own $42,000 Of Nvidia And Anthropic?",
-     "link": "https://www.trefis.com/stock/ant/articles/638670/you-may-already-own-42-000-of-nvidia-and-anthropic-add-more/2026-12-28?.tsrc=rss",
-     "data": "Mon, 28 Dec 2026 14:55:05 +0000"
+     "titolo": "History Says the Market Could Face Turmoil in 2027. 2 Strategies Can Turn Adversity Into Opportunity.",
+     "link": "https://www.fool.com/investing/2026/12/28/history-says-the-market-could-face-turmoil-in-2027-2-strategies-that-can-turn-adversity-into-opportunity/?.tsrc=rss",
+     "data": "Mon, 28 Dec 2026 15:20:02 +0000"
     }
    ],
    "sottopunteggi": {
-    "andamento": 6.0,
+    "andamento": 5.9,
     "trend": 21.2,
     "stabilita": 24.1,
     "rischio": 16.4,
-    "volumi": 91.4,
-    "notizie": 45.8,
+    "volumi": 91.6,
+    "notizie": 38.9,
     "diversificazione": 67.3
    },
    "scenari": {
@@ -19801,31 +19858,31 @@
      6
     ],
     "pessimistico": [
-     139.92,
-     110.97,
-     98.69,
-     89.44,
-     81.86,
-     75.38,
-     69.73
+     139.76,
+     110.82,
+     98.55,
+     89.31,
+     81.72,
+     75.25,
+     69.6
     ],
     "base": [
-     139.92,
-     134.94,
-     130.15,
-     125.52,
-     121.05,
-     116.75,
-     112.6
+     139.76,
+     134.77,
+     129.97,
+     125.33,
+     120.86,
+     116.55,
+     112.4
     ],
     "ottimistico": [
-     139.92,
-     164.11,
-     171.63,
-     176.15,
-     179.03,
-     180.82,
-     181.83
+     139.76,
+     163.9,
+     171.4,
+     175.89,
+     178.75,
+     180.52,
+     181.51
     ]
    },
    "serie": [
@@ -20827,14 +20884,14 @@
     },
     {
      "data": "2026-12-28",
-     "chiusura": 139.92
+     "chiusura": 139.76
     }
    ],
    "note": [
     "Stooq non disponibile (Stooq non ha restituito CSV (possibile verifica anti-bot)); usato ripiego Yahoo Finance"
    ],
    "correlazione_media": 0.243,
-   "punteggio": 31.4,
+   "punteggio": 30.8,
    "posizione": 19
   }
  ],

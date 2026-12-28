@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light" data-font="normal" data-accent="blue" data-density="normal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,65 +8,165 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="sfondo" aria-hidden="true"></div>
 
-<header class="testata">
-  <div class="logo">Financial<span>Trend</span></div>
-  <p class="sottotitolo">Watchlist con punteggio trasparente: criteri dichiarati, numeri in chiaro, decisione tua.</p>
-  <p class="aggiornamento">Dati aggiornati il <strong id="updatedAt">…</strong></p>
-</header>
+<!-- Schermata di accesso: le credenziali non sono nel codice, solo il loro hash SHA-256 in app.js -->
+<section id="loginView" class="login-wrap" aria-labelledby="loginTitle">
+  <form id="loginForm" class="login-card" autocomplete="off">
+    <div class="logo">Financial<span>Trend</span></div>
+    <h1 id="loginTitle">Accedi</h1>
+    <p class="muted">Inserisci le tue credenziali per vedere la dashboard.</p>
+    <label for="loginUsername">Username</label>
+    <input id="loginUsername" name="username" type="text" autocomplete="username" required>
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+    <p id="loginError" class="errori" role="alert" hidden>Credenziali non corrette. Riprova.</p>
+    <button class="primary-btn" type="submit">Entra</button>
+    <p class="login-note">Strumento informativo e didattico: non è consulenza finanziaria né una raccomandazione di investimento.</p>
+  </form>
+</section>
 
-<main class="contenitore">
-  <section class="avviso" id="disclaimerBox" role="note"></section>
+<div id="appView" hidden>
+  <header class="testata">
+    <div class="logo">Financial<span>Trend</span></div>
+    <p class="sottotitolo">Watchlist con punteggio trasparente: criteri dichiarati, numeri in chiaro, decisione tua.</p>
+    <p class="aggiornamento">Dati aggiornati il <strong id="updatedAt">…</strong></p>
+  </header>
 
-  <section class="pannello">
-    <div class="pannello-testa">
-      <h2>Classifica secondo i criteri</h2>
-      <input id="searchInput" type="search" placeholder="Cerca ticker o nome…" aria-label="Cerca nella watchlist">
-    </div>
-    <div class="filtri" id="categoryFilters" role="group" aria-label="Filtra per categoria"></div>
-    <div class="legenda-pesi" id="weightsLegend"></div>
-    <div id="rankingList" class="classifica"></div>
-    <p id="errorBox" class="errori" hidden></p>
-  </section>
+  <main class="contenitore">
+    <section class="avviso" id="disclaimerBox" role="note"></section>
 
-  <section class="pannello dettaglio" id="detailPanel" hidden>
-    <div class="dettaglio-testa">
-      <div>
-        <h2 id="detailTitle">—</h2>
-        <p id="detailMeta" class="meta"></p>
+    <!-- Vista Top / classifica -->
+    <section id="viewTop" class="vista">
+      <div class="pannello">
+        <div class="pannello-testa">
+          <h2>Top secondo i criteri</h2>
+          <input id="searchInput" type="search" placeholder="Cerca ticker o nome…" aria-label="Cerca nella watchlist">
+        </div>
+        <div class="filtri" id="categoryFilters" role="group" aria-label="Filtra per categoria"></div>
+        <div class="filtri-secondari">
+          <button type="button" id="revolutFilter" class="filtro filtro-revolut" aria-pressed="false">Solo acquistabili su Revolut</button>
+          <span class="nota-filtro">Disponibilità indicativa per utente UE: verifica sempre in app Revolut. Gli ETF USA di norma non sono disponibili ai retail UE (PRIIPs).</span>
+        </div>
+        <div class="legenda-pesi" id="weightsLegend"></div>
+        <div id="rankingList" class="classifica"></div>
+        <p id="errorBox" class="errori" hidden></p>
       </div>
-      <div class="dettaglio-punteggio">
-        <span id="detailScore">—</span>
-        <small>punteggio / 100</small>
+    </section>
+
+    <!-- Vista dettaglio titolo -->
+    <section id="viewDetail" class="vista" hidden>
+      <div class="pannello dettaglio" id="detailPanel">
+        <button type="button" id="backButton" class="back-btn">← Torna alla classifica</button>
+        <div class="dettaglio-testa">
+          <div class="dettaglio-identita">
+            <span id="detailLogo" class="logo-titolo logo-grande" aria-hidden="true"></span>
+            <div>
+              <h2 id="detailTitle">—</h2>
+              <p id="detailMeta" class="meta"></p>
+              <p id="detailRevolut" class="meta"></p>
+            </div>
+          </div>
+          <div class="dettaglio-punteggio">
+            <span id="detailScore">—</span>
+            <small>punteggio / 100</small>
+          </div>
+        </div>
+
+        <div class="indicatori" id="indicatorsGrid"></div>
+
+        <h3>Andamento e scenari statistici a 6 mesi</h3>
+        <p class="nota-grafico">La fascia a destra è uno <strong>scenario statistico</strong> (percentili 10–90 da volatilità e andamento storici), non una previsione: mostra l'incertezza possibile, non dove andrà il prezzo.</p>
+        <canvas id="priceChart" width="960" height="420" aria-label="Grafico storico e scenari statistici"></canvas>
+        <div class="legenda-grafico">
+          <span><i class="tratto storico"></i> Storico</span>
+          <span><i class="tratto base"></i> Scenario base</span>
+          <span><i class="tratto fascia"></i> Fascia pessimistico–ottimistico</span>
+        </div>
+        <div class="scenari-numeri" id="scenarioNumbers"></div>
+
+        <h3>Dettaglio del punteggio</h3>
+        <div id="scoreBars" class="barre-punteggio"></div>
+
+        <h3>Notizie recenti</h3>
+        <ul id="newsList" class="notizie"></ul>
+        <p id="detailNotes" class="note"></p>
       </div>
-    </div>
+    </section>
 
-    <div class="indicatori" id="indicatorsGrid"></div>
+    <!-- Vista impostazioni -->
+    <section id="viewSettings" class="vista" hidden>
+      <div class="pannello">
+        <h2>Impostazioni</h2>
+        <p class="muted">Le preferenze restano salvate in questo browser.</p>
 
-    <h3>Andamento e scenari statistici a 6 mesi</h3>
-    <p class="nota-grafico">La fascia a destra è uno <strong>scenario statistico</strong> (percentili 10–90 da volatilità e andamento storici), non una previsione: mostra l'incertezza possibile, non dove andrà il prezzo.</p>
-    <canvas id="priceChart" width="960" height="420" aria-label="Grafico storico e scenari statistici"></canvas>
-    <div class="legenda-grafico">
-      <span><i class="tratto storico"></i> Storico</span>
-      <span><i class="tratto base"></i> Scenario base</span>
-      <span><i class="tratto fascia"></i> Fascia pessimistico–ottimistico</span>
-    </div>
-    <div class="scenari-numeri" id="scenarioNumbers"></div>
+        <div class="impostazione">
+          <h3>Tema</h3>
+          <div class="scelte" role="group" aria-label="Tema">
+            <button type="button" class="scelta" data-pref="theme" data-value="light">Chiaro</button>
+            <button type="button" class="scelta" data-pref="theme" data-value="dark">Scuro</button>
+          </div>
+        </div>
 
-    <h3>Dettaglio del punteggio</h3>
-    <div id="scoreBars" class="barre-punteggio"></div>
+        <div class="impostazione">
+          <h3>Dimensione testo</h3>
+          <div class="scelte" role="group" aria-label="Dimensione testo">
+            <button type="button" class="scelta" data-pref="font" data-value="small">Piccolo</button>
+            <button type="button" class="scelta" data-pref="font" data-value="normal">Normale</button>
+            <button type="button" class="scelta" data-pref="font" data-value="large">Grande</button>
+          </div>
+        </div>
 
-    <h3>Notizie recenti</h3>
-    <ul id="newsList" class="notizie"></ul>
-    <p id="detailNotes" class="note"></p>
-  </section>
-</main>
+        <div class="impostazione">
+          <h3>Colore accento</h3>
+          <div class="scelte" role="group" aria-label="Colore accento">
+            <button type="button" class="scelta colore" data-pref="accent" data-value="blue"><i style="background:#2563eb"></i>Blu</button>
+            <button type="button" class="scelta colore" data-pref="accent" data-value="green"><i style="background:#059669"></i>Verde</button>
+            <button type="button" class="scelta colore" data-pref="accent" data-value="violet"><i style="background:#7c3aed"></i>Viola</button>
+            <button type="button" class="scelta colore" data-pref="accent" data-value="orange"><i style="background:#ea580c"></i>Arancio</button>
+          </div>
+        </div>
 
-<footer class="piede">
-  <p>FinancialTrend · Dati prezzi: Stooq con ripiego Yahoo Finance · Notizie: feed RSS Yahoo Finance</p>
-  <p id="disclaimerFooter"></p>
-</footer>
+        <div class="impostazione">
+          <h3>Densità schede</h3>
+          <div class="scelte" role="group" aria-label="Densità schede">
+            <button type="button" class="scelta" data-pref="density" data-value="compact">Compatta</button>
+            <button type="button" class="scelta" data-pref="density" data-value="normal">Normale</button>
+            <button type="button" class="scelta" data-pref="density" data-value="comfortable">Ampia</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista account -->
+    <section id="viewAccount" class="vista" hidden>
+      <div class="pannello">
+        <h2>Account</h2>
+        <div class="account-box">
+          <span class="account-avatar" id="accountAvatar" aria-hidden="true">?</span>
+          <div>
+            <p class="account-nome" id="accountUsername">—</p>
+            <p class="muted">Sessione attiva in questa scheda del browser.</p>
+          </div>
+        </div>
+        <h3>Il progetto</h3>
+        <p class="muted">FinancialTrend segue una watchlist con punteggio trasparente 0–100, indicatori, notizie e scenari statistici. I dati si aggiornano automaticamente ogni giorno feriale. È uno strumento informativo e didattico, non consulenza finanziaria e non una raccomandazione di investimento.</p>
+        <button type="button" id="logoutButton" class="danger-btn">Esci</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <div id="footerWeights" class="footer-pesi"></div>
+    <p><strong>Fonti dati</strong> · Prezzi: Stooq con ripiego Yahoo Finance · Notizie: feed RSS Yahoo Finance · Loghi: favicon dei siti ufficiali delle aziende/emittenti</p>
+    <p id="disclaimerFooter"></p>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Navigazione principale">
+    <button type="button" class="nav-btn attivo" data-view="top"><span class="nav-icona" aria-hidden="true">★</span><span>Top</span></button>
+    <button type="button" class="nav-btn" data-view="settings"><span class="nav-icona" aria-hidden="true">⚙</span><span>Impostazioni</span></button>
+    <button type="button" class="nav-btn" data-view="account"><span class="nav-icona" aria-hidden="true">◉</span><span>Account</span></button>
+  </nav>
+</div>
 
 <script src="app.js"></script>
 </body>
