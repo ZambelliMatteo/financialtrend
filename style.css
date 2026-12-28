@@ -76,7 +76,7 @@ button, input { font: inherit; }
 .errori { color: var(--rosso); font-weight: 700; }
 
 /* Superficie vetro condivisa */
-.vetro, .pannello, .avviso, .login-card, .riga, .indicatore, .scenario,
+.vetro, .pannello, .avviso, .riga, .indicatore, .scenario,
 .notizie li, .footer-pesi span, .bottom-nav, .punteggio-chip {
   background: var(--vetro);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
@@ -96,25 +96,7 @@ button, input { font: inherit; }
 .pct.giu, .giu { color: var(--rosso); }
 .pct.neutro, .neutro { color: var(--testo-2); }
 
-/* ---------- Login (pagina separata) ---------- */
-.pagina-login { padding-left: 0 !important; }
-.login-wrap { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
-.login-card {
-  width: min(420px, 100%); border-radius: 34px; padding: 36px 30px;
-  display: grid; gap: 10px; background: var(--vetro-forte);
-}
-.login-card .logo { font-size: 2.1rem; text-align: center; }
-.login-card h1 { margin: 8px 0 0; font-size: 1.65rem; text-align: center; letter-spacing: -0.01em; }
-.login-card p { margin: 0; text-align: center; }
-.login-card label { font-weight: 700; margin-top: 10px; font-size: 0.92rem; }
-.login-card input {
-  width: 100%; padding: 13px 16px; color: var(--testo);
-  border: 1px solid var(--vetro-bordo); border-radius: 18px;
-  background: var(--vetro); box-shadow: var(--vetro-riflesso);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  backdrop-filter: blur(14px) saturate(160%);
-}
-.login-card input:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+/* ---------- Pulsanti principali ---------- */
 .primary-btn {
   margin-top: 16px; border: 0; border-radius: 999px; padding: 14px 20px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent));
@@ -123,7 +105,6 @@ button, input { font: inherit; }
 }
 .primary-btn:hover { filter: brightness(1.07); }
 .primary-btn:disabled { opacity: 0.6; cursor: wait; }
-.login-note { font-size: 0.8rem; }
 
 /* ---------- Testata e layout ---------- */
 .testata { text-align: center; padding: 44px 20px 8px; }
@@ -296,13 +277,6 @@ h3 { margin: 30px 0 10px; font-size: 1.14rem; letter-spacing: -0.01em; }
 }
 .account-nome { font-size: 1.45rem; font-weight: 850; margin: 0; letter-spacing: -0.01em; }
 .account-box p { margin: 2px 0; }
-.danger-btn {
-  margin-top: 18px; border: 1px solid var(--rosso); background: var(--vetro); color: var(--rosso);
-  border-radius: 999px; padding: 11px 28px; font-weight: 800; cursor: pointer;
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  backdrop-filter: blur(12px) saturate(150%);
-}
-.danger-btn:hover { background: var(--rosso); color: #fff; }
 
 /* ---------- Footer (secondario, ma leggibile) ---------- */
 .piede {
@@ -332,7 +306,7 @@ h3 { margin: 30px 0 10px; font-size: 1.14rem; letter-spacing: -0.01em; }
 
 /* Desktop: la barra diventa laterale in vetro, sempre visibile */
 @media (min-width: 900px) {
-  body:not(.pagina-login) { padding-left: 108px; }
+  body { padding-left: 108px; }
   .bottom-nav {
     left: 14px; right: auto; top: 14px; bottom: 14px; width: 84px; height: auto;
     padding: 90px 6px 24px; grid-template-columns: 1fr; grid-template-rows: repeat(3, 84px);
@@ -350,7 +324,6 @@ h3 { margin: 30px 0 10px; font-size: 1.14rem; letter-spacing: -0.01em; }
   #searchInput { min-width: 0; width: 100%; }
   .dettaglio-punteggio span { font-size: 2.5rem; }
   .dettaglio-prezzo #detailPrice { font-size: 1.6rem; }
-  .login-card { padding: 30px 22px; border-radius: 30px; }
 }
 
 /* ---------- Rifiniture: Esplora, pesi cliccabili, loghi, preferiti ---------- */
@@ -565,10 +538,7 @@ h3 { font-size: 1.05rem; margin-top: 24px; }
 .confronto-intestazione { font-weight: 850; background: var(--vetro-forte); }
 .confronto-nome { color: var(--testo-2); font-size: 0.86rem; font-weight: 650; }
 
-/* Login e barra inferiore */
-.login-card { padding: 28px 22px; }
-.login-card .logo { font-size: 1.85rem; }
-.login-card h1 { font-size: 1.4rem; }
+/* Barra inferiore */
 .bottom-nav { left: 8px; right: 8px; }
 .nav-btn { font-size: 0.72rem; min-width: 0; }
 .nav-btn span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -629,7 +599,6 @@ h3 { font-size: 1.05rem; margin-top: 24px; }
   50% { background-position: 100% 50%; }
 }
 .vista-entrata { animation: vista-entrata 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.login-card { animation: entrata-morbida 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
 button, .filtro, .peso-chip, .scelta, .nav-btn, .fav-star, .compare-toggle {
   transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
 }

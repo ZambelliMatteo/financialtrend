@@ -5,20 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FinancialTrend — Watchlist con punteggio trasparente</title>
 <meta name="description" content="FinancialTrend: watchlist di investimenti con punteggio trasparente, indicatori e scenari statistici. Strumento informativo, non consulenza finanziaria.">
-<link rel="stylesheet" href="style.css?v=20261228g">
+<link rel="stylesheet" href="style.css?v=20261228h">
 <script>
-/* Homepage protetta: senza sessione valida si torna alla pagina di accesso. */
+/* Applica subito le preferenze salvate, senza lampeggi. Accesso libero. */
 try {
-  if (!sessionStorage.getItem("financialtrend_sessione")) {
-    window.location.replace("login.html");
-  }
   var pref = JSON.parse(localStorage.getItem("financialtrend_preferenze")) || {};
   var html = document.documentElement;
   html.dataset.theme = pref.theme || "light";
   html.dataset.font = pref.font || "normal";
   html.dataset.accent = pref.accent || "blue";
   html.dataset.density = pref.density || "normal";
-} catch (e) { window.location.replace("login.html"); }
+} catch (e) { /* preferenze non disponibili: si usano quelle predefinite */ }
 </script>
 </head>
 <body>
@@ -227,21 +224,19 @@ try {
       <div class="pannello">
         <h2>Account</h2>
         <div class="account-box">
-          <span class="account-avatar" id="accountAvatar" aria-hidden="true">?</span>
+          <span class="account-avatar" aria-hidden="true">FT</span>
           <div>
-            <p class="account-nome" id="accountUsername">—</p>
-            <p class="muted">Sessione attiva in questa scheda del browser.</p>
+            <p class="account-nome">FinancialTrend</p>
+            <p class="muted">Accesso libero, senza credenziali.</p>
           </div>
         </div>
         <div class="indicatori account-stats">
-          <div class="indicatore principale"><small>Stato sessione</small><b>Attiva</b></div>
           <div class="indicatore"><small>Strumenti seguiti</small><b id="accountCount">—</b></div>
           <div class="indicatore"><small>Preferiti</small><b id="accountFavs">—</b></div>
           <div class="indicatore"><small>Dati aggiornati</small><b id="accountUpdated">—</b></div>
         </div>
         <h3>Il progetto e le fonti</h3>
         <p class="muted">FinancialTrend segue una watchlist con punteggio trasparente 0–100, indicatori, notizie e scenari statistici. Prezzi da Stooq con ripiego Yahoo Finance, notizie da feed RSS Yahoo Finance, loghi dalle favicon dei siti ufficiali. I dati si aggiornano automaticamente ogni giorno feriale. È uno strumento informativo e didattico, non consulenza finanziaria e non una raccomandazione di investimento.</p>
-        <button type="button" id="logoutButton" class="danger-btn">Esci</button>
       </div>
     </section>
   </main>
@@ -260,7 +255,6 @@ try {
   </nav>
 </div>
 
-<script src="auth.js?v=20261228g"></script>
-<script src="app.js?v=20261228g"></script>
+<script src="app.js?v=20261228h"></script>
 </body>
 </html>

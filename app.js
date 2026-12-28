@@ -1,7 +1,5 @@
 "use strict";
-/* FinancialTrend — homepage/dashboard. L'accesso è una pagina separata
-   (login.html + auth.js, solo hash SHA-256, nessuna credenziale in chiaro):
-   senza sessione valida index.html reindirizza subito a login.html. */
+/* FinancialTrend — dashboard ad accesso libero, senza credenziali. */
 const CHIAVE_PREFERENZE = "financialtrend_preferenze";
 const CHIAVE_PREFERITI = "financialtrend_preferiti";
 
@@ -135,12 +133,6 @@ function sincronizzaBottoniRevolut() {
     b.classList.toggle("attivo", attivo); b.setAttribute("aria-pressed", String(attivo));
   });
 }
-
-/* ---------------- Sessione e uscita ---------------- */
-$("logoutButton").addEventListener("click", () => {
-  window.FTAuth.cancellaSessione();
-  window.location.replace("login.html");
-});
 
 /* ---------------- Navigazione fissa ---------------- */
 function mostraVista(vista) {
@@ -813,11 +805,4 @@ function disegnaGraficoFrame(t, progresso = 1) {
 
 /* ---------------- Avvio ---------------- */
 applicaPreferenze(caricaPreferenze());
-const sessione = window.FTAuth.utenteLoggato();
-if (!sessione) {
-  window.location.replace("login.html");
-} else {
-  $("accountUsername").textContent = sessione;
-  $("accountAvatar").textContent = sessione.trim().charAt(0).toUpperCase();
-  carica();
-}
+carica();
