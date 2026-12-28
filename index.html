@@ -5,27 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FinancialTrend — Watchlist con punteggio trasparente</title>
 <meta name="description" content="FinancialTrend: watchlist di investimenti con punteggio trasparente, indicatori e scenari statistici. Strumento informativo, non consulenza finanziaria.">
-<link rel="stylesheet" href="style.css?v=20261228c">
+<link rel="stylesheet" href="style.css?v=20261228d">
+<script>
+/* Homepage protetta: senza sessione valida si torna alla pagina di accesso. */
+try {
+  if (!sessionStorage.getItem("financialtrend_sessione")) {
+    window.location.replace("login.html");
+  }
+  var pref = JSON.parse(localStorage.getItem("financialtrend_preferenze")) || {};
+  var html = document.documentElement;
+  html.dataset.theme = pref.theme || "light";
+  html.dataset.font = pref.font || "normal";
+  html.dataset.accent = pref.accent || "blue";
+  html.dataset.density = pref.density || "normal";
+} catch (e) { window.location.replace("login.html"); }
+</script>
 </head>
 <body>
 
-<!-- Schermata di accesso: le credenziali non sono nel codice, solo il loro hash SHA-256 in app.js -->
-<section id="loginView" class="login-wrap" aria-labelledby="loginTitle">
-  <form id="loginForm" class="login-card" autocomplete="off">
-    <div class="logo">Financial<span>Trend</span></div>
-    <h1 id="loginTitle">Accedi</h1>
-    <p class="muted">Inserisci le tue credenziali per vedere la dashboard.</p>
-    <label for="loginUsername">Username</label>
-    <input id="loginUsername" name="username" type="text" autocomplete="username" required>
-    <label for="loginPassword">Password</label>
-    <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
-    <p id="loginError" class="errori" role="alert" hidden>Credenziali non corrette. Riprova.</p>
-    <button class="primary-btn" type="submit">Entra</button>
-    <p class="login-note">Strumento informativo e didattico: non è consulenza finanziaria né una raccomandazione di investimento.</p>
-  </form>
-</section>
-
-<div id="appView" hidden>
+<div id="appView">
   <header class="testata">
     <div class="logo">Financial<span>Trend</span></div>
     <p class="sottotitolo">Watchlist con punteggio trasparente: criteri dichiarati, numeri in chiaro, decisione tua.</p>
@@ -62,8 +60,9 @@
             <span id="detailLogo" class="logo-titolo logo-grande" aria-hidden="true"></span>
             <div>
               <h2 id="detailTitle">—</h2>
-              <p id="detailMeta" class="meta"></p>
-              <p id="detailRevolut" class="meta"></p>
+              <p class="dettaglio-prezzo"><span id="detailPrice">—</span> <span id="detailDayChange"></span></p>
+              <p id="detailMeta" class="meta secondario"></p>
+              <p id="detailRevolut" class="meta secondario"></p>
             </div>
           </div>
           <div class="dettaglio-punteggio">
@@ -168,6 +167,7 @@
   </nav>
 </div>
 
-<script src="app.js?v=20261228c"></script>
+<script src="auth.js?v=20261228d"></script>
+<script src="app.js?v=20261228d"></script>
 </body>
 </html>

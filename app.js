@@ -1,12 +1,7 @@
 "use strict";
-/* FinancialTrend — dashboard: login (solo hash SHA-256, nessuna credenziale
-   in chiaro nel codice), classifica con loghi e filtro Revolut, dettaglio
-   con grafico, impostazioni e navigazione fissa. Nessuna libreria esterna. */
-
-// Hash SHA-256 esadecimale di "username:password". Le credenziali in chiaro
-// non sono presenti in nessun file: qui c'è solo l'impronta per il confronto.
-const HASH_ACCESSO = "d749431d14482e9943a329191a7e9398d346d998873fc473e4a1e876537ebdec";
-const CHIAVE_SESSIONE = "financialtrend_sessione";
+/* FinancialTrend — homepage/dashboard. L'accesso è una pagina separata
+   (login.html + auth.js, solo hash SHA-256, nessuna credenziale in chiaro):
+   senza sessione valida index.html reindirizza subito a login.html. */
 const CHIAVE_PREFERENZE = "financialtrend_preferenze";
 
 const ETICHETTE = {
@@ -42,8 +37,12 @@ function fmtPrezzo(v) {
   return `$${v.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 function classeVariazione(v) {
-  if (v === null || v === undefined) return "";
-  return v >= 0 ? "su" : "giu";
+  if (v === null || v === undefined || v === 0) return "neutro";
+  return v > 0 ? "su" : "giu";
+}
+/* Percentuale colorata: verde se positiva, rossa se negativa, neutra a zero. */
+function pctHtml(v, cifre = 1) {
+  return `<span class="pct ${classeVariazione(v)}">${fmtPct(v, cifre)}</span>`;
 }
 
 /* ---------------- Preferenze (tema, font, accento, densità) ---------------- */
@@ -78,42 +77,10 @@ document.querySelectorAll(".scelta").forEach((b) => {
   });
 });
 
-/* ---------------- Login (hash SHA-256, sessione per scheda) ---------------- */
-async function sha256Hex(testo) {
-  const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(testo));
-  return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-function utenteLoggato() {
-  try { return sessionStorage.getItem(CHIAVE_SESSIONE); } catch { return null; }
-}
-function mostraApp(username) {
-  $("loginView").hidden = true;
-  $("appView").hidden = false;
-  $("accountUsername").textContent = username;
-  $("accountAvatar").textContent = (username || "?").trim().charAt(0).toUpperCase();
-  if (!dati) carica();
-}
-$("loginForm").addEventListener("submit", async (evento) => {
-  evento.preventDefault();
-  const username = $("loginUsername").value.trim();
-  const password = $("loginPassword").value;
-  const hash = await sha256Hex(`${username}:${password}`);
-  if (hash === HASH_ACCESSO) {
-    $("loginError").hidden = true;
-    $("loginPassword").value = "";
-    try { sessionStorage.setItem(CHIAVE_SESSIONE, username); } catch { /* sessione non salvabile */ }
-    mostraApp(username);
-  } else {
-    $("loginError").hidden = false;
-    $("loginPassword").value = "";
-    $("loginPassword").focus();
-  }
-});
+/* ---------------- Sessione e uscita ---------------- */
 $("logoutButton").addEventListener("click", () => {
-  try { sessionStorage.removeItem(CHIAVE_SESSIONE); } catch { /* niente da rimuovere */ }
-  $("appView").hidden = true;
-  $("loginView").hidden = false;
-  $("loginPassword").value = "";
+  window.FTAuth.cancellaSessione();
+  window.location.replace("login.html");
 });
 
 /* ---------------- Navigazione fissa ---------------- */
@@ -238,11 +205,11 @@ function disegnaClassifica() {
       ${logoHtml(t)}
       <span>
         <span class="nome">${esc(t.ticker)} · ${esc(t.nome)}${t.revolut ? '<span class="badge-revolut">Revolut</span>' : ""}</span>
-        <span class="sotto">${esc(t.categoria)} · 12 mesi ${fmtPct(t.rendimenti_pct["12m"])} · volatilità ${t.volatilita_annualizzata_pct ?? "—"}%</span>
+        <span class="sotto secondario">${esc(t.categoria)} · 12 mesi ${pctHtml(t.rendimenti_pct["12m"])} · volatilità ${t.volatilita_annualizzata_pct ?? "—"}%</span>
         <span class="mini-barra"><i style="width:${t.punteggio}%"></i></span>
       </span>
       <span class="prezzo"><b>${fmtPrezzo(t.prezzo)}</b><br>
-        <span class="variazione ${classeVariazione(t.variazione_giorno_pct)}">${fmtPct(t.variazione_giorno_pct, 2)} oggi</span>
+        <span class="variazione">${pctHtml(t.variazione_giorno_pct, 2)} <span class="secondario">oggi</span></span>
       </span>
       <span class="punteggio-chip"><b>${t.punteggio}</b><small>punteggio</small></span>
     </button>`).join("") ||
@@ -262,6 +229,9 @@ function mostraDettaglio(ticker) {
   $("detailLogo").outerHTML = logoHtml(t, true).replace('class="logo-titolo logo-grande"', 'id="detailLogo" class="logo-titolo logo-grande"');
   sistemaLoghi($("detailPanel"));
   $("detailTitle").textContent = `${t.ticker} · ${t.nome}`;
+  $("detailPrice").textContent = fmtPrezzo(t.prezzo);
+  $("detailDayChange").innerHTML = pctHtml(t.variazione_giorno_pct, 2) +
+    ' <span class="secondario">oggi</span>';
   $("detailMeta").textContent =
     `${t.categoria} · ultimo prezzo ${fmtPrezzo(t.prezzo)} del ${t.data_ultimo_prezzo} · fonte ${t.fonte_prezzi}`;
   $("detailRevolut").innerHTML = t.revolut
@@ -270,21 +240,21 @@ function mostraDettaglio(ticker) {
   $("detailScore").textContent = t.punteggio;
 
   const indicatori = [
-    ["Variazione oggi", fmtPct(t.variazione_giorno_pct, 2)],
-    ["Rendimento 1 mese", fmtPct(t.rendimenti_pct["1m"])],
-    ["Rendimento 3 mesi", fmtPct(t.rendimenti_pct["3m"])],
-    ["Rendimento 6 mesi", fmtPct(t.rendimenti_pct["6m"])],
-    ["Rendimento 12 mesi", fmtPct(t.rendimenti_pct["12m"])],
-    ["Media mobile 50", fmtPrezzo(t.sma50)],
-    ["Media mobile 200", fmtPrezzo(t.sma200)],
-    ["RSI 14", t.rsi14 ?? "—"],
-    ["Volatilità annua", t.volatilita_annualizzata_pct === null ? "—" : `${t.volatilita_annualizzata_pct}%`],
-    ["Max drawdown 1 anno", fmtPct(t.max_drawdown_1a_pct)],
-    ["Distanza dai massimi 52s", fmtPct(t.distanza_massimi_52s_pct)],
-    ["Correlazione media", t.correlazione_media ?? "—"],
+    ["Variazione oggi", pctHtml(t.variazione_giorno_pct, 2), true],
+    ["Rendimento 1 mese", pctHtml(t.rendimenti_pct["1m"]), false],
+    ["Rendimento 3 mesi", pctHtml(t.rendimenti_pct["3m"]), false],
+    ["Rendimento 6 mesi", pctHtml(t.rendimenti_pct["6m"]), false],
+    ["Rendimento 12 mesi", pctHtml(t.rendimenti_pct["12m"]), true],
+    ["Media mobile 50", esc(fmtPrezzo(t.sma50)), false],
+    ["Media mobile 200", esc(fmtPrezzo(t.sma200)), false],
+    ["RSI 14", esc(t.rsi14 ?? "—"), false],
+    ["Volatilità annua", esc(t.volatilita_annualizzata_pct === null ? "—" : `${t.volatilita_annualizzata_pct}%`), false],
+    ["Max drawdown 1 anno", pctHtml(t.max_drawdown_1a_pct), false],
+    ["Distanza dai massimi 52s", pctHtml(t.distanza_massimi_52s_pct), false],
+    ["Correlazione media", esc(t.correlazione_media ?? "—"), false],
   ];
-  $("indicatorsGrid").innerHTML = indicatori.map(([nome, valore]) =>
-    `<div class="indicatore"><small>${esc(nome)}</small><b>${esc(valore)}</b></div>`).join("");
+  $("indicatorsGrid").innerHTML = indicatori.map(([nome, valoreHtml, principale]) =>
+    `<div class="indicatore${principale ? " principale" : ""}"><small>${esc(nome)}</small><b>${valoreHtml}</b></div>`).join("");
 
   disegnaScenariNumeri(t);
   disegnaBarrePunteggio(t);
@@ -304,9 +274,11 @@ function disegnaScenariNumeri(t) {
     ["base", "Scenario base (p50)", s.base],
     ["ott", "Scenario ottimistico (p90)", s.ottimistico],
   ];
+  const pctDaOggi = (v) => t.prezzo ? (v / t.prezzo - 1) * 100 : null;
   box.innerHTML = righe.map(([classe, nome, valori]) => `
     <div class="scenario ${classe}"><small>${nome}</small>
-      <b>${fmtPrezzo(valori[3])}</b> a 3 mesi · <b>${fmtPrezzo(valori[6])}</b> a 6 mesi
+      <b>${fmtPrezzo(valori[3])}</b> ${pctHtml(pctDaOggi(valori[3]))} <span class="secondario">a 3 mesi</span><br>
+      <b>${fmtPrezzo(valori[6])}</b> ${pctHtml(pctDaOggi(valori[6]))} <span class="secondario">a 6 mesi</span>
     </div>`).join("");
 }
 
@@ -405,5 +377,11 @@ function disegnaGrafico(t) {
 /* ---------------- Avvio ---------------- */
 $("searchInput").addEventListener("input", () => { if (dati) disegnaClassifica(); });
 applicaPreferenze(caricaPreferenze());
-const sessione = utenteLoggato();
-if (sessione) mostraApp(sessione);
+const sessione = window.FTAuth.utenteLoggato();
+if (!sessione) {
+  window.location.replace("login.html");
+} else {
+  $("accountUsername").textContent = sessione;
+  $("accountAvatar").textContent = sessione.trim().charAt(0).toUpperCase();
+  carica();
+}

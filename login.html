@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light" data-font="normal" data-accent="blue" data-density="normal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accedi — FinancialTrend</title>
+<meta name="description" content="Accedi a FinancialTrend: watchlist di investimenti con punteggio trasparente. Strumento informativo, non consulenza finanziaria.">
+<link rel="stylesheet" href="style.css?v=20261228d">
+</head>
+<body class="pagina-login">
+
+<!-- Pagina di accesso separata: le credenziali non sono nel codice,
+     solo il loro hash SHA-256 in auth.js. Se sono corrette si passa
+     alla homepage (index.html), altrimenti si resta qui con errore. -->
+<main class="login-wrap">
+  <form id="loginForm" class="login-card vetro" autocomplete="off" aria-labelledby="loginTitle">
+    <div class="logo">Financial<span>Trend</span></div>
+    <h1 id="loginTitle">Accedi</h1>
+    <p class="muted secondario">Inserisci le tue credenziali per vedere la dashboard.</p>
+    <label for="loginUsername">Username</label>
+    <input id="loginUsername" name="username" type="text" autocomplete="username" required autofocus>
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+    <p id="loginError" class="errori" role="alert" hidden>Username o password errati. Controlla e riprova.</p>
+    <button id="loginButton" class="primary-btn" type="submit">Entra</button>
+    <p class="login-note secondario">Strumento informativo e didattico: non è consulenza finanziaria né una raccomandazione di investimento.</p>
+  </form>
+</main>
+
+<script src="auth.js?v=20261228d"></script>
+<script src="login.js?v=20261228d"></script>
+</body>
+</html>
