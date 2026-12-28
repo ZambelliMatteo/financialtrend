@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FinancialTrend — Watchlist con punteggio trasparente</title>
 <meta name="description" content="FinancialTrend: watchlist di investimenti con punteggio trasparente, indicatori e scenari statistici. Strumento informativo, non consulenza finanziaria.">
-<link rel="stylesheet" href="style.css?v=20261228f">
+<link rel="stylesheet" href="style.css?v=20261228g">
 <script>
 /* Homepage protetta: senza sessione valida si torna alla pagina di accesso. */
 try {
@@ -34,8 +34,8 @@ try {
     <section class="avviso" id="disclaimerBox" role="note"></section>
 
     <!-- Vista Top / classifica -->
-    <section id="viewTop" class="vista">
-      <div class="pannello">
+    <section id="viewTop" class="vista vista-top">
+      <div class="pannello pannello-top">
         <div class="pannello-testa">
           <div><h2>Top secondo i criteri</h2>
           <p class="secondario">I 10 punteggi più alti secondo i criteri dichiarati. Tocca un peso per capire cosa significa.</p></div>
@@ -46,18 +46,18 @@ try {
           <span class="nota-filtro">Disponibilità indicativa per utente UE: verifica sempre in app Revolut. Gli ETF USA di norma non sono disponibili ai retail UE (PRIIPs).</span>
         </div>
         <div class="legenda-pesi" id="weightsLegend"></div>
-        <div id="rankingList" class="classifica"></div>
+        <div id="rankingList" class="classifica classifica-top"></div>
         <p id="errorBox" class="errori" hidden></p>
       </div>
     </section>
 
     <!-- Vista Esplora: tutto il database -->
-    <section id="viewExplore" class="vista" hidden>
-      <div class="pannello">
+    <section id="viewExplore" class="vista vista-esplora" hidden>
+      <div class="pannello pannello-esplora">
         <div class="pannello-testa">
           <div><h2>Esplora</h2>
           <p class="secondario">Tutti gli strumenti seguiti: cerca, filtra, ordina e apri il dettaglio.</p></div>
-          <input id="exploreSearch" type="search" placeholder="Cerca ticker o nome…" aria-label="Cerca in Esplora">
+          <label class="ricerca-esplora"><span aria-hidden="true">⌕</span><input id="exploreSearch" type="search" placeholder="Cerca tra 62 strumenti: ticker o nome…" aria-label="Cerca in Esplora"></label>
         </div>
         <div class="filtri" id="exploreQuick" role="group" aria-label="Sezioni rapide">
           <button type="button" class="filtro attivo" data-quick="migliori">Migliori</button>
@@ -88,7 +88,7 @@ try {
             <button type="button" id="compareOpen" class="primary-btn confronto-apri" disabled>Apri confronto</button>
           </div>
         </div>
-        <div id="exploreList" class="classifica"></div>
+        <div id="exploreList" class="classifica classifica-esplora"></div>
       </div>
     </section>
 
@@ -252,7 +252,7 @@ try {
     <p id="disclaimerFooter"></p>
   </footer>
 
-  <nav class="bottom-nav" aria-label="Navigazione principale">
+  <nav class="bottom-nav" aria-label="Navigazione principale"><span class="nav-indicatore" aria-hidden="true"></span>
     <button type="button" class="nav-btn attivo" data-view="top"><span class="nav-icona" aria-hidden="true">★</span><span>Top</span></button>
     <button type="button" class="nav-btn" data-view="explore"><span class="nav-icona" aria-hidden="true">⌕</span><span>Esplora</span></button>
     <button type="button" class="nav-btn" data-view="settings"><span class="nav-icona" aria-hidden="true">⚙</span><span>Impostazioni</span></button>
@@ -260,7 +260,7 @@ try {
   </nav>
 </div>
 
-<script src="auth.js?v=20261228f"></script>
-<script src="app.js?v=20261228f"></script>
+<script src="auth.js?v=20261228g"></script>
+<script src="app.js?v=20261228g"></script>
 </body>
 </html>

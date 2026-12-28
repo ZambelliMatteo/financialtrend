@@ -40,6 +40,28 @@ function toggleFav(ticker) {
 }
 
 const $ = (id) => document.getElementById(id);
+const motoRidotto = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Count-up elegante per punteggi: parte da 0 e arriva al valore finale
+   in meno di un secondo; con prefers-reduced-motion mostra subito il valore. */
+function animaNumeri(contenitore) {
+  if (!contenitore) return;
+  contenitore.querySelectorAll("[data-count]").forEach((el) => {
+    const finale = Number(el.dataset.count);
+    if (!Number.isFinite(finale) || motoRidotto()) {
+      el.textContent = Number.isFinite(finale) ? finale.toFixed(1) : el.textContent;
+      return;
+    }
+    const inizio = performance.now(), durata = 750;
+    const passo = (ora) => {
+      const t = Math.min((ora - inizio) / durata, 1);
+      const morbido = 1 - Math.pow(1 - t, 3);
+      el.textContent = (finale * morbido).toFixed(1);
+      if (t < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  });
+}
 
 function esc(testo) {
   return String(testo ?? "").replace(/[&<>"']/g, (c) => ({
@@ -136,16 +158,35 @@ function mostraVista(vista) {
       (vista === "compare" && b.dataset.view === confrontoOrigine) ||
       (vista === "weight" && b.dataset.view === "top"));
   });
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const sezioneAttiva = document.querySelector(
+    { top: "#viewTop", explore: "#viewExplore", weight: "#viewWeight", detail: "#viewDetail",
+      compare: "#viewCompare", settings: "#viewSettings", account: "#viewAccount" }[vista]);
+  if (sezioneAttiva && !motoRidotto()) {
+    sezioneAttiva.classList.remove("vista-entrata");
+    void sezioneAttiva.offsetWidth; // riavvia l'animazione di entrata
+    sezioneAttiva.classList.add("vista-entrata");
+  }
+  aggiornaIndicatoreNav();
+  window.scrollTo({ top: 0, behavior: motoRidotto() ? "auto" : "smooth" });
   if (vista === "detail" && dati && tickerSelezionato) {
     const t = dati.titoli.find((x) => x.ticker === tickerSelezionato);
     if (t) disegnaGrafico(t);
   }
   if (vista === "compare" && dati) disegnaConfronto();
 }
+function aggiornaIndicatoreNav() {
+  const attivo = document.querySelector(".nav-btn.attivo");
+  const indicatore = document.querySelector(".nav-indicatore");
+  if (!attivo || !indicatore) return;
+  indicatore.style.width = `${attivo.offsetWidth}px`;
+  indicatore.style.height = `${attivo.offsetHeight}px`;
+  indicatore.style.transform = `translate(${attivo.offsetLeft}px, ${attivo.offsetTop}px)`;
+}
+window.addEventListener("resize", aggiornaIndicatoreNav);
 document.querySelectorAll(".nav-btn").forEach((b) => {
   b.addEventListener("click", () => mostraVista(b.dataset.view));
 });
+requestAnimationFrame(aggiornaIndicatoreNav);
 $("backButton").addEventListener("click", () => mostraVista(vistaPrecedente || "top"));
 $("weightBack").addEventListener("click", () => mostraVista("top"));
 $("detailFav").addEventListener("click", () => {
@@ -278,32 +319,72 @@ $("revolutFilter").addEventListener("click", () => {
   if (dati) disegnaClassifica();
 });
 
-function rigaHtml(t) {
+function sparklineHtml(t) {
+  const punti = (t.serie || []).slice(-60).map((p) => p.chiusura).filter(Number.isFinite);
+  if (punti.length < 2) return "";
+  const min = Math.min(...punti), max = Math.max(...punti), range = max - min || 1;
+  const coordinate = punti.map((v, i) =>
+    `${(i / (punti.length - 1) * 100).toFixed(1)},${(29 - (v - min) / range * 26).toFixed(1)}`).join(" ");
+  const colore = punti.at(-1) >= punti[0] ? "var(--verde)" : "var(--rosso)";
+  return `<svg class="sparkline" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="${coordinate}" fill="none" stroke="${colore}" stroke-width="2.4"
+      stroke-linecap="round" stroke-linejoin="round" pathLength="100"></polyline></svg>`;
+}
+function rigaHtml(t, variante = "top", indice = 0) {
   const fav = isFav(t.ticker);
   const inConfronto = confronto.includes(t.ticker);
+  const ritardo = Math.min(indice, 12) * 45;
+  const classi = `riga riga-${variante}${variante === "top" && indice < 3 ? ` podio podio-${indice + 1}` : ""}` +
+    `${t.ticker === tickerSelezionato ? " selezionata" : ""}${inConfronto ? " in-confronto" : ""}`;
+  const stella = `<span class="fav-star${fav ? " attivo" : ""}" data-fav="${esc(t.ticker)}" role="button" aria-label="${fav ? "Togli dai preferiti" : "Aggiungi ai preferiti"} ${esc(t.ticker)}" title="Preferito">${fav ? "★" : "☆"}</span>`;
+  const confrontoBtn = `<span class="compare-toggle${inConfronto ? " attivo" : ""}" data-compare="${esc(t.ticker)}" role="button" aria-pressed="${inConfronto}" aria-label="${inConfronto ? "Togli dal confronto" : "Aggiungi al confronto"} ${esc(t.ticker)}" title="Confronta">⇄</span>`;
+  const badge = t.revolut ? '<span class="badge-revolut">Revolut</span>' : "";
+  if (variante === "explore") {
+    return `
+    <button type="button" class="${classi}" style="--ritardo:${ritardo}ms" data-ticker="${esc(t.ticker)}" aria-label="Apri dettaglio ${esc(t.ticker)} ${esc(t.nome)}">
+      ${logoHtml(t)}
+      <span class="esplora-identita">
+        <span class="nome"><span class="ticker">${esc(t.ticker)}</span><span class="nome-titolo">${esc(t.nome)}</span>${badge}</span>
+        <span class="sotto secondario"><span class="categoria">${esc(t.categoria)}</span><span class="esplora-12m">12m ${pctHtml(t.rendimenti_pct["12m"])}</span></span>
+      </span>
+      <span class="esplora-valori">
+        <b class="esplora-prezzo">${fmtPrezzo(t.prezzo, t.valuta)}</b>
+        <span class="esplora-variazione">${pctHtml(t.variazione_giorno_pct, 2)}</span>
+        <span class="esplora-punteggio" title="Punteggio secondo i criteri"><span data-count="${t.punteggio}">${t.punteggio}</span></span>
+      </span>
+      <span class="esplora-azioni">${confrontoBtn}${stella}</span>
+    </button>`;
+  }
+  const medaglia = indice < 3 ? `<span class="medaglia" aria-label="Posizione ${indice + 1}">${indice + 1}</span>` : `<span class="posizione">${t.posizione}</span>`;
   return `
-    <button type="button" class="riga${t.ticker === tickerSelezionato ? " selezionata" : ""}${inConfronto ? " in-confronto" : ""}" data-ticker="${esc(t.ticker)}" aria-label="Apri dettaglio ${esc(t.ticker)} ${esc(t.nome)}">
-      <span class="riga-riga riga-alta">
-        <span class="posizione">${t.posizione}</span>
+    <button type="button" class="${classi}" style="--ritardo:${ritardo}ms" data-ticker="${esc(t.ticker)}" aria-label="Apri dettaglio ${esc(t.ticker)} ${esc(t.nome)}">
+      <span class="top-testa">
+        ${medaglia}
         ${logoHtml(t)}
         <span class="riga-identita">
           <span class="nome"><span class="ticker">${esc(t.ticker)}</span><span class="nome-titolo">${esc(t.nome)}</span></span>
-          <span class="sotto secondario"><span class="categoria">${esc(t.categoria)}</span>${t.revolut ? '<span class="badge-revolut">Revolut</span>' : ""}</span>
+          <span class="sotto secondario"><span class="categoria">${esc(t.categoria)}</span>${badge}</span>
         </span>
-        <span class="fav-star${fav ? " attivo" : ""}" data-fav="${esc(t.ticker)}" role="button" aria-label="${fav ? "Togli dai preferiti" : "Aggiungi ai preferiti"} ${esc(t.ticker)}" title="Preferito">${fav ? "★" : "☆"}</span>
+        ${stella}
       </span>
-      <span class="riga-riga riga-bassa">
-        <span class="riga-metrica"><small>Prezzo</small><b>${fmtPrezzo(t.prezzo, t.valuta)}</b></span>
-        <span class="riga-metrica"><small>Oggi</small>${pctHtml(t.variazione_giorno_pct, 2)}</span>
-        <span class="riga-metrica"><small>12 mesi</small>${pctHtml(t.rendimenti_pct["12m"])}</span>
-        <span class="compare-toggle${inConfronto ? " attivo" : ""}" data-compare="${esc(t.ticker)}" role="button" aria-pressed="${inConfronto}" aria-label="${inConfronto ? "Togli dal confronto" : "Aggiungi al confronto"} ${esc(t.ticker)}" title="Confronta">⇄</span>
-        <span class="punteggio-chip"><b>${t.punteggio}</b><small>punteggio</small></span>
+      <span class="top-corpo">
+        <span class="top-metriche">
+          <span class="riga-metrica"><small>Prezzo</small><b>${fmtPrezzo(t.prezzo, t.valuta)}</b></span>
+          <span class="riga-metrica"><small>Oggi</small>${pctHtml(t.variazione_giorno_pct, 2)}</span>
+          <span class="riga-metrica"><small>12 mesi</small>${pctHtml(t.rendimenti_pct["12m"])}</span>
+        </span>
+        <span class="top-spark">${sparklineHtml(t)}<small>Ultimi 60 giorni</small></span>
+        <span class="top-punteggio">
+          <span class="punteggio-chip"><b data-count="${t.punteggio}">${t.punteggio}</b><small>punteggio</small></span>
+          ${confrontoBtn}
+        </span>
       </span>
-      <span class="mini-barra"><i style="width:${t.punteggio}%"></i></span>
+      <span class="mini-barra"><i style="--valore:${t.punteggio}%"></i></span>
     </button>`;
 }
 function collegaRighe(contenitore) {
   sistemaLoghi(contenitore);
+  animaNumeri(contenitore);
   contenitore.querySelectorAll(".riga").forEach((riga) => {
     riga.addEventListener("click", () => mostraDettaglio(riga.dataset.ticker));
   });
@@ -326,7 +407,7 @@ function disegnaClassifica() {
   const visibili = dati.titoli.filter((t) =>
     (categoriaAttiva === "Tutte" || t.categoria === categoriaAttiva) &&
     (!soloRevolut || t.revolut)).slice(0, 10);
-  $("rankingList").innerHTML = visibili.map(rigaHtml).join("") ||
+  $("rankingList").innerHTML = visibili.map((t, i) => rigaHtml(t, "top", i)).join("") ||
     `<p class="note">Nessun titolo corrisponde ai filtri.</p>`;
   collegaRighe($("rankingList"));
 }
@@ -360,7 +441,7 @@ function disegnaEsplora() {
     Math.abs(b.variazione_giorno_pct ?? 0) - Math.abs(a.variazione_giorno_pct ?? 0));
   else visibili.sort(per[ordina] || per.punteggio);
   $("exploreCount").textContent = `${visibili.length} strumenti`;
-  $("exploreList").innerHTML = visibili.map(rigaHtml).join("") ||
+  $("exploreList").innerHTML = visibili.map((t, i) => rigaHtml(t, "explore", i)).join("") ||
     `<p class="note">${exploreQuick === "preferiti" ? "Nessun preferito ancora: tocca la stella su uno strumento." : "Nessun titolo corrisponde ai filtri."}</p>`;
   collegaRighe($("exploreList"));
 }
@@ -502,7 +583,20 @@ function disegnaConfronto() {
     righe.map(([nome, va, vb]) =>
       `<div class="confronto-riga" role="row"><span class="confronto-nome">${esc(nome)}</span><span>${va}</span><span>${vb}</span></div>`).join("");
 }
+function animaDisegnoGrafico(disegnaFrame) {
+  if (motoRidotto()) { disegnaFrame(1); return; }
+  const inizio = performance.now(), durata = 850;
+  const passo = (ora) => {
+    const t = Math.min((ora - inizio) / durata, 1);
+    disegnaFrame(1 - Math.pow(1 - t, 3));
+    if (t < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
 function disegnaGraficoConfronto(a, b) {
+  animaDisegnoGrafico((progresso) => disegnaGraficoConfrontoFrame(a, b, progresso));
+}
+function disegnaGraficoConfrontoFrame(a, b, progresso = 1) {
   const canvas = $("compareChart"), ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
   const margine = { sinistra: 54, destra: 18, sopra: 18, sotto: 36 };
@@ -519,6 +613,10 @@ function disegnaGraficoConfronto(a, b) {
   const x = (i) => margine.sinistra + i / Math.max(lunghezza - 1, 1) * (W - margine.sinistra - margine.destra);
   const y = (v) => margine.sopra + (1 - (v - min) / (max - min)) * (H - margine.sopra - margine.sotto);
   ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, margine.sinistra + (W - margine.sinistra) * progresso, H);
+  ctx.clip();
   ctx.font = "12px system-ui, sans-serif";
   for (let i = 0; i <= 4; i++) {
     const valore = min + (max - min) * i / 4, yy = y(valore);
@@ -544,6 +642,7 @@ function disegnaGraficoConfronto(a, b) {
   ctx.fillText(serieA[0].data, margine.sinistra, H - 10);
   ctx.textAlign = "right";
   ctx.fillText(serieA.at(-1).data, W - margine.destra, H - 10);
+  ctx.restore();
   $("compareChartNote").textContent =
     `Entrambe le serie partono da 100 il ${serieA[0].data}: ${a.ticker} arriva a ${valoriA.at(-1).toFixed(1)}, ${b.ticker} a ${valoriB.at(-1).toFixed(1)}. Normalizzazione descrittiva, non una previsione.`;
 }
@@ -567,7 +666,7 @@ function mostraDettaglio(ticker) {
   $("detailRevolut").innerHTML = t.revolut
     ? `<span class="badge-revolut">Revolut</span> ${esc(t.nota_revolut || "Disponibilità indicativa su Revolut: verifica in app.")}`
     : esc(t.nota_revolut || "Non risulta acquistabile su Revolut per utente UE: verifica in app.");
-  $("detailScore").textContent = t.punteggio;
+  $("detailScore").dataset.count = t.punteggio; animaNumeri($("detailPanel"));
 
   const indicatori = [
     ["Variazione oggi", pctHtml(t.variazione_giorno_pct, 2), true],
@@ -617,13 +716,16 @@ function disegnaBarrePunteggio(t) {
     const valore = t.sottopunteggi[chiave] ?? 50;
     return `<div class="barra-riga">
       <label><b>${esc(ETICHETTE[chiave] || chiave)}</b> · peso ${dati.pesi[chiave]}%</label>
-      <span class="barra"><i style="width:${valore}%"></i></span>
+      <span class="barra"><i style="--valore:${valore}%"></i></span>
       <span class="barra-valore">${valore}</span>
     </div>`;
   }).join("");
 }
 
 function disegnaGrafico(t) {
+  animaDisegnoGrafico((progresso) => disegnaGraficoFrame(t, progresso));
+}
+function disegnaGraficoFrame(t, progresso = 1) {
   const canvas = $("priceChart");
   const ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
@@ -632,6 +734,10 @@ function disegnaGrafico(t) {
   const coloreGriglia = scuro ? "rgba(255,255,255,0.14)" : "rgba(17,19,24,0.10)";
   const coloreTesto = scuro ? "#c3c9d4" : "#4b5563";
   ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, margine.sinistra + (W - margine.sinistra) * progresso, H);
+  ctx.clip();
 
   const storico = t.serie.map((p) => p.chiusura);
   const scenari = t.scenari;
@@ -702,6 +808,7 @@ function disegnaGrafico(t) {
   ctx.beginPath();
   ctx.arc(x(ultimoX), y(storico[ultimoX]), 4.5, 0, Math.PI * 2);
   ctx.fillStyle = coloreLinea; ctx.fill();
+  ctx.restore();
 }
 
 /* ---------------- Avvio ---------------- */
