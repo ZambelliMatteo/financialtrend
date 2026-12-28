@@ -1,0 +1,13 @@
+# Database locale con lo storico completo (non va pubblicato)
+financialtrend.db
+*.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema / editor
+.DS_Store
+.vscode/
+.idea/

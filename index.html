@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinancialTrend — Watchlist con punteggio trasparente</title>
+<meta name="description" content="FinancialTrend: watchlist di investimenti con punteggio trasparente, indicatori e scenari statistici. Strumento informativo, non consulenza finanziaria.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sfondo" aria-hidden="true"></div>
+
+<header class="testata">
+  <div class="logo">Financial<span>Trend</span></div>
+  <p class="sottotitolo">Watchlist con punteggio trasparente: criteri dichiarati, numeri in chiaro, decisione tua.</p>
+  <p class="aggiornamento">Dati aggiornati il <strong id="updatedAt">…</strong></p>
+</header>
+
+<main class="contenitore">
+  <section class="avviso" id="disclaimerBox" role="note"></section>
+
+  <section class="pannello">
+    <div class="pannello-testa">
+      <h2>Classifica secondo i criteri</h2>
+      <input id="searchInput" type="search" placeholder="Cerca ticker o nome…" aria-label="Cerca nella watchlist">
+    </div>
+    <div class="filtri" id="categoryFilters" role="group" aria-label="Filtra per categoria"></div>
+    <div class="legenda-pesi" id="weightsLegend"></div>
+    <div id="rankingList" class="classifica"></div>
+    <p id="errorBox" class="errori" hidden></p>
+  </section>
+
+  <section class="pannello dettaglio" id="detailPanel" hidden>
+    <div class="dettaglio-testa">
+      <div>
+        <h2 id="detailTitle">—</h2>
+        <p id="detailMeta" class="meta"></p>
+      </div>
+      <div class="dettaglio-punteggio">
+        <span id="detailScore">—</span>
+        <small>punteggio / 100</small>
+      </div>
+    </div>
+
+    <div class="indicatori" id="indicatorsGrid"></div>
+
+    <h3>Andamento e scenari statistici a 6 mesi</h3>
+    <p class="nota-grafico">La fascia a destra è uno <strong>scenario statistico</strong> (percentili 10–90 da volatilità e andamento storici), non una previsione: mostra l'incertezza possibile, non dove andrà il prezzo.</p>
+    <canvas id="priceChart" width="960" height="420" aria-label="Grafico storico e scenari statistici"></canvas>
+    <div class="legenda-grafico">
+      <span><i class="tratto storico"></i> Storico</span>
+      <span><i class="tratto base"></i> Scenario base</span>
+      <span><i class="tratto fascia"></i> Fascia pessimistico–ottimistico</span>
+    </div>
+    <div class="scenari-numeri" id="scenarioNumbers"></div>
+
+    <h3>Dettaglio del punteggio</h3>
+    <div id="scoreBars" class="barre-punteggio"></div>
+
+    <h3>Notizie recenti</h3>
+    <ul id="newsList" class="notizie"></ul>
+    <p id="detailNotes" class="note"></p>
+  </section>
+</main>
+
+<footer class="piede">
+  <p>FinancialTrend · Dati prezzi: Stooq con ripiego Yahoo Finance · Notizie: feed RSS Yahoo Finance</p>
+  <p id="disclaimerFooter"></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
