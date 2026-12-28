@@ -25,7 +25,9 @@ import re
 import sqlite3
 import statistics
 import sys
+import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 
@@ -36,7 +38,8 @@ HISTORY_PATH = os.path.join(BASE_DIR, "history.json")
 DB_PATH = os.path.join(BASE_DIR, "financialtrend.db")
 
 USER_AGENT = "Mozilla/5.0 (compatible; FinancialTrend/1.0; +https://github.com)"
-TIMEOUT = 25
+TIMEOUT = 15
+TIMEOUT_NOTIZIE = 8
 
 # Pesi di default (sovrascrivibili in watchlist.json, chiave "pesi").
 PESI_DEFAULT = {
@@ -280,9 +283,9 @@ def scenari_futuri(prezzi, mesi=6):
 # Download dati: Stooq (primario) con ripiego Yahoo Finance
 # ---------------------------------------------------------------------------
 
-def _scarica(url):
+def _scarica(url, timeout=TIMEOUT):
     richiesta = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(richiesta, timeout=TIMEOUT) as risposta:
+    with urllib.request.urlopen(richiesta, timeout=timeout) as risposta:
         return risposta.read().decode("utf-8", "replace")
 
 
@@ -305,7 +308,7 @@ def scarica_stooq(simbolo):
 
 def scarica_yahoo(ticker):
     """Ripiego: storico da Yahoo Finance (API chart), prezzi rettificati se presenti."""
-    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker, safe='')}"
            f"?range=5y&interval=1d")
     dati = json.loads(_scarica(url))
     risultato = dati["chart"]["result"][0]
@@ -339,7 +342,7 @@ def scarica_storico(voce):
         return scarica_stooq(voce["simbolo_stooq"]), "Stooq", note
     except Exception as exc:  # noqa: BLE001 - vogliamo continuare con il ripiego
         note.append(f"Stooq non disponibile ({exc}); usato ripiego Yahoo Finance")
-    return scarica_yahoo(voce["ticker"]), "Yahoo Finance", note
+    return scarica_yahoo(voce.get("simbolo_yahoo") or voce["ticker"]), "Yahoo Finance", note
 
 
 # ---------------------------------------------------------------------------
@@ -373,9 +376,9 @@ def sentiment_testo(testo):
 def scarica_notizie(ticker, massimo=3):
     """Ultime notizie dal feed RSS Yahoo Finance. Restituisce (notizie, sentiment, nota)."""
     url = (f"https://feeds.finance.yahoo.com/rss/2.0/headline"
-           f"?s={ticker}&region=US&lang=en-US")
+           f"?s={urllib.parse.quote(ticker, safe='')}&region=US&lang=en-US")
     try:
-        radice = ET.fromstring(_scarica(url))
+        radice = ET.fromstring(_scarica(url, timeout=TIMEOUT_NOTIZIE))
     except Exception as exc:  # noqa: BLE001
         return [], None, f"Notizie non disponibili ({exc}); sentiment neutro"
     notizie, sentimenti = [], []
@@ -425,7 +428,7 @@ def analizza_titolo(voce, pesi):
     volume_recente = statistics.fmean(volumi[-5:]) if volumi else None
     rapporto_volume = (volume_recente / volume_medio) if volume_medio else None
 
-    notizie, sentiment, nota_notizie = scarica_notizie(voce["ticker"])
+    notizie, sentiment, nota_notizie = scarica_notizie(voce.get("simbolo_yahoo") or voce["ticker"])
     if nota_notizie:
         note.append(nota_notizie)
 
@@ -449,6 +452,7 @@ def analizza_titolo(voce, pesi):
         "dominio": voce.get("dominio", ""),
         "revolut": bool(voce.get("revolut", False)),
         "nota_revolut": voce.get("nota_revolut", ""),
+        "valuta": voce.get("valuta", "USD"),
         "fonte_prezzi": fonte,
         "data_ultimo_prezzo": date_serie[-1],
         "prezzo": arrotonda(prezzo),
@@ -549,15 +553,22 @@ def main():
     pesi.update(config.get("pesi", {}))
 
     titoli, errori = [], []
-    for voce in config["titoli"]:
+    # Download in parallelo (8 alla volta): con 60+ strumenti e feed notizie
+    # il giro sequenziale sarebbe troppo lento per GitHub Actions.
+    def _lavoro(voce):
         try:
-            titolo = analizza_titolo(voce, pesi)
-            titoli.append(titolo)
-            print(f"OK   {voce['ticker']:6s} prezzo {titolo['prezzo']} "
-                  f"({titolo['data_ultimo_prezzo']}, {titolo['fonte_prezzi']})")
+            return voce, analizza_titolo(voce, pesi), None
         except Exception as exc:  # noqa: BLE001 - un titolo rotto non ferma gli altri
-            errori.append({"ticker": voce["ticker"], "errore": str(exc)})
-            print(f"FAIL {voce['ticker']:6s} {exc}")
+            return voce, None, exc
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for voce, titolo, exc in pool.map(_lavoro, config["titoli"]):
+            if titolo is not None:
+                titoli.append(titolo)
+                print(f"OK   {voce['ticker']:8s} prezzo {titolo['prezzo']} "
+                      f"({titolo['data_ultimo_prezzo']}, {titolo['fonte_prezzi']})")
+            else:
+                errori.append({"ticker": voce["ticker"], "errore": str(exc)})
+                print(f"FAIL {voce['ticker']:8s} {exc}")
 
     if not titoli:
         print("Nessun titolo aggiornato: data.json NON viene sovrascritto.")

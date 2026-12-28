@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FinancialTrend — Watchlist con punteggio trasparente</title>
 <meta name="description" content="FinancialTrend: watchlist di investimenti con punteggio trasparente, indicatori e scenari statistici. Strumento informativo, non consulenza finanziaria.">
-<link rel="stylesheet" href="style.css?v=20261228d">
+<link rel="stylesheet" href="style.css?v=20261228e">
 <script>
 /* Homepage protetta: senza sessione valida si torna alla pagina di accesso. */
 try {
@@ -37,8 +37,8 @@ try {
     <section id="viewTop" class="vista">
       <div class="pannello">
         <div class="pannello-testa">
-          <h2>Top secondo i criteri</h2>
-          <input id="searchInput" type="search" placeholder="Cerca ticker o nome…" aria-label="Cerca nella watchlist">
+          <div><h2>Top secondo i criteri</h2>
+          <p class="secondario">I 10 punteggi più alti secondo i criteri dichiarati. Tocca un peso per capire cosa significa.</p></div>
         </div>
         <div class="filtri" id="categoryFilters" role="group" aria-label="Filtra per categoria"></div>
         <div class="filtri-secondari">
@@ -51,10 +51,51 @@ try {
       </div>
     </section>
 
+    <!-- Vista Esplora: tutto il database -->
+    <section id="viewExplore" class="vista" hidden>
+      <div class="pannello">
+        <div class="pannello-testa">
+          <div><h2>Esplora</h2>
+          <p class="secondario">Tutti gli strumenti seguiti: cerca, filtra, ordina e apri il dettaglio.</p></div>
+          <input id="exploreSearch" type="search" placeholder="Cerca ticker o nome…" aria-label="Cerca in Esplora">
+        </div>
+        <div class="filtri" id="exploreQuick" role="group" aria-label="Sezioni rapide">
+          <button type="button" class="filtro attivo" data-quick="migliori">Migliori</button>
+          <button type="button" class="filtro" data-quick="peggiori">Peggiori</button>
+          <button type="button" class="filtro" data-quick="mossi">Più mossi oggi</button>
+          <button type="button" class="filtro" data-quick="preferiti">★ Preferiti</button>
+        </div>
+        <div class="filtri" id="exploreCategories" role="group" aria-label="Filtra per categoria"></div>
+        <div class="filtri-secondari">
+          <button type="button" id="exploreRevolut" class="filtro filtro-revolut" aria-pressed="false">Solo acquistabili su Revolut</button>
+          <label class="secondario" for="exploreSort">Ordina per</label>
+          <select id="exploreSort" class="select-vetro">
+            <option value="punteggio">Punteggio</option>
+            <option value="variazione">Variazione oggi</option>
+            <option value="rendimento12">Rendimento 12 mesi</option>
+            <option value="prezzo">Prezzo</option>
+            <option value="nome">Nome</option>
+          </select>
+          <span id="exploreCount" class="secondario"></span>
+        </div>
+        <div id="exploreList" class="classifica"></div>
+      </div>
+    </section>
+
+    <!-- Vista spiegazione peso -->
+    <section id="viewWeight" class="vista" hidden>
+      <div class="pannello">
+        <button type="button" id="weightBack" class="back-btn">← Torna a Top</button>
+        <p class="secondario" id="weightKicker">Peso del punteggio</p>
+        <h2 id="weightTitle">—</h2>
+        <div id="weightBody" class="spiegazione"></div>
+      </div>
+    </section>
+
     <!-- Vista dettaglio titolo -->
     <section id="viewDetail" class="vista" hidden>
       <div class="pannello dettaglio" id="detailPanel">
-        <button type="button" id="backButton" class="back-btn">← Torna alla classifica</button>
+        <button type="button" id="backButton" class="back-btn">← Indietro</button> <button type="button" id="detailFav" class="back-btn fav-btn" aria-pressed="false">☆ Preferito</button>
         <div class="dettaglio-testa">
           <div class="dettaglio-identita">
             <span id="detailLogo" class="logo-titolo logo-grande" aria-hidden="true"></span>
@@ -133,6 +174,20 @@ try {
             <button type="button" class="scelta" data-pref="density" data-value="comfortable">Ampia</button>
           </div>
         </div>
+
+        <div class="impostazione">
+          <h3>Filtro Revolut predefinito</h3>
+          <p class="secondario">Se attivo, Top ed Esplora partono mostrando solo gli strumenti indicativamente acquistabili su Revolut.</p>
+          <div class="scelte" role="group" aria-label="Filtro Revolut predefinito">
+            <button type="button" class="scelta" data-pref="revolutDefault" data-value="off">Disattivo</button>
+            <button type="button" class="scelta" data-pref="revolutDefault" data-value="on">Attivo</button>
+          </div>
+        </div>
+        <div class="impostazione">
+          <h3>Anteprima</h3>
+          <div class="anteprima"><span class="logo-titolo"><span class="iniziali">FT</span></span><div><b>FinancialTrend</b><span class="secondario">Testo secondario di esempio</span></div><span class="pct su">+2,4%</span></div>
+          <button type="button" id="resetPrefs" class="back-btn">Ripristina impostazioni predefinite</button>
+        </div>
       </div>
     </section>
 
@@ -147,8 +202,14 @@ try {
             <p class="muted">Sessione attiva in questa scheda del browser.</p>
           </div>
         </div>
-        <h3>Il progetto</h3>
-        <p class="muted">FinancialTrend segue una watchlist con punteggio trasparente 0–100, indicatori, notizie e scenari statistici. I dati si aggiornano automaticamente ogni giorno feriale. È uno strumento informativo e didattico, non consulenza finanziaria e non una raccomandazione di investimento.</p>
+        <div class="indicatori account-stats">
+          <div class="indicatore principale"><small>Stato sessione</small><b>Attiva</b></div>
+          <div class="indicatore"><small>Strumenti seguiti</small><b id="accountCount">—</b></div>
+          <div class="indicatore"><small>Preferiti</small><b id="accountFavs">—</b></div>
+          <div class="indicatore"><small>Dati aggiornati</small><b id="accountUpdated">—</b></div>
+        </div>
+        <h3>Il progetto e le fonti</h3>
+        <p class="muted">FinancialTrend segue una watchlist con punteggio trasparente 0–100, indicatori, notizie e scenari statistici. Prezzi da Stooq con ripiego Yahoo Finance, notizie da feed RSS Yahoo Finance, loghi dalle favicon dei siti ufficiali. I dati si aggiornano automaticamente ogni giorno feriale. È uno strumento informativo e didattico, non consulenza finanziaria e non una raccomandazione di investimento.</p>
         <button type="button" id="logoutButton" class="danger-btn">Esci</button>
       </div>
     </section>
@@ -162,12 +223,13 @@ try {
 
   <nav class="bottom-nav" aria-label="Navigazione principale">
     <button type="button" class="nav-btn attivo" data-view="top"><span class="nav-icona" aria-hidden="true">★</span><span>Top</span></button>
+    <button type="button" class="nav-btn" data-view="explore"><span class="nav-icona" aria-hidden="true">⌕</span><span>Esplora</span></button>
     <button type="button" class="nav-btn" data-view="settings"><span class="nav-icona" aria-hidden="true">⚙</span><span>Impostazioni</span></button>
     <button type="button" class="nav-btn" data-view="account"><span class="nav-icona" aria-hidden="true">◉</span><span>Account</span></button>
   </nav>
 </div>
 
-<script src="auth.js?v=20261228d"></script>
-<script src="app.js?v=20261228d"></script>
+<script src="auth.js?v=20261228e"></script>
+<script src="app.js?v=20261228e"></script>
 </body>
 </html>

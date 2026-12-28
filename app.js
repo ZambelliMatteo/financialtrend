@@ -3,6 +3,7 @@
    (login.html + auth.js, solo hash SHA-256, nessuna credenziale in chiaro):
    senza sessione valida index.html reindirizza subito a login.html. */
 const CHIAVE_PREFERENZE = "financialtrend_preferenze";
+const CHIAVE_PREFERITI = "financialtrend_preferiti";
 
 const ETICHETTE = {
   andamento: "Andamento",
@@ -20,6 +21,21 @@ let categoriaAttiva = "Tutte";
 let soloRevolut = false;
 let tickerSelezionato = null;
 let vistaAttiva = "top";
+let vistaPrecedente = "top";
+let exploreCategoria = "Tutte";
+let exploreRevolut = false;
+let exploreQuick = "migliori";
+let preferiti = new Set();
+try { preferiti = new Set(JSON.parse(localStorage.getItem(CHIAVE_PREFERITI)) || []); } catch { preferiti = new Set(); }
+function salvaPreferiti() {
+  try { localStorage.setItem(CHIAVE_PREFERITI, JSON.stringify([...preferiti])); } catch {}
+  const el = $("accountFavs"); if (el) el.textContent = preferiti.size;
+}
+function isFav(ticker) { return preferiti.has(ticker); }
+function toggleFav(ticker) {
+  if (preferiti.has(ticker)) preferiti.delete(ticker); else preferiti.add(ticker);
+  salvaPreferiti();
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -32,9 +48,11 @@ function fmtPct(v, cifre = 1) {
   if (v === null || v === undefined) return "—";
   return `${v > 0 ? "+" : ""}${v.toFixed(cifre)}%`;
 }
-function fmtPrezzo(v) {
+function fmtPrezzo(v, valuta = "USD") {
   if (v === null || v === undefined) return "—";
-  return `$${v.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const simbolo = { USD: "$", EUR: "€", GBP: "£" }[valuta] || "";
+  const numero = v.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return valuta === "EUR" ? `${numero} ${simbolo}` : `${simbolo}${numero}`;
 }
 function classeVariazione(v) {
   if (v === null || v === undefined || v === 0) return "neutro";
@@ -59,7 +77,7 @@ function applicaPreferenze(pref) {
   html.dataset.density = pref.density || "normal";
   document.querySelectorAll(".scelta").forEach((b) => {
     const valoreCorrente = pref[b.dataset.pref] ||
-      { theme: "light", font: "normal", accent: "blue", density: "normal" }[b.dataset.pref];
+      { theme: "light", font: "normal", accent: "blue", density: "normal", revolutDefault: "off" }[b.dataset.pref];
     b.classList.toggle("attivo", b.dataset.value === valoreCorrente);
   });
   // Se il dettaglio è aperto, ridisegna il grafico con i nuovi colori.
@@ -74,8 +92,24 @@ document.querySelectorAll(".scelta").forEach((b) => {
     pref[b.dataset.pref] = b.dataset.value;
     localStorage.setItem(CHIAVE_PREFERENZE, JSON.stringify(pref));
     applicaPreferenze(pref);
+    if (b.dataset.pref === "revolutDefault" && dati) {
+      soloRevolut = exploreRevolut = pref.revolutDefault === "on";
+      sincronizzaBottoniRevolut(); disegnaClassifica(); disegnaEsplora();
+    }
   });
 });
+$("resetPrefs").addEventListener("click", () => {
+  try { localStorage.removeItem(CHIAVE_PREFERENZE); } catch {}
+  soloRevolut = exploreRevolut = false; sincronizzaBottoniRevolut();
+  applicaPreferenze({});
+  if (dati) { disegnaClassifica(); disegnaEsplora(); }
+});
+function sincronizzaBottoniRevolut() {
+  [["revolutFilter", soloRevolut], ["exploreRevolut", exploreRevolut]].forEach(([id, attivo]) => {
+    const b = $(id); if (!b) return;
+    b.classList.toggle("attivo", attivo); b.setAttribute("aria-pressed", String(attivo));
+  });
+}
 
 /* ---------------- Sessione e uscita ---------------- */
 $("logoutButton").addEventListener("click", () => {
@@ -87,12 +121,15 @@ $("logoutButton").addEventListener("click", () => {
 function mostraVista(vista) {
   vistaAttiva = vista;
   $("viewTop").hidden = vista !== "top";
+  $("viewExplore").hidden = vista !== "explore";
+  $("viewWeight").hidden = vista !== "weight";
   $("viewDetail").hidden = vista !== "detail";
   $("viewSettings").hidden = vista !== "settings";
   $("viewAccount").hidden = vista !== "account";
   document.querySelectorAll(".nav-btn").forEach((b) => {
     b.classList.toggle("attivo", b.dataset.view === vista ||
-      (vista === "detail" && b.dataset.view === "top"));
+      (vista === "detail" && b.dataset.view === vistaPrecedente) ||
+      (vista === "weight" && b.dataset.view === "top"));
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (vista === "detail" && dati && tickerSelezionato) {
@@ -103,7 +140,19 @@ function mostraVista(vista) {
 document.querySelectorAll(".nav-btn").forEach((b) => {
   b.addEventListener("click", () => mostraVista(b.dataset.view));
 });
-$("backButton").addEventListener("click", () => mostraVista("top"));
+$("backButton").addEventListener("click", () => mostraVista(vistaPrecedente || "top"));
+$("weightBack").addEventListener("click", () => mostraVista("top"));
+$("detailFav").addEventListener("click", () => {
+  if (!tickerSelezionato) return;
+  toggleFav(tickerSelezionato); aggiornaBottoneFav();
+  if (dati) { disegnaClassifica(); disegnaEsplora(); }
+});
+function aggiornaBottoneFav() {
+  const attivo = tickerSelezionato && isFav(tickerSelezionato);
+  $("detailFav").textContent = attivo ? "★ Preferito" : "☆ Preferito";
+  $("detailFav").setAttribute("aria-pressed", String(!!attivo));
+  $("detailFav").classList.toggle("attivo", !!attivo);
+}
 
 /* ---------------- Loghi con fallback a iniziali ---------------- */
 function logoHtml(t, grande = false) {
@@ -144,10 +193,18 @@ async function carica() {
   });
   $("disclaimerBox").textContent = dati.disclaimer;
   $("disclaimerFooter").textContent = dati.disclaimer;
+  const prefIniziali = caricaPreferenze();
+  soloRevolut = exploreRevolut = prefIniziali.revolutDefault === "on";
+  sincronizzaBottoniRevolut();
+  $("accountCount").textContent = dati.titoli.length;
+  $("accountFavs").textContent = preferiti.size;
+  $("accountUpdated").textContent = quando.toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" });
   disegnaLegendaPesi();
   disegnaFooterPesi();
   disegnaFiltri();
   disegnaClassifica();
+  disegnaFiltriEsplora();
+  disegnaEsplora();
   if (dati.errori && dati.errori.length) {
     const box = $("errorBox");
     box.hidden = false;
@@ -160,10 +217,33 @@ function pesiOrdinati() {
   return ORDINE_PESI.filter((k) => k in dati.pesi)
     .concat(Object.keys(dati.pesi).filter((k) => !ORDINE_PESI.includes(k)));
 }
+const SPIEGAZIONI_PESI = {
+  andamento: { cosa: "Misura quanto il prezzo è salito o sceso negli ultimi 1, 3, 6 e 12 mesi.", calcolo: "I quattro rendimenti vengono pesati 20/30/30/20 e il risultato viene mappato su 0–100: circa -30% vale 0, circa +30% vale 100, 0% vale circa 50.", perche: "Mostra la direzione recente: strumenti in crescita da mesi ottengono più punti.", limiti: "Guarda solo al passato: una salita forte può rallentare o invertirsi, e non dice nulla sul valore dell'azienda.", esempio: "Rendimenti +2% (1m), +6% (3m), +10% (6m), +14% (12m) danno un composto vicino a +8%, cioè un sottopunteggio intorno a 63." },
+  trend: { cosa: "Misura se il prezzo viaggia sopra o sotto le sue medie mobili a 50 e 200 giorni e se l'RSI è in una zona equilibrata.", calcolo: "Confronta prezzo/media 50, prezzo/media 200 e media 50/media 200; l'RSI tra 45 e 65 premia, gli estremi sotto 30 o sopra 75 penalizzano.", perche: "Aiuta a distinguere una tendenza ordinata da movimenti deboli o surriscaldati.", limiti: "Le medie mobili arrivano in ritardo rispetto ai cambi di direzione.", esempio: "Prezzo 5% sopra la media 50 e 10% sopra la media 200, RSI 58: sottopunteggio alto, circa 75–85." },
+  stabilita: { cosa: "Misura quanto il prezzo oscilla: è la volatilità annualizzata dell'ultimo anno.", calcolo: "Deviazione standard dei rendimenti giornalieri riportata su base annua; volatilità circa 8% vale 95, circa 65% vale 5.", perche: "A parità di rendimento, oscillazioni più piccole sono più facili da sopportare e da pianificare.", limiti: "La volatilità passata non garantisce quella futura, specie dopo notizie importanti.", esempio: "Un ETF ampio con volatilità 15% ottiene circa 84; un titolo molto nervoso al 45% circa 36." },
+  rischio: { cosa: "Misura le cadute: massima discesa dal picco nell'ultimo anno (drawdown) e distanza dai massimi a 52 settimane.", calcolo: "Drawdown vicino a 0% vale 100, -45% vale 5; distanza dai massimi 0% vale 90, -50% vale 15; media delle due parti.", perche: "Ricorda quanto si poteva perdere restando investiti nel periodo peggiore recente.", limiti: "È una fotografia dell'ultimo anno, non il massimo rischio possibile.", esempio: "Drawdown -8% e prezzo a -3% dai massimi: sottopunteggio circa 82." },
+  volumi: { cosa: "Misura quanto è facile comprare/vendere: controvalore medio giornaliero e volume recente rispetto alla media.", calcolo: "Liquidità su scala logaritmica del controvalore medio (prezzo × volume), più un premio se il volume recente è tra 0,8 e 1,5 volte la media.", perche: "Strumenti liquidi hanno in genere spread più stretti e prezzi più affidabili.", limiti: "Volumi alti possono anche accompagnare giornate di panico o euforia.", esempio: "Controvalore medio di 500 milioni al giorno e volume recente normale: sottopunteggio sopra 90." },
+  notizie: { cosa: "Misura il tono dei titoli delle notizie recenti dal feed RSS Yahoo Finance.", calcolo: "Conta parole positive e negative note nei titoli: sentiment da -1 a +1 mappato su 10–90; senza notizie vale 50 (neutro).", perche: "Dà un segnale debole e rapido sul clima intorno allo strumento.", limiti: "È un conteggio di parole, non un'analisi: può sbagliare ironia, contesto e importanza delle notizie.", esempio: "Tre titoli con parole positive e nessuno negativo: sentiment positivo, sottopunteggio verso 70–90." },
+  diversificazione: { cosa: "Misura quanto lo strumento si muove insieme agli altri della watchlist (correlazione media).", calcolo: "Correlazione dei rendimenti giornalieri con ogni altro strumento, mediata; correlazione circa -0,2 vale 100, circa 0,95 vale 15.", perche: "Strumenti poco correlati tendono a non cadere tutti insieme, quindi bilanciano meglio un insieme.", limiti: "Dipende dalla composizione della watchlist e le correlazioni cambiano nei momenti di stress.", esempio: "Correlazione media 0,25: sottopunteggio circa 74; correlazione 0,85: circa 22." },
+};
 function disegnaLegendaPesi() {
-  const parti = pesiOrdinati()
-    .map((chiave) => `<b>${esc(ETICHETTE[chiave] || chiave)}</b> ${dati.pesi[chiave]}%`);
-  $("weightsLegend").innerHTML = "Pesi del punteggio: " + parti.join(" · ");
+  $("weightsLegend").innerHTML = `<span class="legenda-intro">Pesi del punteggio (tocca per la spiegazione):</span>` +
+    pesiOrdinati().map((chiave) =>
+      `<button type="button" class="peso-chip" data-peso="${esc(chiave)}"><b>${esc(ETICHETTE[chiave] || chiave)}</b> ${dati.pesi[chiave]}% <span aria-hidden="true">›</span></button>`).join("");
+  $("weightsLegend").querySelectorAll(".peso-chip").forEach((b) =>
+    b.addEventListener("click", () => mostraSpiegazionePeso(b.dataset.peso)));
+}
+function mostraSpiegazionePeso(chiave) {
+  const sp = SPIEGAZIONI_PESI[chiave];
+  if (!sp) return;
+  $("weightKicker").textContent = `Peso nel punteggio: ${dati.pesi[chiave]}%`;
+  $("weightTitle").textContent = ETICHETTE[chiave] || chiave;
+  $("weightBody").innerHTML = [
+    ["Cosa significa", sp.cosa], ["Come viene calcolata", sp.calcolo],
+    ["Perché conta", sp.perche], ["Limiti da sapere", sp.limiti], ["Esempio", sp.esempio],
+  ].map(([titolo, testo]) => `<div class="spiegazione-blocco"><h3>${esc(titolo)}</h3><p>${esc(testo)}</p></div>`).join("") +
+    `<p class="secondario">Il sottopunteggio di questa voce vale 0–100 e pesa ${dati.pesi[chiave]}% nel punteggio totale. È un criterio dichiarato e modificabile in watchlist.json, non una raccomandazione.</p>`;
+  mostraVista("weight");
 }
 function disegnaFooterPesi() {
   $("footerWeights").innerHTML =
@@ -187,53 +267,113 @@ function disegnaFiltri() {
 }
 $("revolutFilter").addEventListener("click", () => {
   soloRevolut = !soloRevolut;
-  $("revolutFilter").classList.toggle("attivo", soloRevolut);
-  $("revolutFilter").setAttribute("aria-pressed", String(soloRevolut));
+  sincronizzaBottoniRevolut();
   if (dati) disegnaClassifica();
 });
 
-function disegnaClassifica() {
-  const ricerca = $("searchInput").value.trim().toLowerCase();
-  const visibili = dati.titoli.filter((t) =>
-    (categoriaAttiva === "Tutte" || t.categoria === categoriaAttiva) &&
-    (!soloRevolut || t.revolut) &&
-    (!ricerca || t.ticker.toLowerCase().includes(ricerca) ||
-     t.nome.toLowerCase().includes(ricerca)));
-  $("rankingList").innerHTML = visibili.map((t) => `
+function rigaHtml(t) {
+  const fav = isFav(t.ticker);
+  return `
     <button type="button" class="riga${t.ticker === tickerSelezionato ? " selezionata" : ""}" data-ticker="${esc(t.ticker)}" aria-label="Apri dettaglio ${esc(t.ticker)} ${esc(t.nome)}">
       <span class="posizione">${t.posizione}</span>
       ${logoHtml(t)}
-      <span>
+      <span class="riga-centro">
         <span class="nome">${esc(t.ticker)} · ${esc(t.nome)}${t.revolut ? '<span class="badge-revolut">Revolut</span>' : ""}</span>
         <span class="sotto secondario">${esc(t.categoria)} · 12 mesi ${pctHtml(t.rendimenti_pct["12m"])} · volatilità ${t.volatilita_annualizzata_pct ?? "—"}%</span>
         <span class="mini-barra"><i style="width:${t.punteggio}%"></i></span>
       </span>
-      <span class="prezzo"><b>${fmtPrezzo(t.prezzo)}</b><br>
+      <span class="prezzo"><b>${fmtPrezzo(t.prezzo, t.valuta)}</b><br>
         <span class="variazione">${pctHtml(t.variazione_giorno_pct, 2)} <span class="secondario">oggi</span></span>
       </span>
       <span class="punteggio-chip"><b>${t.punteggio}</b><small>punteggio</small></span>
-    </button>`).join("") ||
-    `<p class="note">Nessun titolo corrisponde ai filtri.</p>`;
-  sistemaLoghi($("rankingList"));
-  $("rankingList").querySelectorAll(".riga").forEach((riga) => {
+      <span class="fav-star${fav ? " attivo" : ""}" data-fav="${esc(t.ticker)}" role="button" aria-label="${fav ? "Togli dai preferiti" : "Aggiungi ai preferiti"} ${esc(t.ticker)}" title="Preferito">${fav ? "★" : "☆"}</span>
+    </button>`;
+}
+function collegaRighe(contenitore) {
+  sistemaLoghi(contenitore);
+  contenitore.querySelectorAll(".riga").forEach((riga) => {
     riga.addEventListener("click", () => mostraDettaglio(riga.dataset.ticker));
   });
+  contenitore.querySelectorAll("[data-fav]").forEach((stella) => {
+    stella.addEventListener("click", (evento) => {
+      evento.stopPropagation();
+      toggleFav(stella.dataset.fav);
+      disegnaClassifica(); disegnaEsplora(); aggiornaBottoneFav();
+    });
+  });
 }
+function disegnaClassifica() {
+  if (!dati) return;
+  const visibili = dati.titoli.filter((t) =>
+    (categoriaAttiva === "Tutte" || t.categoria === categoriaAttiva) &&
+    (!soloRevolut || t.revolut)).slice(0, 10);
+  $("rankingList").innerHTML = visibili.map(rigaHtml).join("") ||
+    `<p class="note">Nessun titolo corrisponde ai filtri.</p>`;
+  collegaRighe($("rankingList"));
+}
+
+/* ---------------- Esplora: tutto il database ---------------- */
+function disegnaFiltriEsplora() {
+  const categorie = ["Tutte", ...new Set(dati.titoli.map((t) => t.categoria))];
+  $("exploreCategories").innerHTML = categorie.map((c) =>
+    `<button type="button" class="filtro${c === exploreCategoria ? " attivo" : ""}" data-categoria="${esc(c)}">${esc(c)}</button>`).join("");
+  $("exploreCategories").querySelectorAll(".filtro").forEach((b) =>
+    b.addEventListener("click", () => { exploreCategoria = b.dataset.categoria; disegnaFiltriEsplora(); disegnaEsplora(); }));
+}
+function disegnaEsplora() {
+  if (!dati) return;
+  const ricerca = $("exploreSearch").value.trim().toLowerCase();
+  let visibili = dati.titoli.filter((t) =>
+    (exploreCategoria === "Tutte" || t.categoria === exploreCategoria) &&
+    (!exploreRevolut || t.revolut) &&
+    (exploreQuick !== "preferiti" || isFav(t.ticker)) &&
+    (!ricerca || t.ticker.toLowerCase().includes(ricerca) || t.nome.toLowerCase().includes(ricerca)));
+  const ordina = $("exploreSort").value;
+  const per = {
+    punteggio: (a, b) => b.punteggio - a.punteggio,
+    variazione: (a, b) => (b.variazione_giorno_pct ?? -999) - (a.variazione_giorno_pct ?? -999),
+    rendimento12: (a, b) => (b.rendimenti_pct["12m"] ?? -999) - (a.rendimenti_pct["12m"] ?? -999),
+    prezzo: (a, b) => (b.prezzo ?? 0) - (a.prezzo ?? 0),
+    nome: (a, b) => a.nome.localeCompare(b.nome, "it"),
+  };
+  if (exploreQuick === "peggiori") visibili.sort((a, b) => a.punteggio - b.punteggio);
+  else if (exploreQuick === "mossi") visibili.sort((a, b) =>
+    Math.abs(b.variazione_giorno_pct ?? 0) - Math.abs(a.variazione_giorno_pct ?? 0));
+  else visibili.sort(per[ordina] || per.punteggio);
+  $("exploreCount").textContent = `${visibili.length} strumenti`;
+  $("exploreList").innerHTML = visibili.map(rigaHtml).join("") ||
+    `<p class="note">${exploreQuick === "preferiti" ? "Nessun preferito ancora: tocca la stella su uno strumento." : "Nessun titolo corrisponde ai filtri."}</p>`;
+  collegaRighe($("exploreList"));
+}
+$("exploreSearch").addEventListener("input", () => disegnaEsplora());
+$("exploreSort").addEventListener("change", () => disegnaEsplora());
+$("exploreRevolut").addEventListener("click", () => {
+  exploreRevolut = !exploreRevolut; sincronizzaBottoniRevolut(); disegnaEsplora();
+});
+$("exploreQuick").querySelectorAll("[data-quick]").forEach((b) =>
+  b.addEventListener("click", () => {
+    exploreQuick = b.dataset.quick;
+    $("exploreQuick").querySelectorAll("[data-quick]").forEach((x) =>
+      x.classList.toggle("attivo", x === b));
+    disegnaEsplora();
+  }));
 
 /* ---------------- Dettaglio ---------------- */
 function mostraDettaglio(ticker) {
   const t = dati.titoli.find((x) => x.ticker === ticker);
   if (!t) return;
   tickerSelezionato = ticker;
-  disegnaClassifica();
+  if (vistaAttiva === "top" || vistaAttiva === "explore") vistaPrecedente = vistaAttiva;
+  aggiornaBottoneFav();
+  disegnaClassifica(); disegnaEsplora();
   $("detailLogo").outerHTML = logoHtml(t, true).replace('class="logo-titolo logo-grande"', 'id="detailLogo" class="logo-titolo logo-grande"');
   sistemaLoghi($("detailPanel"));
   $("detailTitle").textContent = `${t.ticker} · ${t.nome}`;
-  $("detailPrice").textContent = fmtPrezzo(t.prezzo);
+  $("detailPrice").textContent = fmtPrezzo(t.prezzo, t.valuta);
   $("detailDayChange").innerHTML = pctHtml(t.variazione_giorno_pct, 2) +
     ' <span class="secondario">oggi</span>';
   $("detailMeta").textContent =
-    `${t.categoria} · ultimo prezzo ${fmtPrezzo(t.prezzo)} del ${t.data_ultimo_prezzo} · fonte ${t.fonte_prezzi}`;
+    `${t.categoria} · ultimo prezzo ${fmtPrezzo(t.prezzo, t.valuta)} del ${t.data_ultimo_prezzo} · fonte ${t.fonte_prezzi}`;
   $("detailRevolut").innerHTML = t.revolut
     ? `<span class="badge-revolut">Revolut</span> ${esc(t.nota_revolut || "Disponibilità indicativa su Revolut: verifica in app.")}`
     : esc(t.nota_revolut || "Non risulta acquistabile su Revolut per utente UE: verifica in app.");
@@ -245,8 +385,8 @@ function mostraDettaglio(ticker) {
     ["Rendimento 3 mesi", pctHtml(t.rendimenti_pct["3m"]), false],
     ["Rendimento 6 mesi", pctHtml(t.rendimenti_pct["6m"]), false],
     ["Rendimento 12 mesi", pctHtml(t.rendimenti_pct["12m"]), true],
-    ["Media mobile 50", esc(fmtPrezzo(t.sma50)), false],
-    ["Media mobile 200", esc(fmtPrezzo(t.sma200)), false],
+    ["Media mobile 50", esc(fmtPrezzo(t.sma50, t.valuta)), false],
+    ["Media mobile 200", esc(fmtPrezzo(t.sma200, t.valuta)), false],
     ["RSI 14", esc(t.rsi14 ?? "—"), false],
     ["Volatilità annua", esc(t.volatilita_annualizzata_pct === null ? "—" : `${t.volatilita_annualizzata_pct}%`), false],
     ["Max drawdown 1 anno", pctHtml(t.max_drawdown_1a_pct), false],
@@ -277,8 +417,8 @@ function disegnaScenariNumeri(t) {
   const pctDaOggi = (v) => t.prezzo ? (v / t.prezzo - 1) * 100 : null;
   box.innerHTML = righe.map(([classe, nome, valori]) => `
     <div class="scenario ${classe}"><small>${nome}</small>
-      <b>${fmtPrezzo(valori[3])}</b> ${pctHtml(pctDaOggi(valori[3]))} <span class="secondario">a 3 mesi</span><br>
-      <b>${fmtPrezzo(valori[6])}</b> ${pctHtml(pctDaOggi(valori[6]))} <span class="secondario">a 6 mesi</span>
+      <b>${fmtPrezzo(valori[3], t.valuta)}</b> ${pctHtml(pctDaOggi(valori[3]))} <span class="secondario">a 3 mesi</span><br>
+      <b>${fmtPrezzo(valori[6], t.valuta)}</b> ${pctHtml(pctDaOggi(valori[6]))} <span class="secondario">a 6 mesi</span>
     </div>`).join("");
 }
 
@@ -323,7 +463,7 @@ function disegnaGrafico(t) {
     ctx.strokeStyle = coloreGriglia;
     ctx.beginPath(); ctx.moveTo(margine.sinistra, yy); ctx.lineTo(W - margine.destra, yy); ctx.stroke();
     ctx.fillStyle = coloreTesto; ctx.textAlign = "right";
-    ctx.fillText(`$${valore.toFixed(0)}`, margine.sinistra - 8, yy + 4);
+    ctx.fillText(`${({ USD: "$", EUR: "€", GBP: "£" }[t.valuta] || "")}${valore.toFixed(0)}`, margine.sinistra - 8, yy + 4);
   }
 
   const ultimoX = storico.length - 1;
@@ -375,7 +515,6 @@ function disegnaGrafico(t) {
 }
 
 /* ---------------- Avvio ---------------- */
-$("searchInput").addEventListener("input", () => { if (dati) disegnaClassifica(); });
 applicaPreferenze(caricaPreferenze());
 const sessione = window.FTAuth.utenteLoggato();
 if (!sessione) {
