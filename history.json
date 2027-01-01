@@ -1486,5 +1486,377 @@
   "ticker": "XOM",
   "prezzo": 162.3,
   "punteggio": 69.9
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "AAPL",
+  "prezzo": 337.33,
+  "punteggio": 69.2
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "ABBV",
+  "prezzo": 290.78,
+  "punteggio": 73.0
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "ADBE",
+  "prezzo": 202.2,
+  "punteggio": 38.9
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "AMD",
+  "prezzo": 466.37,
+  "punteggio": 55.0
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "AMZN",
+  "prezzo": 270.02,
+  "punteggio": 67.2
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "ASML",
+  "prezzo": 1354.29,
+  "punteggio": 44.2
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "AVGO",
+  "prezzo": 386.85,
+  "punteggio": 59.7
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "AZN",
+  "prezzo": 175.45,
+  "punteggio": 58.9
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "BAC",
+  "prezzo": 46.49,
+  "punteggio": 48.5
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "BRK-B",
+  "prezzo": 587.01,
+  "punteggio": 76.2
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "CAT",
+  "prezzo": 567.74,
+  "punteggio": 36.4
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "COP",
+  "prezzo": 139.42,
+  "punteggio": 76.2
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "COST",
+  "prezzo": 1051.37,
+  "punteggio": 73.5
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "CRM",
+  "prezzo": 152.53,
+  "punteggio": 34.6
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "CSPX.L",
+  "prezzo": 789.74,
+  "punteggio": 65.3
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "CVX",
+  "prezzo": 215.87,
+  "punteggio": 76.0
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "DIA",
+  "prezzo": 494.26,
+  "punteggio": 61.5
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "EUNL.DE",
+  "prezzo": 133.38,
+  "punteggio": 71.4
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "GE",
+  "prezzo": 340.96,
+  "punteggio": 61.3
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "GLD",
+  "prezzo": 326.88,
+  "punteggio": 47.1
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "GOOGL",
+  "prezzo": 281.25,
+  "punteggio": 45.9
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "GS",
+  "prezzo": 797.02,
+  "punteggio": 45.3
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "HD",
+  "prezzo": 319.86,
+  "punteggio": 57.3
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "HON",
+  "prezzo": 227.27,
+  "punteggio": 62.0
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "IWM",
+  "prezzo": 259.94,
+  "punteggio": 57.7
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "JNJ",
+  "prezzo": 257.09,
+  "punteggio": 66.2
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "JPM",
+  "prezzo": 305.29,
+  "punteggio": 55.7
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "KO",
+  "prezzo": 93.24,
+  "punteggio": 74.7
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "LLY",
+  "prezzo": 1326.73,
+  "punteggio": 68.6
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "MA",
+  "prezzo": 663.6,
+  "punteggio": 74.9
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "MC.PA",
+  "prezzo": 367.45,
+  "punteggio": 41.8
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "MCD",
+  "prezzo": 288.55,
+  "punteggio": 67.7
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "META",
+  "prezzo": 703.13,
+  "punteggio": 65.7
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "MRK",
+  "prezzo": 137.39,
+  "punteggio": 66.6
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "MSFT",
+  "prezzo": 457.31,
+  "punteggio": 59.6
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "MU",
+  "prezzo": 680.03,
+  "punteggio": 44.1
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "NFLX",
+  "prezzo": 62.34,
+  "punteggio": 44.4
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "NKE",
+  "prezzo": 32.44,
+  "punteggio": 36.5
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "NVDA",
+  "prezzo": 134.85,
+  "punteggio": 30.4
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "NVO",
+  "prezzo": 39.7,
+  "punteggio": 46.1
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "NVS",
+  "prezzo": 149.72,
+  "punteggio": 60.4
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "ORCL",
+  "prezzo": 111.04,
+  "punteggio": 34.7
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "PEP",
+  "prezzo": 139.26,
+  "punteggio": 62.8
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "PG",
+  "prezzo": 172.63,
+  "punteggio": 75.5
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "PYPL",
+  "prezzo": 54.48,
+  "punteggio": 58.4
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "QCOM",
+  "prezzo": 158.28,
+  "punteggio": 42.4
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "QQQ",
+  "prezzo": 662.52,
+  "punteggio": 58.6
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "RTX",
+  "prezzo": 207.66,
+  "punteggio": 69.6
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "SAP",
+  "prezzo": 205.24,
+  "punteggio": 57.9
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "SHEL",
+  "prezzo": 99.26,
+  "punteggio": 73.8
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "SPY",
+  "prezzo": 723.41,
+  "punteggio": 64.3
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "SXR8.DE",
+  "prezzo": 755.94,
+  "punteggio": 70.9
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "TM",
+  "prezzo": 222.23,
+  "punteggio": 70.6
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "TSM",
+  "prezzo": 339.09,
+  "punteggio": 42.6
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "UNH",
+  "prezzo": 350.1,
+  "punteggio": 53.6
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "UNP",
+  "prezzo": 288.77,
+  "punteggio": 67.2
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "V",
+  "prezzo": 434.24,
+  "punteggio": 76.2
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "VTI",
+  "prezzo": 356.39,
+  "punteggio": 64.0
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "VWCE.DE",
+  "prezzo": 173.14,
+  "punteggio": 70.7
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "WMT",
+  "prezzo": 123.21,
+  "punteggio": 68.0
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "XDWD.DE",
+  "prezzo": 146.0,
+  "punteggio": 70.4
+ },
+ {
+  "data": "2027-01-01",
+  "ticker": "XOM",
+  "prezzo": 163.73,
+  "punteggio": 71.8
  }
 ]
